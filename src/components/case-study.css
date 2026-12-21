@@ -762,7 +762,7 @@
 }
 
 @media (max-width: 900px) {
-  .cs-body { grid-template-columns: 1fr; }
+  .cs-body { grid-template-columns: minmax(0, 1fr); }
   .cs-toc { display: none; }
   .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1538,3 +1538,10 @@
   outline-offset: 2px;
 }
 
+
+/* Phones and tablets: the same side margins as the homepage. */
+@media (max-width: 768px) {
+  .case-study {
+    padding-inline: var(--page-gutter);
+  }
+}
