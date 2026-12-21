@@ -1,11 +1,54 @@
-.page-transition {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-overlay);
-  background: var(--color-bg);
-  transform: translateY(100%);
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  pointer-events: none;
+/* Page transitions between the homepage and the case studies, done by the
+   browser (cross-document view transitions): the next page slides in over
+   the one you're leaving, with no blank screen between them. The nav stays
+   put. Browsers without support (Firefox, iOS before 18.2) just change page.
+
+   Going into a case study the new page rises from below; coming back to
+   the homepage (<html class="vt-from-above"> in index.html) it drops in
+   from above. */
+@view-transition {
+  navigation: auto;
+}
+
+.nav-bar {
+  view-transition-name: nav;
+}
+
+::view-transition-group(nav) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: vt-leave 300ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-enter 450ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+/* Coming back to the homepage, it drops in from above */
+.vt-from-above::view-transition-new(root) {
+  animation-name: vt-enter-from-above;
+}
+.vt-from-above::view-transition-old(root) {
+  animation-name: vt-leave-down;
+}
+
+@keyframes vt-leave {
+  to { opacity: 0; transform: translateY(-24px); }
+}
+@keyframes vt-enter {
+  from { opacity: 0; transform: translateY(48px); }
+}
+@keyframes vt-leave-down {
+  to { opacity: 0; transform: translateY(24px); }
+}
+@keyframes vt-enter-from-above {
+  from { opacity: 0; transform: translateY(-48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }

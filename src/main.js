@@ -8,17 +8,18 @@ import './components/cursor.css';
 import { initHeroAnimation } from './motion/hero.js';
 import { initMarquee } from './motion/marquee.js';
 import { initRive } from './motion/rive.js';
-import { initTransition } from './motion/transition.js';
 import { initReveal } from './motion/reveal.js';
 import { initCursor } from './motion/cursor.js';
 import { initNavScroll } from './motion/nav-scroll.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-  initTransition();
+// Modules run once the page is parsed, so this needn't wait for
+// DOMContentLoaded; running now means the page's first frame (the one a
+// page transition slides in) already has the reveal states set.
+(() => {
   initReveal();
   initHeroAnimation();
   initMarquee();
   initRive();
   initCursor();
   initNavScroll();
-});
+})();

@@ -4,7 +4,6 @@ import './components/nav.css';
 import './components/case-study.css';
 import './components/transition.css';
 import './components/cursor.css';
-import { initTransition } from './motion/transition.js';
 import { initBracketScroll, initLandscapeScroll } from './motion/case-study-scroll.js';
 import { initGoals } from './motion/goals.js';
 import { initCursor } from './motion/cursor.js';
@@ -188,12 +187,14 @@ function initStepsFocus() {
   update();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+// Modules run once the page is parsed, so this needn't wait for
+// DOMContentLoaded; running now means the page's first frame (the one a
+// page transition slides in) already has the reveal states set.
+(() => {
   initTablePrototypes();
   initSplitPrototype();
   initStepsFocus();
   initToc();
-  initTransition();
   initBracketScroll();
   initLandscapeScroll();
   initTimelineLine();
@@ -201,4 +202,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initCtaDemo();
   initCursor();
   initNavScroll();
-});
+})();

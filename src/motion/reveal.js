@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 // rise a little and fade in once, as they come on screen, staggered when
 // several arrive together.
 
-const START = 0.25;       // just after the page-transition panel starts to leave
+const START = 0.25;       // once the page transition has mostly settled
 const LINE_RISE = 1.1;    // seconds for a line to rise into place
 const LINE_STAGGER = 0.12;
 const EASE = 'expo.out';  // fast start, long gentle settle

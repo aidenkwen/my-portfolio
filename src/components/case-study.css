@@ -1545,3 +1545,10 @@
     padding-inline: var(--page-gutter);
   }
 }
+
+/* Emphasis in case study text: black and slightly bold, like the labels in
+   the two-column lists, rather than the browser's full bold. */
+.case-study strong {
+  font-weight: var(--weight-label);
+  color: var(--color-ink);
+}
