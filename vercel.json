@@ -1,5 +1,21 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aidenkwen.com"
+        }
+      ],
+      "destination": "https://aidenkwen.com/:path*",
+      "permanent": true
+    }
   ]
 }

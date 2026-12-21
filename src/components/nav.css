@@ -74,6 +74,14 @@
   visibility: visible;
 }
 
+/* Homepage at the very top: the big hero photo is on screen, so the nav's
+   copy stays hidden until the scroll hands over to it (motion/hero.js).
+   Without this it showed for a moment on load, before that animation was
+   set up. */
+.nav-bar.is-at-top .nav-bar__home {
+  opacity: 0;
+}
+
 .nav-bar__links {
   display: flex;
   align-items: center;

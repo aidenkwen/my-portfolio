@@ -42,6 +42,10 @@ function loadRive(canvas, src) {
     canvas,
     autoplay: true,
     stateMachines: 'State Machine 1',
+    // Interactive files otherwise swallow touches, so a swipe that starts on
+    // a card wouldn't scroll the page (hard to scroll past on phones, where
+    // the cards fill the screen). Taps still reach the animation.
+    isTouchScrollEnabled: true,
     layout: new Layout({ fit, alignment: Alignment.Center }),
     onLoad: () => {
       rive.resizeDrawingSurfaceToCanvas();
@@ -55,7 +59,12 @@ function loadRive(canvas, src) {
     },
   });
 
+  // Only a change of width counts: phones fire resize whenever the address
+  // bar shows or hides mid-scroll, and redrawing then made scrolling stutter.
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
     resizeCanvas(canvas);
     rive.resizeDrawingSurfaceToCanvas();
   });

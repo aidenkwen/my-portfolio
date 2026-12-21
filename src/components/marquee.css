@@ -25,3 +25,11 @@
   display: none;
 }
 
+
+/* Phones: the pieces were 240px tall, about a third of the screen. Close to
+   full width each, so one piece fills the view as it passes. */
+@media (max-width: 640px) {
+  .marquee__img {
+    height: min(440px, 110vw);
+  }
+}
