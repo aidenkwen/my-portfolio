@@ -58,8 +58,9 @@ function listenForHurry(onHurry) {
 }
 
 // Back on the homepage later in the visit (from a case study, say): no
-// intro and no reveals, so the page the transition slides in is the whole
-// page, not an empty one that then builds itself again.
+// intro, and what's on screen on arrival is already in place, so the page
+// the transition slides in is the whole page, not an empty one that then
+// builds itself again. Everything further down still reveals on scroll.
 // A reload or a fresh visit plays the intro again: only arriving from
 // another page of the site (a link, or Back) counts.
 const SEEN = 'home-seen';
@@ -89,6 +90,7 @@ export function initReveal() {
     // hero.js starts the line and the writing straight away
     hurried = true;
     requestAnimationFrame(() => document.dispatchEvent(new Event('hero:photo-in')));
+    revealOnScroll({ skipOnScreen: true });
     return;
   }
   revealHero();
@@ -229,7 +231,17 @@ function revealHero() {
   });
 }
 
-function revealOnScroll() {
+// On screen at arrival: from the top of the window, or from the section a
+// link points at (/#design), in case the browser hasn't scrolled to it yet.
+function onScreenAtArrival(el) {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  const top = target ? target.getBoundingClientRect().top + window.scrollY : window.scrollY;
+  const r = el.getBoundingClientRect();
+  const elTop = r.top + window.scrollY;
+  return elTop < top + window.innerHeight && elTop + r.height > top;
+}
+
+function revealOnScroll({ skipOnScreen = false } = {}) {
   const groups = [
     '.section-heading',
     '.work',
@@ -237,7 +249,8 @@ function revealOnScroll() {
     '.marquee',
     '.about__bio, .resume__row',
   ];
-  const items = gsap.utils.toArray(groups.join(','));
+  let items = gsap.utils.toArray(groups.join(','));
+  if (skipOnScreen) items = items.filter((el) => !onScreenAtArrival(el));
   if (!items.length) return;
 
   gsap.set(items, { autoAlpha: 0, y: 24 });
