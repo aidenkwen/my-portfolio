@@ -57,8 +57,28 @@ function listenForHurry(onHurry) {
   return () => events.forEach((t) => window.removeEventListener(t, hurry));
 }
 
+// Back on the homepage later in the visit (from a case study, say): no
+// intro and no reveals, so the page the transition slides in is the whole
+// page, not an empty one that then builds itself again.
+const SEEN = 'home-seen';
+function isReturnVisit() {
+  try {
+    const seen = sessionStorage.getItem(SEEN) === '1';
+    sessionStorage.setItem(SEEN, '1');
+    return seen;
+  } catch {
+    return false;
+  }
+}
+
 export function initReveal() {
   if (reducedMotion()) return;
+  if (isReturnVisit()) {
+    // hero.js starts the line and the writing straight away
+    hurried = true;
+    requestAnimationFrame(() => document.dispatchEvent(new Event('hero:photo-in')));
+    return;
+  }
   revealHero();
   revealOnScroll();
 }
