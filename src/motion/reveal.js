@@ -243,11 +243,14 @@ function revealOnScroll() {
   gsap.set(items, { autoAlpha: 0, y: 24 });
 
   // On a fast scroll (px per second) items come in quicker and almost
-  // together, so the page never sits empty while it catches up.
-  const FAST_SCROLL = 1500;
+  // together, so the page never sits empty while it catches up. Touch
+  // screens get a much higher bar: an ordinary flick on a phone is past
+  // 1500, so nearly everything there took the fast path and just appeared.
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  const FAST_SCROLL = touch ? 6000 : 1500;
 
   ScrollTrigger.batch(items, {
-    start: 'top 95%',
+    start: touch ? 'top 88%' : 'top 95%',
     once: true,
     onEnter: (batch, triggers) => {
       const fast = Math.abs(triggers[0]?.getVelocity() ?? 0) > FAST_SCROLL;
