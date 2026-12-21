@@ -17,18 +17,18 @@
 /* The old page fades out quickly and the new one comes in just after, so
    the two are never both on screen at once (no double exposure). */
 ::view-transition-old(root) {
-  animation: vt-leave 160ms ease-in both;
+  animation: vt-leave 220ms ease-in both;
 }
 
 ::view-transition-new(root) {
-  animation: vt-enter 380ms cubic-bezier(0.215, 0.61, 0.355, 1) 160ms both;
+  animation: vt-enter 560ms cubic-bezier(0.215, 0.61, 0.355, 1) 200ms both;
 }
 
 @keyframes vt-leave {
   to { opacity: 0; }
 }
 @keyframes vt-enter {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(40px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -40,7 +40,7 @@
 /* The profile photo glides and resizes between its place in the nav and its
    place in the hero (motion/photo-transition.js), over the page change. */
 ::view-transition-group(profile-photo) {
-  animation-duration: 500ms;
+  animation-duration: 700ms;
   animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 ::view-transition-old(profile-photo),
