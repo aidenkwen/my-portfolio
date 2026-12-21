@@ -8,7 +8,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         event: resolve(__dirname, 'case-study/event.html'),
         tournament: resolve(__dirname, 'case-study/tournament.html'),
-        stash: resolve(__dirname, 'case-study/stash.html'),
+        epic: resolve(__dirname, 'case-study/epic.html'),
       },
     },
   },

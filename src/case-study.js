@@ -36,6 +36,22 @@ function initTimelineLine() {
   window.addEventListener('resize', position);
 }
 
+// EPIC: the "I am a prospective..." dropdown opens and closes; the options
+// are for show and do nothing when clicked.
+function initCtaDemo() {
+  const demo = document.querySelector('[data-cta-demo]');
+  if (!demo) return;
+  const trigger = demo.querySelector('[data-cta-trigger]');
+  const list = demo.querySelector('[data-cta-list]');
+  const setOpen = (open) => {
+    list.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+  };
+  trigger.addEventListener('click', () => setOpen(!list.classList.contains('is-open')));
+  document.addEventListener('click', (e) => { if (!demo.contains(e.target)) setOpen(false); });
+  demo.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); trigger.focus(); } });
+}
+
 function initToc() {
   const links = [...document.querySelectorAll('.cs-toc a')];
   if (!links.length) return;
@@ -182,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLandscapeScroll();
   initTimelineLine();
   initGoals();
+  initCtaDemo();
   initCursor();
   initNavScroll();
 });

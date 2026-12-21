@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EPIC — Aiden Kwen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" />
+    <!-- Spline Sans: EPIC's own font, for the recreated CTA only -->
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <style>body { opacity: 0; }</style>
+  </head>
+  <body>
+    <nav class="nav-bar is-visible" aria-label="Main">
+      <div class="nav-bar__inner">
+        <a href="/" class="nav-bar__home" aria-label="Home"><img src="/profile.jpg" alt="" class="nav-bar__photo" /></a>
+        <div class="nav-bar__links">
+          <a href="/#design" class="nav-bar__link is-active">Case studies</a>
+          <a href="/#motion" class="nav-bar__link">Animations</a>
+          <a href="/#artwork" class="nav-bar__link">Illustrations</a>
+          <a href="/#about" class="nav-bar__link">About me</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="case-study cs">
+      <header class="cs-hero">
+        <h1 class="case-study__title">Moving EPIC to Webflow to keep students and partners up to date</h1>
+        <p class="cs-lede">I redesigned EPIC's website for the first time in a decade and moved it to Webflow, so the team can keep it up to date themselves.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Web Developer</dd></div>
+          <div><dt>Timeline</dt><dd>2026, awaiting launch</dd></div>
+          <div><dt>Skills</dt><dd>Web Design, Content Strategy</dd></div>
+          <div><dt>Tools</dt><dd>Webflow, Webflow CMS</dd></div>
+        </dl>
+      </header>
+
+      <div class="cs-body">
+        <!-- Tentative contents: sections below are placeholders until the case study is written. -->
+        <nav class="cs-toc" aria-label="On this page">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#audit">UX audit</a>
+          <a href="#decision-1">Design decision 1</a>
+          <a href="#final-design">Final design</a>
+          <a href="#reflection">Reflection</a>
+        </nav>
+
+        <div class="cs-content">
+          <section class="cs-section" id="overview">
+            <p class="cs-eyebrow">Overview</p>
+            <p>EPIC is a lab based out of Georgia Tech working to redefine human mobility through intelligent wearable robotics. They reached out to me as a freelancer because their website hadn't been redesigned in 10 years.</p>
+          </section>
+
+          <section class="cs-section" id="problem">
+            <p class="cs-eyebrow">01 / The problem</p>
+            <h2 class="cs-heading">Each of the three groups the site needed to reach was being let down in a different way.</h2>
+            <ul class="cs-features">
+              <li>
+                <h3>Prospective research participants</h3>
+                <p>The patient intake survey was difficult to locate, resulting in zero patient conversions from the website since EPIC’s inception.</p>
+              </li>
+              <li>
+                <h3>Prospective students</h3>
+                <p>The site’s poor user experience (especially on mobile) drove up bounce rate, and unanswered questions got funneled to lab staff instead of being resolved on the site.</p>
+              </li>
+              <li>
+                <h3>Industry partners &amp; donors</h3>
+                <p>The old site wasn’t built with this audience in mind; this redesign presented an opportunity to add clear, dedicated calls to action for them.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="audit">
+            <p class="cs-eyebrow">02 / UX audit</p>
+            <h2 class="cs-heading">I started with a UX audit of the existing WordPress site.</h2>
+            <p>It surfaced three categories of problem:</p>
+            <h3 class="cs-subheading">Broken mobile layouts</h3>
+            <p>The site had never been optimized for mobile, so the formatting broke across the board. In the first meeting with the client, I flagged the interest survey button as the clearest example: a critical entry point that overlapped surrounding text and didn’t read as a button.</p>
+            <h3 class="cs-subheading">Accessibility gaps</h3>
+            <p>Buttons failed WCAG, and images across the site had no alt text. This was especially concerning considering that much of EPIC’s work served seniors and disabled populations.</p>
+            <h3 class="cs-subheading">No audience segmentation</h3>
+            <p>The site was written without a clear audience in mind, so project titles named devices rather than the problems they solved, and the copy assumed a reader who already knew the field. This problem also made its way into page layouts.</p>
+          </section>
+
+          <section class="cs-section" id="decision-1">
+            <p class="cs-eyebrow">03 / Design decision 1</p>
+            <h2 class="cs-heading">I organized the site around who’s visiting, not what the lab does.</h2>
+            <p>Instead of three buttons in the nav, the primary CTA asks visitors to finish a sentence.</p>
+            <figure class="cs-cta-demo" data-cta-demo>
+              <div class="cs-cta-demo__menu">
+                <button type="button" class="cs-cta-demo__trigger" aria-expanded="false" aria-controls="cta-demo-list" data-cta-trigger>
+                  <span>I am a prospective…</span>
+                  <svg class="cs-cta-demo__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="cs-cta-demo__list" id="cta-demo-list" data-cta-list>
+                  <li><button type="button" class="cs-cta-demo__option" data-cta-option>Lab Member</button></li>
+                  <li><button type="button" class="cs-cta-demo__option" data-cta-option>Research Participant</button></li>
+                  <li><button type="button" class="cs-cta-demo__option" data-cta-option>Industry Partner</button></li>
+                </ul>
+              </div>
+            </figure>
+            <aside class="cs-note">
+              <span class="cs-note__label">Client input</span>
+              <p>The lab’s principal investigator and principal research scientist chose early to prioritize research participants over an academic audience, since students and donors tend to be younger and more tech-literate.</p>
+            </aside>
+          </section>
+
+          <section class="cs-section" id="final-design">
+            <p class="cs-eyebrow">04 / Final design</p>
+            <h2 class="cs-heading">Final design headline to come.</h2>
+          </section>
+
+          <section class="cs-section" id="reflection">
+            <p class="cs-eyebrow">05 / Reflection</p>
+            <h2 class="cs-heading">Reflection headline to come.</h2>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/case-study.js"></script>
+  </body>
+</html>

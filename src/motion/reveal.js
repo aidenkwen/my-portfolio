@@ -33,6 +33,30 @@ export const HERO_TEXT_IN = LINES_START + LINE_STAGGER * 2 + LINE_RISE * 0.55;
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// If the visitor starts scrolling while the intro is still playing, the rest
+// of it plays this many times faster, so the page below isn't held up.
+// hero.js listens for HURRY to start the blank line straight away too.
+const HURRY_SPEED = 5;
+export const HURRY = 'hero:hurry';
+let hurried = false;
+export const wasHurried = () => hurried;
+
+function listenForHurry(onHurry) {
+  const keys = new Set(['ArrowDown', 'PageDown', 'End', ' ', 'Space']);
+  const events = ['wheel', 'touchmove', 'keydown', 'scroll'];
+  function hurry(e) {
+    if (e.type === 'keydown' && !keys.has(e.key)) return;
+    if (e.type === 'scroll' && window.scrollY < 4) return;
+    if (e.type === 'wheel' && e.deltaY <= 0) return;
+    events.forEach((t) => window.removeEventListener(t, hurry));
+    hurried = true;
+    onHurry();
+    document.dispatchEvent(new Event(HURRY));
+  }
+  events.forEach((t) => window.addEventListener(t, hurry, { passive: true }));
+  return () => events.forEach((t) => window.removeEventListener(t, hurry));
+}
+
 export function initReveal() {
   if (reducedMotion()) return;
   revealHero();
@@ -86,8 +110,18 @@ function revealHero() {
   // really wraps, and the photo knows where its place is.
   gsap.set([first, rest, photo, navLinks].filter(Boolean), { autoAlpha: 0 });
 
+  // Scrolling during the intro speeds up whatever is left of it (including
+  // the wait for fonts and the start delay, if it hasn't begun yet).
+  let intro = null;
+  const stopListening = listenForHurry(() => {
+    if (!intro) return;
+    if (intro.time() === 0) intro.delay(0).restart(); // still in its start delay
+    intro.timeScale(HURRY_SPEED);
+  });
+
   document.fonts.ready.then(() => {
-    const intro = gsap.timeline({ delay: START });
+    intro = gsap.timeline({ delay: hurried ? 0 : START, onComplete: stopListening });
+    if (hurried) intro.timeScale(HURRY_SPEED);
 
     // 1. The photo, alone, in the middle of the screen; then into its place.
     if (photo) {
@@ -151,19 +185,26 @@ function revealOnScroll() {
   const items = gsap.utils.toArray(groups.join(','));
   if (!items.length) return;
 
-  gsap.set(items, { autoAlpha: 0, y: 28 });
+  gsap.set(items, { autoAlpha: 0, y: 24 });
+
+  // On a fast scroll (px per second) items come in quicker and almost
+  // together, so the page never sits empty while it catches up.
+  const FAST_SCROLL = 1500;
 
   ScrollTrigger.batch(items, {
-    start: 'top 90%',
+    start: 'top 95%',
     once: true,
-    onEnter: (batch) => gsap.to(batch, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 1,
-      ease: 'power3.out',
-      stagger: 0.08,
-      overwrite: true,
-      clearProps: 'transform,opacity,visibility',
-    }),
+    onEnter: (batch, triggers) => {
+      const fast = Math.abs(triggers[0]?.getVelocity() ?? 0) > FAST_SCROLL;
+      gsap.to(batch, {
+        autoAlpha: 1,
+        y: 0,
+        duration: fast ? 0.35 : 0.7,
+        ease: 'power3.out',
+        stagger: fast ? 0.02 : 0.06,
+        overwrite: true,
+        clearProps: 'transform,opacity,visibility',
+      });
+    },
   });
 }

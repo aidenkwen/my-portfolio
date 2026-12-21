@@ -107,6 +107,18 @@ section {
   color: var(--color-accent);
 }
 
+/* A line of body text under a heading, as its subtitle. */
+.section-heading__note {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-ink-muted);
+}
+
 .section-heading + section {
   padding-top: var(--space-lg);
 }

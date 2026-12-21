@@ -711,10 +711,15 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+/* Left column of a two-column list: a label, not a heading, so it's set in
+   the body font (Inter Tight) rather than Satoshi, slightly bold, in full ink. */
 .cs-features h3 {
+  font-family: var(--font-sans);
   font-size: var(--text-base);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-label);
   line-height: 1.6;
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-ink);
 }
 
 .cs-features p {
@@ -1408,3 +1413,114 @@
   color: var(--cs-body);
   text-wrap: pretty;
 }
+
+/* "I am a prospective..." (EPIC): a working copy of the site's primary CTA,
+   a dropdown that finishes the sentence, so the reader tries it the way a
+   visitor would. */
+.cs-cta-demo {
+  margin-block: var(--space-lg);
+  text-align: center;
+}
+
+/* The button and menu copy EPIC's live site (Spline Sans, EPIC gold, square
+   corners, underlined label), not this portfolio's styles. */
+.cs-cta-demo__menu {
+  --epic-gold: #fcb712;
+  --epic-ink: #2b2b2b;
+  position: relative;
+  display: inline-block;
+  font-family: 'Spline Sans', var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.cs-cta-demo__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.75rem 2.75rem 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--epic-gold);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  color: var(--epic-ink);
+  cursor: pointer;
+}
+
+/* Underlined only while the menu is open, as on EPIC's site. */
+.cs-cta-demo__trigger[aria-expanded="true"] > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Sits in the button's wide right padding. */
+.cs-cta-demo__chevron {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  margin-top: -7px;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.cs-cta-demo__trigger[aria-expanded="true"] .cs-cta-demo__chevron { transform: rotate(180deg); }
+
+.cs-cta-demo__list {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  z-index: 5; /* opens over the text below it */
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 0;
+  /* Closed: invisible and a little higher; opens with a short drop and fade. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+}
+
+.cs-cta-demo__list.is-open {
+  box-shadow: var(--shadow-md);
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    visibility 0s;
+}
+
+.cs-cta-demo__option {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: var(--epic-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cs-cta-demo__option:hover,
+.cs-cta-demo__option:focus-visible {
+  background: #eee;
+  outline: none;
+}
+
+.cs-cta-demo__trigger:focus-visible {
+  outline: 2px solid var(--epic-ink);
+  outline-offset: 2px;
+}
+

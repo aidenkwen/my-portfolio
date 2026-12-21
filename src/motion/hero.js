@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Vara from 'vara';
-import { HERO_TEXT_IN } from './reveal.js';
+import { HERO_TEXT_IN, HURRY, wasHurried } from './reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -176,6 +176,16 @@ function initHandwriting() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const articleFor = (text) => (/^[aeiou]/i.test(text) ? 'an' : 'a');
 
+  // The line runs past the blank to the right edge of the content column,
+  // the same edge as the sections below, so it stops at the page padding.
+  const intro = blank.closest('.hero__intro');
+  function fitLine() {
+    if (!intro) return;
+    const gap = intro.getBoundingClientRect().right - blank.getBoundingClientRect().right;
+    line.style.right = `${-Math.max(0, gap)}px`;
+  }
+  window.addEventListener('resize', fitLine);
+
   buildWords(blank, words).then((built) => {
     // The blank fits the longest word and never changes length.
     const widest = Math.max(...built.map((w) => w.widthEm));
@@ -190,7 +200,7 @@ function initHandwriting() {
     articleWidth.a = toEm(article.getBoundingClientRect().width);
     n.style.display = '';
     articleWidth.an = toEm(article.getBoundingClientRect().width);
-    const setArticle = (t) => { article.style.width = articleWidth[t]; };
+    const setArticle = (t) => { article.style.width = articleWidth[t]; fitLine(); };
     let shownArticle = null;
 
     let index = 0;
@@ -223,7 +233,7 @@ function initHandwriting() {
       // While the blank is empty, the space after "is" eases open or closed,
       // sliding the "n" out from (or back behind) the edge.
       if (swapArticle) {
-        current.to(article, { width: articleWidth[next], duration: SWAP, ease: 'power3.inOut' }, 0);
+        current.to(article, { width: articleWidth[next], duration: SWAP, ease: 'power3.inOut', onUpdate: fitLine }, 0);
       }
       current
         .call(() => { resetStrokes(word); showWord(word); }, null, swapArticle ? SWAP : 0)
@@ -237,10 +247,14 @@ function initHandwriting() {
     // The line draws in first, then the first word is written on it.
     shownArticle = articleFor(built[0].text);
     setArticle(shownArticle);
-    gsap.fromTo(line, { scaleX: 0 }, {
+    const lineIn = gsap.fromTo(line, { scaleX: 0 }, {
       scaleX: 1, duration: 0.6, ease: 'power3.inOut', delay: ENTRY_DELAY,
       onComplete: () => { announceLineDrawn(); cycle(); },
     });
+    // Visitor scrolled during the intro: draw the line now, not after the wait.
+    const hurryLine = () => { if (lineIn.progress() === 0) lineIn.delay(0).restart(); };
+    if (wasHurried()) hurryLine();
+    else document.addEventListener(HURRY, hurryLine, { once: true });
 
     // Don't keep writing while the hero is off screen.
     ScrollTrigger.create({
@@ -254,6 +268,7 @@ function initHandwriting() {
     blank.textContent = words[0];
     blank.style.width = 'auto';
     blank.style.height = 'auto';
+    fitLine();
     announceLineDrawn();
   });
 }

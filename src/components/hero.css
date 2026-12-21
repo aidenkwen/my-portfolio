@@ -79,6 +79,8 @@
   margin-left: 0.15em;
 }
 
+/* Runs from the start of the blank to the right edge of the content column
+   (inside the page padding): JS sets `right` to reach it. */
 .hero__blank-line {
   position: absolute;
   left: 0;
@@ -293,11 +295,14 @@
   line-height: 1.5;
 }
 
+/* Dates in body text; the current role's date in the accent teal. */
 .resume__year {
   grid-column: 1 / 3;
-  color: var(--color-ink-muted);
+  color: var(--color-ink-body);
   font-variant-numeric: tabular-nums;
 }
+
+.resume__year--current { color: var(--color-accent); }
 
 .resume__place {
   color: var(--color-ink);
@@ -376,7 +381,7 @@
    Two columns of equal frames, rounded and outlined like the animation cards,
    each with its screenshot running off the bottom-right edge, and a single
    caption line under it: the title in bold ink (teal on hover), then a slash and the
-   subtitle in grey. */
+   client and status in grey. */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -416,11 +421,10 @@
 
 .work:hover .work__media img { transform: translateY(-6px); }
 
+/* Plain inline text, so a long title wraps like a sentence and the slash and
+   client carry on right after it rather than dropping to a line of their own. */
 .work__caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--space-sm);
+  display: block;
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: 1.5;
@@ -432,7 +436,10 @@
   transition: color var(--duration-base) var(--ease-out);
 }
 
-.work__slash { color: var(--color-ink-subtle); }
+.work__slash {
+  margin-inline: var(--space-sm);
+  color: var(--color-ink-subtle);
+}
 
 .work__sub { color: var(--color-ink-muted); }
 

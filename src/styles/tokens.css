@@ -99,6 +99,7 @@
   --weight-bold: 700;
   --weight-black: 800;
   --weight-display: var(--weight-bold);  /* Satoshi headings */
+  --weight-label: var(--weight-medium);  /* left column of two-column lists */
 
   --tracking-display: -0.045em;
   --tracking-heading: -0.035em;
