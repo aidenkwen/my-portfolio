@@ -130,7 +130,14 @@ function initPhotoDock() {
       queued = true;
       requestAnimationFrame(() => { queued = false; build(); });
     };
-    window.addEventListener('resize', rebuild);
+    // Phones fire resize whenever the address bar shows or hides mid-scroll;
+    // rebuilding then made the photo jump, so only a change of width counts.
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      rebuild();
+    });
     new ResizeObserver(rebuild).observe(document.body);
     // The intro (reveal.js) moves the photo in from the middle of the
     // screen; its place is only final once it lands.
@@ -148,7 +155,12 @@ function initPhotoDock() {
     navHome.style.opacity = docked ? '' : '0';
   }
   window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', () => { measure(); update(); });
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return; // address bar, not a real resize
+    lastWidth = window.innerWidth;
+    measure(); update();
+  });
   window.addEventListener('load', () => { measure(); update(); });
   document.addEventListener('hero:photo-in', () => { measure(); update(); });
   update();

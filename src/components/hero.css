@@ -361,6 +361,27 @@
 
 }
 
+/* Phones: the handwritten blank gets a line of its own, so the sentence
+   no longer has to fit "Aiden Kwen is a ______" on one line and the type
+   can be about twice as large. */
+@media (max-width: 640px) {
+  .hero__sentence,
+  .hero__rest {
+    font-size: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 9);
+  }
+
+  .hero__blank {
+    display: block;
+    margin-left: 0;
+    margin-block: 0.1em 0.2em; /* room for the handwriting's descenders */
+  }
+
+  .hero__photo {
+    width: 112px;
+    height: 112px;
+  }
+}
+
 /* Small mobile */
 @media (max-width: 480px) {
   .section__inner--grid {

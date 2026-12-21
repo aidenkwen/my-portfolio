@@ -117,35 +117,20 @@
   opacity: 0.85;
 }
 
-@media (max-width: 640px) {
-  .nav-bar__links { gap: var(--space-md); }
-  .nav-bar__link { font-size: var(--text-sm); }
-}
+/* Short labels (Work, Motion, Art, About) are for phones only. The long
+   label stays in the accessibility tree at every size, so screen readers
+   always hear "Case studies" etc. */
+.nav-bar__label-short { display: none; }
 
-/* Phones: four links and the photo share ~340px. On the narrowest
-   screens the links scroll sideways (with a fade at the edge) rather
-   than shrinking below a readable size. */
-@media (max-width: 420px) {
-  .nav-bar__inner { gap: var(--space-sm); }
-  .nav-bar__links {
-    gap: 12px;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  /* Fade the edge only while there's more to scroll to (motion/nav-scroll.js) */
-  .nav-bar__links[data-more-right] {
-    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
-  }
-  .nav-bar__links[data-more-left] {
-    mask-image: linear-gradient(to right, transparent, #000 20px);
-  }
-  .nav-bar__links[data-more-left][data-more-right] {
-    mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
-  }
-  .nav-bar__links::-webkit-scrollbar { display: none; }
-  .nav-bar__link {
-    font-size: 13px;
+@media (max-width: 640px) {
+  .nav-bar__links { gap: 20px; }
+  .nav-bar__label-short { display: inline; }
+  .nav-bar__label-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
     white-space: nowrap;
   }
 }

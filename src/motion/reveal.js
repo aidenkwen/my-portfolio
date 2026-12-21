@@ -113,7 +113,26 @@ function revealHero() {
   // Scrolling during the intro speeds up whatever is left of it (including
   // the wait for fonts and the start delay, if it hasn't begun yet).
   let intro = null;
+  let photoTweens = [];
+  let photoLanded = false;
+  const photoIn = () => {
+    if (photoLanded) return;
+    photoLanded = true;
+    document.dispatchEvent(new Event('hero:photo-in'));
+  };
+  // Scrolling while the photo is still gliding in from the middle of the
+  // screen would have two animations fighting over it (this glide and the
+  // scroll into the nav, hero.js), which looked janky on phones. So the
+  // photo goes straight to its place, with a quick fade if it wasn't in yet.
+  function settlePhoto() {
+    if (!photo || photoLanded) return;
+    photoTweens.forEach((t) => t.kill());
+    gsap.set(photo, { x: 0, y: 0, scale: 1, clearProps: 'transform' });
+    gsap.to(photo, { autoAlpha: 1, duration: 0.2, ease: 'power1.out' });
+    photoIn();
+  }
   const stopListening = listenForHurry(() => {
+    settlePhoto();
     if (!intro) return;
     if (intro.time() === 0) intro.delay(0).restart(); // still in its start delay
     intro.timeScale(HURRY_SPEED);
@@ -124,22 +143,26 @@ function revealHero() {
     if (hurried) intro.timeScale(HURRY_SPEED);
 
     // 1. The photo, alone, in the middle of the screen; then into its place.
-    if (photo) {
+    if (photo && hurried) {
+      settlePhoto();
+    } else if (photo) {
       const r = photo.getBoundingClientRect();
       const toCentre = {
         x: window.innerWidth / 2 - (r.left + r.width / 2),
         y: window.innerHeight / 2 - (r.top + r.height / 2),
       };
-      intro
-        .fromTo(photo, { autoAlpha: 0, scale: 0.92, ...toCentre }, {
+      photoTweens = [
+        gsap.fromTo(photo, { autoAlpha: 0, scale: 0.92, ...toCentre }, {
           autoAlpha: 1, scale: 1, duration: PHOTO_IN, ease: 'power2.out',
-        }, 0)
-        .to(photo, {
+        }),
+        gsap.to(photo, {
           x: 0, y: 0, duration: PHOTO_MOVE, ease: 'power3.inOut',
           clearProps: 'transform',
           // hero.js measures the photo's place for the scroll into the nav.
-          onComplete: () => document.dispatchEvent(new Event('hero:photo-in')),
-        }, PHOTO_IN + PHOTO_HOLD);
+          onComplete: photoIn,
+        }),
+      ];
+      intro.add(photoTweens[0], 0).add(photoTweens[1], PHOTO_IN + PHOTO_HOLD);
     }
 
     // 2. The headline rises in, line by line, as the photo settles. Each line

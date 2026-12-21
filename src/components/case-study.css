@@ -292,7 +292,11 @@
   line-height: var(--leading-normal);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-md);
-  white-space: nowrap;
+  /* Wraps rather than running on one long line: even hidden, a wide tip
+     widened the page on phones. */
+  width: max-content;
+  max-width: min(260px, 70vw);
+  white-space: normal;
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-out);
@@ -447,6 +451,14 @@
   .section__heading {
     font-size: var(--text-2xl);
   }
+
+  /* Role / Timeline / Skills: two columns on phones, skills on their own row */
+  .case-study__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+  .case-study__meta-item:last-child { grid-column: 1 / -1; }
 
   .problem__cards {
     grid-template-columns: 1fr;
