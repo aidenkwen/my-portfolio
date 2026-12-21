@@ -10,12 +10,14 @@ import { initMarquee } from './motion/marquee.js';
 import { initRive } from './motion/rive.js';
 import { initReveal } from './motion/reveal.js';
 import { initCursor } from './motion/cursor.js';
+import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
 
 // Modules run once the page is parsed, so this needn't wait for
 // DOMContentLoaded; running now means the page's first frame (the one a
 // page transition slides in) already has the reveal states set.
 (() => {
+  initPhotoTransition();
   initReveal();
   initHeroAnimation();
   initMarquee();

@@ -7,6 +7,7 @@ import './components/cursor.css';
 import { initBracketScroll, initLandscapeScroll } from './motion/case-study-scroll.js';
 import { initGoals } from './motion/goals.js';
 import { initCursor } from './motion/cursor.js';
+import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
 import { initTablePrototypes } from './prototypes/table-prototypes.js';
 import { initSplitPrototype } from './prototypes/split-prototype.js';
@@ -191,6 +192,7 @@ function initStepsFocus() {
 // DOMContentLoaded; running now means the page's first frame (the one a
 // page transition slides in) already has the reveal states set.
 (() => {
+  initPhotoTransition();
   initTablePrototypes();
   initSplitPrototype();
   initStepsFocus();

@@ -36,3 +36,18 @@
     navigation: none;
   }
 }
+
+/* The profile photo glides and resizes between its place in the nav and its
+   place in the hero (motion/photo-transition.js), over the page change. */
+::view-transition-group(profile-photo) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+::view-transition-old(profile-photo),
+::view-transition-new(profile-photo) {
+  animation: none;
+  height: 100%;
+}
+::view-transition-old(profile-photo) {
+  display: none;
+}

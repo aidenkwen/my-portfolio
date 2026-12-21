@@ -60,14 +60,26 @@ function listenForHurry(onHurry) {
 // Back on the homepage later in the visit (from a case study, say): no
 // intro and no reveals, so the page the transition slides in is the whole
 // page, not an empty one that then builds itself again.
+// A reload or a fresh visit plays the intro again: only arriving from
+// another page of the site (a link, or Back) counts.
 const SEEN = 'home-seen';
 function isReturnVisit() {
+  let seen = false;
   try {
-    const seen = sessionStorage.getItem(SEEN) === '1';
+    seen = sessionStorage.getItem(SEEN) === '1';
     sessionStorage.setItem(SEEN, '1');
-    return seen;
   } catch {
     return false;
+  }
+  if (!seen) return false;
+  const type = performance.getEntriesByType('navigation')[0]?.type;
+  if (type === 'back_forward') return true;
+  if (type !== 'navigate') return false; // reload
+  try {
+    const from = new URL(document.referrer);
+    return from.host === location.host && from.pathname !== location.pathname;
+  } catch {
+    return false; // no referrer: typed in, bookmark
   }
 }
 
