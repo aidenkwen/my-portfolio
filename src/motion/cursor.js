@@ -1,0 +1,163 @@
+import { gsap } from 'gsap';
+
+// A teal dot in place of the pointer, on every page, for mice and
+// trackpads only. It's 20px, and shrinks to 14px over anything you can click (projects, links,
+// interactive cards). Over text, it narrows into a thin upright bar, the
+// same height as the dot and the same size over any text, like a text
+// cursor, so it doesn't sit on top of the words. Over anything with data-cursor-text (the projects'
+// "View project"), that text is wiped in beside it from the left, in teal
+// with no background (a mask, not a fade); moving off wipes it back the way
+// it came, right to left, into the dot.
+const OFFSET = 18;   // px from the pointer to the label's left edge
+const SHRUNK = 0.7;  // the dot's scale over something hoverable (20px → 14px)
+const DOT = 20;      // px
+const BAR = 2;       // px, the bar's width over text (its height is DOT)
+// Anything clickable or hoverable: links, buttons, the animation cards, the
+// case-study prototypes' tables and the tooltips.
+const HOVERABLE = '[data-cursor-text], a, button, [role="button"], label, select, .card--rive, .be-pick-table, .tooltip';
+// Text fields keep the normal I-beam (cursor.css), so the dot hides over them.
+const TEXT_FIELD = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
+const TEXT = '[data-cursor-text]';
+// The label is clipped from its right edge: wiping in moves that edge out to
+// the right (left to right), wiping out pulls it back to the left.
+const HIDDEN = 'inset(0% 100% 0% 0%)';
+const SHOWN = 'inset(0% 0% 0% 0%)';
+
+export function initCursor() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const dot = document.createElement('div');
+  dot.className = 'cursor';
+  const label = document.createElement('div');
+  label.className = 'cursor-label';
+  [dot, label].forEach((el) => {
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+  });
+  document.documentElement.classList.add('has-cursor');
+
+  const follow = reduced ? 0 : 0.18;
+  const wipe = reduced ? 0 : 0.35;
+  gsap.set(dot, { xPercent: -50, yPercent: -50 });
+  gsap.set(label, { yPercent: -50, clipPath: HIDDEN });
+  const moveTo = (el) => ({
+    x: gsap.quickTo(el, 'x', { duration: follow, ease: 'power3.out' }),
+    y: gsap.quickTo(el, 'y', { duration: follow, ease: 'power3.out' }),
+  });
+  const dotTo = moveTo(dot);
+  const labelTo = moveTo(label);
+
+  let shown = null; // the label's current text, or null when it's hidden
+  let visible = false;
+  let last = { x: 0, y: 0 };
+
+  function show(html) {
+    if (shown === html) return;
+    const swapping = shown !== null;
+    shown = html;
+    const enter = () => {
+      label.innerHTML = html;
+      gsap.fromTo(label, { clipPath: HIDDEN }, {
+        clipPath: SHOWN, duration: wipe, ease: 'power3.out', overwrite: 'auto',
+      });
+    };
+    // Moving straight from one label to another: wipe the old one out (right
+    // to left) first.
+    if (swapping) {
+      gsap.to(label, {
+        clipPath: HIDDEN, duration: wipe * 0.5, ease: 'power2.in',
+        overwrite: 'auto', onComplete: enter,
+      });
+    } else {
+      enter();
+    }
+  }
+
+  function hide() {
+    if (shown === null) return;
+    shown = null;
+    gsap.to(label, {
+      clipPath: HIDDEN, duration: wipe * 0.6, ease: 'power2.in', overwrite: 'auto',
+    });
+  }
+
+  // The dot's shape: 'dot', 'small' (over something clickable) or 'bar'
+  // (over text).
+  let shape = 'dot';
+  function setShape(next) {
+    if (next === shape) return;
+    shape = next;
+    const bar = next === 'bar';
+    gsap.to(dot, {
+      width: bar ? BAR : DOT,
+      scale: next === 'small' ? SHRUNK : 1,
+      duration: reduced ? 0 : 0.25, ease: 'power3.out', overwrite: 'auto',
+    });
+  }
+
+  // Is the pointer over actual words (not just the empty end of a line)?
+  function overTextAt(x, y) {
+    let node; let offset;
+    if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(x, y);
+      node = pos?.offsetNode; offset = pos?.offset;
+    } else if (document.caretRangeFromPoint) {
+      const range = document.caretRangeFromPoint(x, y);
+      node = range?.startContainer; offset = range?.startOffset;
+    }
+    if (!node || node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return false;
+    const parent = node.parentElement;
+    if (!parent || parent.closest('.cursor, .cursor-label')) return false;
+    const range = document.createRange();
+    range.setStart(node, Math.max(0, offset - 1));
+    range.setEnd(node, Math.min(node.length, offset + 1));
+    const box = range.getBoundingClientRect();
+    return x >= box.left - 2 && x <= box.right + 2 && y >= box.top && y <= box.bottom;
+  }
+
+  let overField = false;
+  function react(target, x = last.x, y = last.y) {
+    const field = !!target?.closest?.(TEXT_FIELD);
+    if (field !== overField) {
+      overField = field;
+      gsap.set(dot, { visibility: field ? 'hidden' : 'visible' });
+    }
+    if (target?.closest?.(HOVERABLE)) {
+      setShape('small');
+    } else {
+      setShape(overTextAt(x, y) ? 'bar' : 'dot');
+    }
+    const text = target?.closest?.(TEXT);
+    if (text) show(text.dataset.cursorText);
+    else hide();
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    last = { x: e.clientX, y: e.clientY };
+    if (!visible) {
+      // First move: jump straight to the pointer rather than gliding in.
+      gsap.set(dot, { x: e.clientX, y: e.clientY, visibility: 'visible' });
+      gsap.set(label, { x: e.clientX + OFFSET, y: e.clientY, visibility: 'visible' });
+      visible = true;
+    }
+    dotTo.x(e.clientX);
+    dotTo.y(e.clientY);
+    labelTo.x(e.clientX + OFFSET);
+    labelTo.y(e.clientY);
+    react(e.target, e.clientX, e.clientY);
+  }, { passive: true });
+
+  // The page can scroll under a still pointer, so check what's beneath it.
+  const recheck = () => { if (visible) react(document.elementFromPoint(last.x, last.y)); };
+  window.addEventListener('scroll', recheck, { passive: true });
+
+  document.documentElement.addEventListener('mouseleave', () => {
+    visible = false;
+    shown = null;
+    gsap.set(label, { clipPath: HIDDEN });
+    gsap.set([dot, label], { visibility: 'hidden' });
+    overField = false;
+  });
+}

@@ -1,0 +1,169 @@
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Load and scroll reveals for the homepage.
+//
+// Hero: the photo appears alone in the middle of the screen and glides to its
+// place; then each line of the sentence rises into place from behind a mask
+// (as if set in a slot), with a soft fade, one after another, and the nav
+// links fade in. Then hero.js draws the blank line and starts writing, at
+// HERO_TEXT_IN.
+//
+// Below the hero: headings, cards, the artwork strip and the About section
+// rise a little and fade in once, as they come on screen, staggered when
+// several arrive together.
+
+const START = 0.25;       // just after the page-transition panel starts to leave
+const LINE_RISE = 1.1;    // seconds for a line to rise into place
+const LINE_STAGGER = 0.12;
+const EASE = 'expo.out';  // fast start, long gentle settle
+
+// The intro: the photo appears alone in the middle of the screen, holds,
+// then glides to its place above the headline; the rest of the hero follows.
+const PHOTO_IN = 0.6;     // seconds for the photo to appear
+const PHOTO_HOLD = 0.25;  // seconds it waits in the middle
+const PHOTO_MOVE = 0.9;   // seconds to glide into place
+// The headline starts rising as the photo settles.
+const LINES_START = START + PHOTO_IN + PHOTO_HOLD + PHOTO_MOVE - 0.25;
+
+// When the hero text has mostly settled; hero.js starts the blank line here.
+export const HERO_TEXT_IN = LINES_START + LINE_STAGGER * 2 + LINE_RISE * 0.55;
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function initReveal() {
+  if (reducedMotion()) return;
+  revealHero();
+  revealOnScroll();
+}
+
+// Splits an element's text into one masked block per line, exactly as the
+// browser has already laid it out, so the animated lines match the settled
+// ones: it keeps text-wrap: balance and non-breaking spaces, which GSAP's
+// SplitText measures its own way. Returns the lines and a revert().
+function splitLines(el) {
+  const original = el.innerHTML;
+  const words = el.textContent.trim().split(/ +/); // \u00a0 isn't split on
+  el.innerHTML = '';
+  const spans = words.map((word, i) => {
+    const span = document.createElement('span');
+    span.textContent = word;
+    el.append(span, i < words.length - 1 ? ' ' : '');
+    return span;
+  });
+  const rows = [];
+  spans.forEach((span) => {
+    const top = span.offsetTop;
+    const row = rows.find((r) => Math.abs(r.top - top) < 2);
+    if (row) row.words.push(span.textContent);
+    else rows.push({ top, words: [span.textContent] });
+  });
+  el.innerHTML = '';
+  const lines = rows.map((row) => {
+    const mask = document.createElement('div');
+    mask.style.overflow = 'hidden';
+    const line = document.createElement('div');
+    line.style.whiteSpace = 'nowrap';
+    line.textContent = row.words.join(' ');
+    mask.appendChild(line);
+    el.appendChild(mask);
+    return line;
+  });
+  return { lines, revert: () => { el.innerHTML = original; } };
+}
+
+function revealHero() {
+  const first = document.querySelector('.hero__sentence');
+  const rest = document.querySelector('.hero__rest');
+  if (!first || !rest) return;
+  const photo = document.querySelector('.hero__photo-wrap');
+  const navLinks = document.querySelector('.nav-bar__links');
+
+  // Hidden right away (same frame the page is shown), revealed once the
+  // fonts are in, so the layout is final: the second line is split where it
+  // really wraps, and the photo knows where its place is.
+  gsap.set([first, rest, photo, navLinks].filter(Boolean), { autoAlpha: 0 });
+
+  document.fonts.ready.then(() => {
+    const intro = gsap.timeline({ delay: START });
+
+    // 1. The photo, alone, in the middle of the screen; then into its place.
+    if (photo) {
+      const r = photo.getBoundingClientRect();
+      const toCentre = {
+        x: window.innerWidth / 2 - (r.left + r.width / 2),
+        y: window.innerHeight / 2 - (r.top + r.height / 2),
+      };
+      intro
+        .fromTo(photo, { autoAlpha: 0, scale: 0.92, ...toCentre }, {
+          autoAlpha: 1, scale: 1, duration: PHOTO_IN, ease: 'power2.out',
+        }, 0)
+        .to(photo, {
+          x: 0, y: 0, duration: PHOTO_MOVE, ease: 'power3.inOut',
+          clearProps: 'transform',
+          // hero.js measures the photo's place for the scroll into the nav.
+          onComplete: () => document.dispatchEvent(new Event('hero:photo-in')),
+        }, PHOTO_IN + PHOTO_HOLD);
+    }
+
+    // 2. The headline rises in, line by line, as the photo settles. Each line
+    // gets a mask wrapper of its own; they're removed afterwards, since they
+    // would crop the handwriting's descenders.
+    const mask = document.createElement('div');
+    mask.style.overflow = 'hidden';
+    first.before(mask);
+    mask.appendChild(first);
+    const split = splitLines(rest);
+    gsap.set([first, rest], { autoAlpha: 1 });
+    const lines = [first, ...split.lines];
+    const at = LINES_START - START;
+    intro
+      .fromTo(lines, { yPercent: 105 },
+        { yPercent: 0, duration: LINE_RISE, ease: EASE, stagger: LINE_STAGGER }, at)
+      // The fade is over early, so the end of the move is all settle.
+      .fromTo(lines, { opacity: 0 },
+        { opacity: 1, duration: LINE_RISE * 0.45, ease: 'power1.out', stagger: LINE_STAGGER }, at)
+      .call(() => {
+        mask.replaceWith(first);
+        split.revert();
+        gsap.set(first, { clearProps: 'transform,opacity' });
+      }, null, at + LINE_RISE + LINE_STAGGER * 2);
+
+    // 3. The nav links fade in with the headline.
+    if (navLinks) {
+      intro.fromTo(navLinks, { autoAlpha: 0 }, {
+        autoAlpha: 1, duration: 0.6, ease: 'power1.out', clearProps: 'opacity,visibility',
+      }, at);
+    }
+  });
+}
+
+function revealOnScroll() {
+  const groups = [
+    '.section-heading',
+    '.work',
+    '.card',
+    '.marquee',
+    '.about__bio, .resume__row',
+  ];
+  const items = gsap.utils.toArray(groups.join(','));
+  if (!items.length) return;
+
+  gsap.set(items, { autoAlpha: 0, y: 28 });
+
+  ScrollTrigger.batch(items, {
+    start: 'top 90%',
+    once: true,
+    onEnter: (batch) => gsap.to(batch, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 1,
+      ease: 'power3.out',
+      stagger: 0.08,
+      overwrite: true,
+      clearProps: 'transform,opacity,visibility',
+    }),
+  });
+}

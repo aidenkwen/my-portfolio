@@ -21,21 +21,6 @@
 
 }
 
-.marquee__label {
-  position: fixed;
-  pointer-events: none;
-  z-index: 10;
-  background-color: var(--color-ink);
-  color: var(--color-surface);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-sm);
-  max-width: 300px;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
 .marquee__fade {
   display: none;
 }

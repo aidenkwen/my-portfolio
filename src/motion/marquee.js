@@ -25,33 +25,12 @@ export function initMarquee() {
     gsap.set(track, { x });
   });
 
-  // Smooth slow-down on hover
+  // Smooth slow-down on hover (its caption comes from the cursor, cursor.js)
   track.addEventListener('mouseenter', () => {
     gsap.to(speed, { value: 0, duration: 0.4, ease: 'power2.out' });
   });
 
   track.addEventListener('mouseleave', () => {
     gsap.to(speed, { value: 1, duration: 0.4, ease: 'power2.out' });
-  });
-
-  // Cursor label
-  const label = document.createElement('div');
-  label.classList.add('marquee__label');
-  document.body.appendChild(label);
-
-  track.addEventListener('mousemove', (e) => {
-    const img = e.target.closest('.marquee__img');
-    if (!img) {
-      label.style.opacity = '0';
-      return;
-    }
-    label.innerHTML = img.dataset.label || img.alt;
-    label.style.opacity = '1';
-    label.style.left = `${e.clientX + 12}px`;
-    label.style.top = `${e.clientY + 12}px`;
-  });
-
-  track.addEventListener('mouseleave', () => {
-    label.style.opacity = '0';
   });
 }

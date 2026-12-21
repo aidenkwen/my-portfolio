@@ -7,80 +7,70 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" />
     <style>body { opacity: 0; }</style>
   </head>
   <body>
 
-    <!-- ── Nav bar ── -->
-    <nav class="nav-bar">
-      <div class="nav-bar__inner"></div>
+    <!-- ── Nav bar: always shown; its background appears once you scroll (motion/hero.js) ── -->
+    <nav class="nav-bar is-visible is-at-top" aria-label="Main">
+      <div class="nav-bar__inner">
+        <a href="#top" class="nav-bar__home" aria-label="Back to top"><img src="/profile.jpg" alt="" class="nav-bar__photo" /></a>
+        <div class="nav-bar__links">
+          <a href="#design" class="nav-bar__link">Case studies</a>
+          <a href="#motion" class="nav-bar__link">Animations</a>
+          <a href="#artwork" class="nav-bar__link">Illustrations</a>
+          <a href="#about" class="nav-bar__link">About me</a>
+        </div>
+      </div>
     </nav>
 
-    <!-- ── Hero ── -->
-    <section class="hero">
-      <img src="/profile.png" alt="Aiden Kwen" class="hero__profile" />
-      <div class="hero__line">
-        <div class="hero__item">
-          <span class="hero__title">Visual Designer.</span>
-          <a href="#design" class="hero__brace">
-            <span class="hero__brace-line"></span>
-            <span class="hero__brace-label">Case Studies</span>
-          </a>
-        </div>
-
-        <div class="hero__item">
-          <span class="hero__title">Motion Designer.</span>
-          <a href="#motion" class="hero__brace">
-            <span class="hero__brace-line"></span>
-            <span class="hero__brace-label">Animations</span>
-          </a>
-        </div>
-
-        <div class="hero__item">
-          <span class="hero__title">Artist.</span>
-          <a href="#artwork" class="hero__brace">
-            <span class="hero__brace-line"></span>
-            <span class="hero__brace-label">Artwork</span>
-          </a>
-        </div>
-
-        <div class="hero__item">
-          <span class="hero__title">Human.</span>
-          <a href="#about" class="hero__brace">
-            <span class="hero__brace-line"></span>
-            <span class="hero__brace-label">About Me</span>
-          </a>
-        </div>
+    <!-- ── Hero: a fill-in-the-blank sentence; the blank is handwritten,
+         erased and rewritten in a loop (motion/hero.js) ── -->
+    <section class="hero" id="top">
+      <div class="hero__intro">
+        <div class="hero__photo-wrap"><img src="/profile.jpg" alt="" class="hero__photo" /></div>
+        <h1 class="hero__sr">Aiden Kwen is a product designer, web developer, illustrator and human who turns messy problems into simple solutions.</h1>
+        <p class="hero__sentence" aria-hidden="true">
+          Aiden Kwen is <span class="hero__article">a<span class="hero__article-n">n</span></span>
+          <span class="hero__blank" data-words="product designer|web developer|illustrator|human"><span class="hero__blank-line"></span></span>
+        </p>
+        <p class="hero__rest" aria-hidden="true">who turns messy&nbsp;problems into simple solutions.</p>
       </div>
     </section>
 
     <!-- ── Case Studies ── -->
-    <h2 id="design" class="section-heading">Selected product design work</h2>
+    <h2 id="design" class="section-heading">Selected <span class="section-heading__accent">product design</span> work</h2>
     <section class="section">
-      <div class="section__inner section__inner--thirds">
-        <a href="/case-study/event.html" class="card card--dark">
-          <canvas class="rive-canvas" data-rive="event_case_study.riv"></canvas>
+      <div class="section__inner work-grid">
+        <a href="/case-study/event.html" class="work" data-cursor-text="View project">
+          <span class="work__media"><img src="/Event Guest List.png" alt="" loading="lazy" /></span>
+          <span class="work__caption"><span class="work__title">Saving 22.5 hours per event with tables that show capacity at a glance</span><span class="work__slash" aria-hidden="true">/</span><span class="work__sub">Golden Nugget Las Vegas</span></span>
         </a>
-        <a href="/case-study/tournament.html" class="card card--dark">
-          <canvas class="rive-canvas" data-rive="tournament_case_study.riv"></canvas>
+        <a href="/case-study/tournament.html" class="work" data-cursor-text="View project">
+          <span class="work__media"><img src="/Registration Flow 1.png" alt="" loading="lazy" /></span>
+          <span class="work__caption"><span class="work__title">Blackjack tournament registration</span><span class="work__slash" aria-hidden="true">/</span><span class="work__sub">Golden Nugget Las Vegas</span></span>
         </a>
-        <a href="/case-study/stash.html" class="card card--dark">
-          <canvas class="rive-canvas" data-rive="stash_case_study.riv"></canvas>
+        <a href="/case-study/stash.html" class="work" data-cursor-text="View project">
+          <span class="work__media"></span>
+          <span class="work__caption"><span class="work__title">Stash</span><span class="work__slash" aria-hidden="true">/</span><span class="work__sub">Turning shopping into saving</span></span>
         </a>
       </div>
     </section>
 
     <!-- ── Motion / Animations ── -->
-    <h2 id="motion" class="section-heading">Selected motion design work</h2>
+    <h2 id="motion" class="section-heading">Selected <span class="section-heading__accent">motion design</span> work</h2>
     <section class="section">
       <div class="section__inner section__inner--grid">
         <div class="card card--rive">
+          <span class="card__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.04 4.04 10.6 20l2.33-7.07L20 10.6z"/></svg>Interactive</span>
           <canvas class="rive-canvas" data-rive="laptop.riv"></canvas>
         </div>
         <div class="card card--rive">
+          <span class="card__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.04 4.04 10.6 20l2.33-7.07L20 10.6z"/></svg>Interactive</span>
           <canvas class="rive-canvas" data-rive="eureka logo.riv"></canvas>
         </div>
         <div class="card card--rive">
@@ -90,19 +80,24 @@
           <canvas class="rive-canvas" data-rive="legos.riv"></canvas>
         </div>
         <div class="card card--rive">
+          <span class="card__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.04 4.04 10.6 20l2.33-7.07L20 10.6z"/></svg>Interactive</span>
+          <canvas class="rive-canvas" data-rive="stash_case_study.riv"></canvas>
+        </div>
+        <div class="card card--rive">
           <canvas class="rive-canvas" data-rive="batman.riv"></canvas>
         </div>
         <div class="card card--rive">
           <canvas class="rive-canvas" data-rive="marty supreme.riv"></canvas>
         </div>
         <div class="card card--rive">
+          <span class="card__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.04 4.04 10.6 20l2.33-7.07L20 10.6z"/></svg>Interactive</span>
           <canvas class="rive-canvas" data-rive="balatro.riv"></canvas>
         </div>
       </div>
     </section>
 
     <!-- ── Artwork ── -->
-    <h2 id="artwork" class="section-heading">Selected artwork</h2>
+    <h2 id="artwork" class="section-heading">Selected <span class="section-heading__accent">artwork</span></h2>
     <section class="section section--flush">
       <div class="marquee">
         <div class="marquee__track">
@@ -120,95 +115,69 @@
     </section>
 
     <!-- ── About ── -->
-    <h2 id="about" class="section-heading">About me</h2>
+    <h2 id="about" class="section-heading">About <span class="section-heading__accent">me</span></h2>
     <section class="section">
       <div class="section__inner about">
         <div class="about__row">
           <div class="about__text">
-            <h2 class="about__name">Hey! I'm Aiden.</h2>
             <p class="about__bio">I'm the product of a childhood spent drawing, editing, and designing on screens and a college education focused on storytelling and understanding audiences. Whether it's art, websites, or interactive experiences, I have a deep love and appreciation for creating things.</p>
             <p class="about__bio">When I'm not working, I love spending time with my two cats, staying active, and listening to music. I've also recently gotten back into reading and collecting comic books.</p>
-            <a href="/Aiden Kwen Resume.pdf" target="_blank" class="about__link">Resume <svg class="about__link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><g class="arrow-group"><line class="arrow-line" x1="2" y1="8" x2="13" y2="8" /><polyline class="arrow-head" points="9.5,4.5 13,8 9.5,11.5" /></g></svg></a>
-          </div>
-          <div class="vinyl" id="spotify">
-            <div class="vinyl__box">
-              <div class="vinyl__box-bg" id="vinyl-bg"></div>
-              <span class="vinyl__badge" id="vinyl-badge"></span>
-              <div class="vinyl__record">
-                <svg viewBox="0 0 200 200">
-                  <defs>
-                    <clipPath id="art-clip"><circle cx="100" cy="100" r="30"/></clipPath>
-                    <!-- Hourglass light: top-left to bottom-right -->
-                    <linearGradient id="hg-tl" x1="0.15" y1="0" x2="0.85" y2="1">
-                      <stop offset="0%" stop-color="#fff" stop-opacity="0.16"/>
-                      <stop offset="30%" stop-color="#fff" stop-opacity="0.06"/>
-                      <stop offset="50%" stop-color="#fff" stop-opacity="0"/>
-                      <stop offset="70%" stop-color="#fff" stop-opacity="0.06"/>
-                      <stop offset="100%" stop-color="#fff" stop-opacity="0.16"/>
-                    </linearGradient>
-                    <!-- Hourglass light: top-right to bottom-left -->
-                    <linearGradient id="hg-tr" x1="0.85" y1="0" x2="0.15" y2="1">
-                      <stop offset="0%" stop-color="#fff" stop-opacity="0.14"/>
-                      <stop offset="30%" stop-color="#fff" stop-opacity="0.05"/>
-                      <stop offset="50%" stop-color="#fff" stop-opacity="0"/>
-                      <stop offset="70%" stop-color="#fff" stop-opacity="0.05"/>
-                      <stop offset="100%" stop-color="#fff" stop-opacity="0.14"/>
-                    </linearGradient>
-                    <!-- Vertical highlight band -->
-                    <linearGradient id="hg-vert" x1="0.5" y1="0" x2="0.5" y2="1">
-                      <stop offset="0%" stop-color="#fff" stop-opacity="0.12"/>
-                      <stop offset="35%" stop-color="#fff" stop-opacity="0.02"/>
-                      <stop offset="50%" stop-color="#fff" stop-opacity="0"/>
-                      <stop offset="65%" stop-color="#fff" stop-opacity="0.02"/>
-                      <stop offset="100%" stop-color="#fff" stop-opacity="0.12"/>
-                    </linearGradient>
-                    <!-- Rim light -->
-                    <radialGradient id="rim-light" cx="50%" cy="50%" r="50%">
-                      <stop offset="93%" stop-color="#fff" stop-opacity="0"/>
-                      <stop offset="96.5%" stop-color="#fff" stop-opacity="0.06"/>
-                      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  <circle cx="100" cy="100" r="98" fill="#111"/>
-                  <circle cx="100" cy="100" r="94" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="91" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="88" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="85" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="82" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="79" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="76" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="73" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="70" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="67" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="64" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="61" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="58" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="55" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="52" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="49" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="46" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="43" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="40" fill="none" stroke="#1e1e1e" stroke-width="0.3"/>
-                  <circle cx="100" cy="100" r="37" fill="none" stroke="#222" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="98" fill="url(#hg-tl)"/>
-                  <circle cx="100" cy="100" r="98" fill="url(#hg-tr)"/>
-                  <circle cx="100" cy="100" r="98" fill="url(#hg-vert)"/>
-                  <circle cx="100" cy="100" r="98" fill="url(#rim-light)"/>
-                  <circle id="vinyl-art-placeholder" cx="100" cy="100" r="30" fill="#2a2a2a"/>
-                  <image id="vinyl-art" clip-path="url(#art-clip)" x="70" y="70" width="60" height="60" href=""/>
-                  <circle cx="100" cy="100" r="5" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="0.5"/>
-                  <circle cx="100" cy="100" r="2" fill="#fafaf9"/>
-                </svg>
-              </div>
-            </div>
-            <div class="vinyl__ticker">
-              <div class="vinyl__ticker-track" id="spotify-ticker">
-                <span>Nothing currently playing&nbsp;&nbsp;&bull;&nbsp;&nbsp;Nothing currently playing&nbsp;&nbsp;&bull;&nbsp;&nbsp;</span>
-                <span>Nothing currently playing&nbsp;&nbsp;&bull;&nbsp;&nbsp;Nothing currently playing&nbsp;&nbsp;&bull;&nbsp;&nbsp;</span>
-              </div>
-            </div>
           </div>
         </div>
+        <ol class="resume">
+          <li class="resume__row">
+            <span class="resume__year">2026</span>
+            <div>
+              <p class="resume__place">Freelance</p>
+              <p class="resume__role">Visual Designer</p>
+            </div>
+          </li>
+          <li class="resume__row">
+            <span class="resume__year">2025</span>
+            <div>
+              <p class="resume__place">Golden Nugget Las Vegas</p>
+              <p class="resume__role">Product Design Intern, Marketing</p>
+            </div>
+          </li>
+          <li class="resume__row">
+            <span class="resume__year">2024–25</span>
+            <div>
+              <p class="resume__place">The Palmer Group</p>
+              <p class="resume__role">CES Fellow</p>
+            </div>
+          </li>
+          <li class="resume__row">
+            <span class="resume__year">2024–25</span>
+            <div>
+              <p class="resume__place">Semantic Forensics, Newhouse School</p>
+              <p class="resume__role">Product Design Intern</p>
+            </div>
+          </li>
+          <li class="resume__row">
+            <span class="resume__year">2024–25</span>
+            <div>
+              <p class="resume__place">Being Patient</p>
+              <p class="resume__role">Web Developer</p>
+            </div>
+          </li>
+        </ol>
+        <!-- Awards, laid out like the experience above -->
+        <ol class="resume" aria-label="Awards">
+          <li class="resume__row">
+            <span class="resume__year">2025</span>
+            <div>
+              <p class="resume__place">AEJMC Festival of Visual &amp; Interactive Media</p>
+              <p class="resume__role">Gold, Student Interactive &amp; Motion Design (Wing Watch)</p>
+            </div>
+          </li>
+          <li class="resume__row">
+            <span class="resume__year">2025</span>
+            <div>
+              <p class="resume__place">BEA Festival of the Media Arts</p>
+              <p class="resume__role">Silver, Interactive Multimedia (Wing Watch)</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 

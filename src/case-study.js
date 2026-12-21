@@ -1,9 +1,16 @@
 import './styles/tokens.css';
 import './styles/base.css';
+import './components/nav.css';
 import './components/case-study.css';
 import './components/transition.css';
+import './components/cursor.css';
 import { initTransition } from './motion/transition.js';
 import { initBracketScroll, initLandscapeScroll } from './motion/case-study-scroll.js';
+import { initGoals } from './motion/goals.js';
+import { initCursor } from './motion/cursor.js';
+import { initNavScroll } from './motion/nav-scroll.js';
+import { initTablePrototypes } from './prototypes/table-prototypes.js';
+import { initSplitPrototype } from './prototypes/split-prototype.js';
 
 function initTimelineLine() {
   const timeline = document.querySelector('.timeline');
@@ -29,9 +36,152 @@ function initTimelineLine() {
   window.addEventListener('resize', position);
 }
 
+function initToc() {
+  const links = [...document.querySelectorAll('.cs-toc a')];
+  if (!links.length) return;
+  const sections = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = -1;
+  let frame = 0;
+
+  // The active chapter is the last one whose top has passed 30% down the
+  // screen. It's worked out from the scroll position on every frame, so when
+  // the page glides past several chapters the highlight sweeps through each.
+  function show(at) {
+    current = at;
+    links.forEach((a, i) => {
+      a.classList.toggle('is-active', i === at);
+      // Each link steps back by its distance from the active chapter.
+      a.style.setProperty('--depth', Math.abs(i - at));
+      if (i === at) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  // The highlight walks one chapter at a time toward the target, so a long
+  // jump still sweeps through every chapter in between rather than skipping.
+  let target = -1;
+  let stepTimer = 0;
+  const STEP_MS = 70;
+
+  function setActive(at) {
+    target = at;
+    if (current === -1 || reduced.matches) {
+      show(at);
+      return;
+    }
+    if (stepTimer || at === current) return;
+    const step = () => {
+      if (current === target) {
+        stepTimer = 0;
+        return;
+      }
+      show(current + Math.sign(target - current));
+      stepTimer = setTimeout(step, STEP_MS);
+    };
+    step();
+  }
+
+  function update() {
+    frame = 0;
+    const line = window.innerHeight * 0.3;
+    let at = 0;
+    sections.forEach((section, i) => {
+      if (section && section.getBoundingClientRect().top <= line) at = i;
+    });
+    setActive(at);
+  }
+
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
+
+  // Clicking a chapter glides there instead of jumping. Longer trips take a
+  // little longer (capped), on an ease-in-out so it starts and lands softly.
+  let glide = 0;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  links.forEach((a, i) => {
+    a.addEventListener('click', (event) => {
+      const section = sections[i];
+      if (!section) return;
+      event.preventDefault();
+      const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      const from = window.scrollY;
+      const to = Math.max(0, Math.min(
+        from + section.getBoundingClientRect().top - margin,
+        document.documentElement.scrollHeight - window.innerHeight,
+      ));
+      history.replaceState(null, '', `#${section.id}`);
+      cancelAnimationFrame(glide);
+
+      if (reduced.matches || Math.abs(to - from) < 2) {
+        window.scrollTo(0, to);
+        section.focus?.({ preventScroll: true });
+        return;
+      }
+
+      const duration = Math.min(1100, 450 + Math.abs(to - from) * 0.12);
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        window.scrollTo(0, from + (to - from) * ease(t));
+        if (t < 1) glide = requestAnimationFrame(step);
+      };
+      glide = requestAnimationFrame(step);
+    });
+  });
+
+  // A wheel or touch during the glide hands control back straight away.
+  const stop = () => cancelAnimationFrame(glide);
+  window.addEventListener('wheel', stop, { passive: true });
+  window.addEventListener('touchstart', stop, { passive: true });
+}
+
+function initStepsFocus() {
+  const list = document.querySelector('.cs-steps');
+  if (!list) return;
+  const items = [...list.children];
+  let frame = 0;
+
+  function update() {
+    frame = 0;
+    const mid = window.innerHeight / 2;
+    const listRect = list.getBoundingClientRect();
+    // Only emphasize while the list is around the middle of the screen
+    if (listRect.bottom < mid - 150 || listRect.top > mid + 150) {
+      list.classList.remove('is-tracking');
+      items.forEach((li) => li.classList.remove('is-current'));
+      return;
+    }
+    let best = null;
+    let bestDist = Infinity;
+    items.forEach((li) => {
+      const r = li.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bestDist) { bestDist = d; best = li; }
+    });
+    list.classList.add('is-tracking');
+    items.forEach((li) => li.classList.toggle('is-current', li === best));
+  }
+
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initTablePrototypes();
+  initSplitPrototype();
+  initStepsFocus();
+  initToc();
   initTransition();
   initBracketScroll();
   initLandscapeScroll();
   initTimelineLine();
+  initGoals();
+  initCursor();
+  initNavScroll();
 });

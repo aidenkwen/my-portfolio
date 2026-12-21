@@ -1,0 +1,45 @@
+/* ── Cursor ──
+   On every page, with a mouse or trackpad, the pointer is a teal dot that
+   20px across and shrinks to 14px over anything hoverable
+   (motion/cursor.js).
+   Beside it, "View project" is wiped in, in teal, over the projects. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Text fields keep the I-beam; the dot hides over them (motion/cursor.js). */
+html.has-cursor input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']),
+html.has-cursor textarea,
+html.has-cursor [contenteditable='true'] {
+  cursor: text !important;
+}
+
+.cursor,
+.cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.cursor {
+  width: 20px;   /* DOT in motion/cursor.js */
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+/* Revealed and hidden with a clip-path wipe (motion/cursor.js). */
+.cursor-label {
+  width: max-content;
+  max-width: 300px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  color: var(--color-accent);
+}

@@ -7,21 +7,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" />
     <style>body { opacity: 0; }</style>
   </head>
   <body>
+    <nav class="nav-bar is-visible" aria-label="Main">
+      <div class="nav-bar__inner">
+        <a href="/" class="nav-bar__home" aria-label="Home"><img src="/profile.jpg" alt="" class="nav-bar__photo" /></a>
+        <div class="nav-bar__links">
+          <a href="/#design" class="nav-bar__link is-active">Case studies</a>
+          <a href="/#motion" class="nav-bar__link">Animations</a>
+          <a href="/#artwork" class="nav-bar__link">Illustrations</a>
+          <a href="/#about" class="nav-bar__link">About me</a>
+        </div>
+      </div>
+    </nav>
+
     <main class="case-study">
-      <a href="/" class="case-study__back">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><g class="arrow-group"><line class="arrow-line" x1="3" y1="8" x2="13" y2="8"/><polyline class="arrow-head" points="7,4 3,8 7,12"/></g></svg>
-        Back
-      </a>
       <h1 class="case-study__title">Turning shopping into saving</h1>
       <p class="case-study__desc">Stash is an e-commerce experience that turns the act of checking out into an act of saving, helping compulsive shoppers build healthier habits without losing the thrill of checkout.</p>
       <div class="case-study__meta">
@@ -39,7 +44,7 @@
         </div>
       </div>
       <section class="problem">
-        <span class="section__badge">The Problem</span>
+        <span class="section__badge">The problem</span>
         <h2 class="section__heading">How might we capture the essence of online shopping without the guilt?</h2>
         <p class="section__subtitle">Interviewing self-described online shopping addicts revealed where existing e-commerce experiences often fall short.</p>
         <div class="landscape">

@@ -1,157 +1,148 @@
-/* ── Nav bar ── */
-.nav-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 48px;
-  z-index: 99;
-  background: rgba(250, 250, 249, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.nav-bar.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.nav-bar__inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-xl);
-  height: 100%;
-  padding-inline: var(--space-lg);
-}
-
-/* Labels when inside the nav */
-.nav-bar__inner .hero__brace-label {
-  margin: 0;
-  cursor: pointer;
-}
-
-
-/* ── Hero ── */
+/* ── Hero ──
+   "Aiden Kwen is a ______ / who turns messy problems into simple…"
+   A fill-in-the-blank sentence. The blank is handwritten, held, erased
+   stroke by stroke and rewritten with the next word (motion/hero.js). */
 .hero {
   min-height: 100svh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-md) clamp(16px, 4vw, 128px);
+  padding: var(--nav-height) var(--page-gutter);
   overflow: hidden;
-  gap: clamp(32px, 4vw, 64px);
 }
 
-.hero__profile {
-  width: clamp(120px, 12vw, 180px);
-  height: clamp(120px, 12vw, 180px);
+/* "Aiden Kwen is a ______" always on one line: the type shrinks with the
+   window so the whole sentence (about 16.5em) fits. */
+.hero__sentence {
+  margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 18);
+  font-weight: var(--weight-display);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-ink);
+}
+
+/* Stacks the two lines of the sentence, left-aligned to the same edge as
+   the sections below. */
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: var(--content-max);
+  text-align: left;
+}
+
+/* The rest of the sentence, in the same type and line height as the first
+   line, with no gap between them, so all three lines are evenly spaced. It
+   wraps (balanced) where the first line never does. */
+.hero__rest {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 18);
+  font-weight: var(--weight-display);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+/* A larger copy of the nav photo above the headline. As the page scrolls
+   it glides up and shrinks into the nav's photo, then hands over to it
+   (motion/hero.js). Above the nav, so it isn't hidden behind it on the way. */
+.hero__photo-wrap {
+  margin-bottom: var(--space-lg);
+}
+
+.hero__photo {
+  position: relative;
+  z-index: calc(var(--z-nav) + 1);
+  display: block;
+  width: 144px;
+  height: 144px;
   border-radius: var(--radius-full);
   object-fit: cover;
-  opacity: 0;
-  transform: scale(0.8);
+  transform-origin: top left;
 }
 
-/* Single line holding all items */
-.hero__line {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: clamp(8px, 1.5vw, 32px);
-}
-
-/* Each item: title stacked above its brace, sized by content */
-.hero__item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 0 0 auto;
-  opacity: 0;
-  transform: translateY(32px);
-  cursor: pointer;
-}
-
-.hero__title {
-  font-family: var(--font-heading);
-  font-size: clamp(24px, 3.5vw, 52px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-  white-space: nowrap;
-}
-
-/* ── Underbrace ── */
-.hero__brace {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 80%;
-  margin-top: var(--space-sm);
-  text-decoration: none;
-  color: var(--color-ink-muted);
-  transition: color 0.2s ease;
-}
-
-.hero__item:hover .hero__brace {
-  color: var(--color-accent);
-}
-
-.hero__item:hover .hero__brace-line {
-  border-color: var(--color-accent);
-}
-
-.hero__item:hover .hero__brace-line::after {
-  background-color: var(--color-accent);
-}
-
-.hero__item:hover .hero__brace-label {
-  color: var(--color-accent);
-}
-
-/* The bracket shape: horizontal line with a center tick down */
-.hero__brace-line {
-  width: 100%;
-  height: 12px;
+/* The space the handwriting goes in. It has no text of its own, so its
+   bottom edge sits on the sentence's baseline, and so does the line.
+   JS sets its width to fit the longest word. */
+.hero__blank {
   position: relative;
-  border-left: 1.5px solid var(--color-border);
-  border-right: 1.5px solid var(--color-border);
-  border-bottom: 1.5px solid var(--color-border);
-  border-radius: 0 0 4px 4px;
-  transition: border-color 0.2s ease;
+  display: inline-block;
+  width: 6em;
+  height: 1em;
+  margin-left: 0.15em;
 }
 
-/* Center tick pointing down */
-.hero__brace-line::after {
-  content: '';
+.hero__blank-line {
   position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
-  width: 1.5px;
-  height: 6px;
-  background-color: var(--color-border);
-  transition: background-color 0.2s ease;
+  left: 0;
+  right: 0;
+  bottom: -0.06em;
+  height: max(2px, 0.035em);
+  border-radius: 1px;
+  background: var(--color-ink);
+  transform-origin: left center;
 }
 
-.hero__brace-label {
-  margin-top: 10px;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  z-index: 100;
+/* Each word is its own SVG (built by Vara.js), stacked in the blank,
+   left-aligned, and placed by JS so its letters sit on the line. */
+.hero__word {
+  position: absolute;
+  left: 0.12em;
+  overflow: visible;
+  color: var(--color-accent);
+  visibility: hidden;
+}
+
+.hero__word.is-current {
+  visibility: visible;
+}
+
+/* Always holds "an". JS sets its width to fit "a" or "an" and eases
+   between them; the clip hides the "n" while there's no room for it, so it
+   slides out from behind the edge as the space opens. (clip-path rather
+   than overflow, which would knock the word off the baseline.) */
+.hero__article {
+  display: inline-block;
+  text-align: left;
+  clip-path: inset(-0.5em 0 -0.5em 0);
+}
+
+
+/* Screen readers get the whole line at once instead of the animation. */
+.hero__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nav-bar__home:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar::before {
+    transition: none;
+  }
 }
 
 /* ── Sections ── */
 .section {
-  padding: var(--space-2xl) clamp(24px, 6vw, 128px);
+  padding: var(--space-2xl) var(--page-gutter);
 }
 
 .section--flush {
@@ -159,7 +150,7 @@
 }
 
 .section__inner {
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin-inline: auto;
   display: flex;
   flex-direction: column;
@@ -179,52 +170,40 @@
 .section__inner--grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: 200px;
+  grid-template-rows: 220px 220px 220px;
   gap: var(--space-sm);
 }
 
-/* Row 1: laptop (9col, 3 rows) + eureka/typing/legos stacked (3col, 1 row each) */
-.section__inner--grid > :nth-child(1) { grid-column: span 9; grid-row: span 3; }
-.section__inner--grid > :nth-child(2) { grid-column: span 3; }
-.section__inner--grid > :nth-child(3) { grid-column: span 3; }
-.section__inner--grid > :nth-child(4) { grid-column: span 3; }
-/* Row 2: batman/marty/balatro (4col each) */
-.section__inner--grid > :nth-child(5) { grid-column: span 4; }
-.section__inner--grid > :nth-child(6) { grid-column: span 4; }
-.section__inner--grid > :nth-child(7) { grid-column: span 4; }
+/* Laptop with a 2×2 block beside it (eureka and Stash over typing and Legos),
+   then batman, ping-pong and Joker along the bottom. Phones use a simpler grid. */
+@media (min-width: 769px) {
+  .section__inner--grid {
+    grid-template-areas:
+      "L L L L L L E E E S S S"
+      "L L L L L L T T T G G G"
+      "B B B B M M M M J J J J";
+  }
+  .section__inner--grid > :nth-child(1) { grid-area: L; }
+  .section__inner--grid > :nth-child(2) { grid-area: E; }
+  .section__inner--grid > :nth-child(3) { grid-area: T; }
+  .section__inner--grid > :nth-child(4) { grid-area: G; }
+  .section__inner--grid > :nth-child(5) { grid-area: S; }
+  .section__inner--grid > :nth-child(6) { grid-area: B; }
+  .section__inner--grid > :nth-child(7) { grid-area: M; }
+  .section__inner--grid > :nth-child(8) { grid-area: J; }
+}
 
 /* ── Cards ── */
 .card {
   border-radius: var(--radius-lg);
   padding: var(--space-xl) var(--space-lg);
-  border: 1px solid var(--color-border);
+  border: var(--stroke-hairline) solid var(--color-border);
   background: var(--color-surface);
-}
-
-.card--dark {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  border: none;
-  display: flex;
-  flex-direction: column-reverse;
-  overflow: hidden;
-  padding: var(--space-sm);
-  aspect-ratio: 1;
-  border-radius: 24px;
-  position: relative;
-}
-
-.card--dark .rive-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .card__label {
   font-size: var(--text-sm);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: var(--weight-medium);
   color: var(--color-ink-muted);
 }
 
@@ -243,6 +222,7 @@
 
 /* ── Rive placeholders ── */
 .card--rive {
+  position: relative;
   padding: var(--space-md) var(--space-lg);
   display: flex;
   align-items: center;
@@ -250,7 +230,7 @@
   background: var(--color-surface);
   overflow: hidden;
   border: none;
-  border-radius: 24px;
+  border-radius: var(--radius-2xl);
   box-shadow: none;
 }
 
@@ -280,184 +260,55 @@
   align-items: start;
 }
 
-.about__name {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-lg);
-}
-
 .about__bio {
   font-size: var(--text-base);
-  color: var(--color-ink-muted);
+  color: var(--color-ink-body);
   margin-top: var(--space-md);
 }
 
-.about__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  margin-top: var(--space-md);
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--color-accent);
+/* No gap above the first paragraph, right under the heading. */
+.about__bio:first-child {
+  margin-top: 0;
 }
 
-.about__link-arrow {
-  flex-shrink: 0;
-}
-
-.about__link-arrow .arrow-group {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.about__link-arrow .arrow-line {
-  stroke-dasharray: 11;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.about__link-arrow .arrow-head {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.about__link:hover {
-  color: var(--color-accent-hover);
-}
-
-.about__link:hover .arrow-line {
-  stroke-dashoffset: 4;
-}
-
-.about__link:hover .arrow-head {
-  transform: translateX(-4px);
-}
-
-.about__link:active .arrow-group {
-  transform: translateX(3px);
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.about__link:active .arrow-line {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.about__link:active .arrow-head {
-  transform: translateX(0);
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* ── Vinyl / Spotify ── */
-.vinyl {
-  display: flex;
-  flex-direction: column;
-  border-radius: 24px;
-  border: none;
-  background: var(--color-surface);
-  overflow: hidden;
-  color: inherit;
-  padding: var(--space-sm) var(--space-sm) 0;
-}
-
-.vinyl__box {
-  background: #e8e8e6;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-  padding-top: var(--space-lg);
-  border-radius: 16px;
-  position: relative;
-}
-
-.vinyl__box-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  filter: blur(24px) saturate(1.2);
-  transform: scale(1.3);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.vinyl__box-bg.is-visible {
-  opacity: 1;
-}
-
-.vinyl__badge {
-  display: block;
-  position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--color-ink-muted);
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  line-height: 1.4;
-  z-index: 1;
-}
-
-.vinyl__record {
-  width: 180px;
-  height: 180px;
-  /* show top ~50% */
-  margin-bottom: -90px;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.vinyl__record svg {
+/* ── Resume ──
+   Under the bio: the year in one column, the place (in ink) with the role
+   under it (in grey) in the next. Nothing is bolded. Each row sits on the
+   same 12-column grid as the animations above (8px gutters), so the place
+   starts on column 3, in line with the grid. */
+.resume {
+  list-style: none;
   width: 100%;
-  height: 100%;
-  display: block;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
 }
 
-.vinyl--playing .vinyl__record {
-  animation: vinyl-spin 2s linear infinite;
+.resume__row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-sm);
+  font-size: var(--text-base);
+  line-height: 1.5;
 }
 
-@keyframes vinyl-spin {
-  to { transform: rotate(360deg); }
-}
-
-.vinyl__ticker {
-  padding: var(--space-sm) 0;
-  overflow: hidden;
-  position: relative;
-  white-space: nowrap;
-  mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-}
-
-.vinyl__ticker-track {
-  display: inline-flex;
-  animation: ticker-scroll 60s linear infinite;
-  font-size: var(--text-sm);
-  font-weight: 500;
+.resume__year {
+  grid-column: 1 / 3;
   color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.vinyl__ticker-track span {
-  flex-shrink: 0;
-}
-
-@keyframes ticker-scroll {
-  to { transform: translateX(-50%); }
-}
-
-.vinyl__ticker-label {
-  color: var(--color-ink-muted);
-}
-
-.vinyl__ticker-song {
+.resume__place {
   color: var(--color-ink);
+}
+
+.resume__role {
+  color: var(--color-ink-muted);
+}
+
+.resume__row > div {
+  grid-column: 3 / -1;
 }
 
 /* ── Responsive ── */
@@ -465,7 +316,7 @@
 /* Tablet */
 @media (max-width: 1024px) {
   .section__inner--grid {
-    grid-auto-rows: 160px;
+    grid-template-rows: 180px 180px 180px;
   }
 
   .card {
@@ -480,27 +331,16 @@
 
 /* Mobile */
 @media (max-width: 768px) {
+  .resume__year { grid-column: 1 / 5; }
+  .resume__row > div { grid-column: 5 / -1; }
+
   .section__inner--thirds {
     flex-direction: column;
   }
 
-  .nav-bar {
-    display: none;
-  }
-
-  .hero__line {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-lg);
-  }
-
-  .hero__item {
-    flex: none;
-    width: auto;
-  }
-
   .section__inner--grid {
     grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
     grid-auto-rows: 180px;
   }
 
@@ -514,9 +354,6 @@
     grid-row: span 2 !important;
   }
 
-  .about__text {
-    text-align: center;
-  }
 }
 
 /* Small mobile */
@@ -534,3 +371,104 @@
     padding: var(--space-md);
   }
 }
+
+/* ── Case studies ──
+   Two columns of equal frames, rounded and outlined like the animation cards,
+   each with its screenshot running off the bottom-right edge, and a single
+   caption line under it: the title in bold ink (teal on hover), then a slash and the
+   subtitle in grey. */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-lg);
+  row-gap: var(--space-xl);
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.work__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: var(--stroke-hairline) solid var(--color-border);
+  background: var(--color-surface-sunken);
+}
+
+.work__media img {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  width: calc(100% - var(--space-lg));
+  height: auto;
+  min-height: calc(100% - var(--space-lg));
+  object-fit: cover;
+  object-position: top left;
+  border-radius: var(--radius-md) 0 0 0;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.work:hover .work__media img { transform: translateY(-6px); }
+
+.work__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.work__title {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.work__slash { color: var(--color-ink-subtle); }
+
+.work__sub { color: var(--color-ink-muted); }
+
+.work:hover .work__title { color: var(--color-accent); }
+
+.work:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-lg);
+  }
+}
+
+/* Tiles you can hover or click get a small tag in the corner, in the
+   accent teal: the wash behind, teal text and icon, a soft teal outline. */
+.card__tag {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  color: var(--color-accent);
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.card__tag svg { flex: none; }
+
+/* Dims, rather than hides, while the animation is being played with. */
+.card--rive:hover .card__tag { opacity: 0.4; }

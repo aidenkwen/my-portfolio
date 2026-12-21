@@ -1,14 +1,119 @@
-:root {
-  /* Color */
-  --color-bg: #fafaf9;
-  --color-surface: #ffffff;
-  --color-ink: #1a1a1a;
-  --color-ink-muted: #6b6b6b;
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-border: #e5e5e5;
+/* ═══════════════════════════════════════════════════════════════
+   Design tokens
 
-  /* Spacing — px based so zoom doesn't shift layout */
+   Two layers:
+   1. Scales: raw values (grays, blues, sizes). Don't use these in
+      components directly.
+   2. Roles: what a value is for (--color-ink-muted, --text-label…).
+      Components use these, so a change here changes the whole site.
+
+   The primary color is a deep petrol teal (--teal-600), used for the hero
+   handwriting, links, hovers and focus. The scale is evenly stepped in OKLCH
+   (hue 203). The blues come from the profile illustration
+   (public/profile.png) and are kept as a scale, but no role uses them now.
+   Motion values are mirrored for GSAP in src/motion/tokens.js.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Scales: color ── */
+  --gray-0: #ffffff;
+  --gray-50: #fafaf9;
+  --gray-100: #f3f3f2;
+  --gray-150: #ebebe9;
+  --gray-200: #e5e5e3;
+  --gray-300: #d4d4d1;
+  --gray-400: #b5b5b2;
+  --gray-500: #8c8c88;
+  --gray-550: #73736f;   /* 4.3:1 on --color-bg: just under AA for body text */
+  --gray-600: #6b6b67;   /* lightest gray that passes 4.5:1 on --color-bg (4.8:1) */
+  --gray-700: #4a4a47;
+  --gray-900: #1a1a1a;
+
+  --blue-50: #eef5fe;
+  --blue-100: #d6e9fc;   /* illustration fill */
+  --blue-300: #8dbcf6;
+  --blue-500: #3282f0;   /* illustration blue */
+  --blue-600: #1f6ad6;
+  --blue-700: #1856b0;
+  --blue-950: #000a32;   /* illustration line work */
+
+  --teal-50: #eafbfc;
+  --teal-100: #cdf4f7;
+  --teal-300: #83d4db;
+  --teal-500: #0498a2;
+  --teal-600: #006e76;   /* primary: 5.4:1 on --color-bg */
+  --teal-700: #005c63;
+  --teal-900: #00363a;
+
+  /* ── Roles: color ── */
+  --color-bg: var(--gray-100);
+  --color-surface: var(--gray-0);
+  --color-surface-sunken: var(--gray-150);   /* a step below --color-bg */
+  --color-surface-muted: var(--gray-150);
+
+  --color-ink: var(--gray-900);
+  --color-ink-muted: var(--gray-550);
+  --color-ink-body: var(--gray-550);    /* paragraphs, site-wide */
+  --color-ink-subtle: var(--gray-400);
+  --color-ink-on-media: var(--gray-0);
+
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+
+  /* The site's primary color. --teal-500 is too light for text on
+     --color-bg, so text uses --teal-600 (5.4:1); 500 is for fills. */
+  --color-accent: var(--teal-600);
+  --color-accent-hover: var(--teal-700);
+  --color-accent-bright: var(--teal-500);
+  --color-accent-soft: var(--teal-100);
+  --color-accent-wash: var(--teal-50);
+
+  --color-scrim-light: rgba(255, 255, 255, 0.7);
+  --color-focus: var(--color-accent);
+
+  /* ── Type: families ── */
+  --font-display: 'Satoshi', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-heading: var(--font-display); /* older name, kept */
+
+  /* ── Type: sizes ──
+     Small sizes are fixed so UI text stays put when zooming.
+     Large sizes scale with the window, between a min and a max. */
+  --text-xs: 11px;
+  --text-sm: 14px;
+  --text-label: 15px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: clamp(26px, 2.4vw, 32px);
+  --text-3xl: clamp(32px, 3.6vw, 48px);
+  --text-display: clamp(48px, 6vw, 72px);
+  --text-hero: clamp(24px, 3.5vw, 52px);
+  --text-eyebrow: 13px;  /* small all-caps labels above sections */
+
+  /* ── Type: weight, spacing, line height ── */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+  --weight-display: var(--weight-bold);  /* Satoshi headings */
+
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.035em;
+  --tracking-subheading: -0.02em;
+  --tracking-eyebrow: 0.06em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0;
+
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  /* ── Space ── px, so zoom doesn't shift layout */
+  --space-2xs: 2px;
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -16,31 +121,59 @@
   --space-xl: 64px;
   --space-2xl: 128px;
 
-  /* Font size — px based */
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-lg: 20px;
-  --text-xl: 24px;
-  --text-2xl: 32px;
-  --text-3xl: 48px;
-  --text-display: 64px;
+  /* ── Layout ── */
+  --content-max: 1200px;
+  --content-wide: 1080px;
+  --prose-max: 720px;
+  --page-gutter: clamp(24px, 6vw, 128px);
+  --nav-height: 56px;
 
-  /* Font family */
-  --font-sans: system-ui, -apple-system, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  /* Line height */
-  --leading-tight: 1.1;
-  --leading-normal: 1.6;
-
-  /* Radius */
+  /* ── Shape ── */
+  --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
   --radius-full: 9999px;
 
-  /* Shadow */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --stroke-hairline: 1px;
+  --stroke-regular: 1.5px;
+  --stroke-bold: 2px;
+
+  /* ── Elevation ── */
+  --shadow-hairline: 0 1px 0 var(--color-border);
+  --shadow-sm: 0 1px 2px rgba(0, 10, 50, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 10, 50, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 10, 50, 0.12);
+
+  /* ── Motion ── (mirrored in src/motion/tokens.js) */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 450ms;
+
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);      /* GSAP power3.out */
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);  /* GSAP power3.inOut */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);     /* small overshoot */
+
+  /* ── Focus ── */
+  --focus-ring: var(--stroke-bold) solid var(--color-focus);
+  --focus-offset: 4px;
+
+  /* ── Stacking ── */
+  --z-raised: 10;
+  --z-nav: 100;
+  --z-lifted: 110;     /* hero photo and labels, above the nav while they move */
+  --z-overlay: 1000;   /* page transition */
+  --z-cursor: 1100;    /* the custom cursor, above everything */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
 }

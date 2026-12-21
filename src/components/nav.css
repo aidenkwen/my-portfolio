@@ -1,36 +1,159 @@
-.nav {
+/* ── Nav bar ──
+   Shared by the homepage and the case studies.
+   Both pages render it with .is-visible. On the homepage it also starts
+   with .is-at-top, which hides only the background and divider while the
+   page is scrolled to the very top (toggled in motion/hero.js).
+   Both use the same photo and .nav-bar__link links. */
+.nav-bar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
-  padding-block: var(--space-md);
+  height: var(--nav-height);
+  z-index: var(--z-nav);
+  pointer-events: none;
 }
 
-.nav__inner {
+.nav-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-hairline);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.nav-bar.is-visible {
+  pointer-events: auto;
+}
+
+.nav-bar.is-visible::before {
+  opacity: 1;
+}
+
+.nav-bar.is-visible.is-at-top::before {
+  opacity: 0;
+}
+
+.nav-bar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--content-max);
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+  box-sizing: content-box;
+  position: relative;
+  /* The photo and links fade in with the background, and can't be
+     tabbed to while hidden. */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-slow) var(--ease-out),
+              visibility 0s linear var(--duration-slow);
+}
+
+.nav-bar.is-visible .nav-bar__inner {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Hidden with the rest of the nav, so it isn't a stop when tabbing. */
+.nav-bar__home {
+  display: block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  visibility: hidden;
+}
+
+.nav-bar.is-visible .nav-bar__home {
+  visibility: visible;
+}
+
+.nav-bar__links {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 28px;
 }
 
-.nav__logo-img {
-  height: 2rem;
-  width: auto;
-}
-
-.nav__links {
-  display: flex;
-  gap: var(--space-lg);
-  list-style: none;
-}
-
-.nav__links a {
-  font-size: var(--text-sm);
-  font-weight: 500;
+/* Section links (homepage) and page links (case studies). */
+.nav-bar__link {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: 24px;
+  white-space: nowrap;
   color: var(--color-ink-muted);
-  transition: color 0.2s ease;
+  transition: color var(--duration-base) var(--ease-out);
 }
 
-.nav__links a:hover {
-  color: var(--color-ink);
+/* Hovered links and the link for the section on screen, in the primary teal. */
+.nav-bar__links a:hover,
+.nav-bar__links a.is-active {
+  color: var(--color-accent);
+}
+
+.nav-bar__link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-xs);
+}
+
+.nav-bar__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.nav-bar__home:hover .nav-bar__photo {
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .nav-bar__links { gap: var(--space-md); }
+  .nav-bar__link { font-size: var(--text-sm); }
+}
+
+/* Phones: four links and the photo share ~340px. On the narrowest
+   screens the links scroll sideways (with a fade at the edge) rather
+   than shrinking below a readable size. */
+@media (max-width: 420px) {
+  .nav-bar__inner { gap: var(--space-sm); }
+  .nav-bar__links {
+    gap: 12px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  /* Fade the edge only while there's more to scroll to (motion/nav-scroll.js) */
+  .nav-bar__links[data-more-right] {
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  }
+  .nav-bar__links[data-more-left] {
+    mask-image: linear-gradient(to right, transparent, #000 20px);
+  }
+  .nav-bar__links[data-more-left][data-more-right] {
+    mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  }
+  .nav-bar__links::-webkit-scrollbar { display: none; }
+  .nav-bar__link {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar__inner,
+  .nav-bar__link,
+  .nav-bar__photo {
+    transition: none;
+  }
 }

@@ -7,113 +7,235 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" />
     <style>body { opacity: 0; }</style>
   </head>
   <body>
-    <main class="case-study">
-      <a href="/" class="case-study__back">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><g class="arrow-group"><line class="arrow-line" x1="3" y1="8" x2="13" y2="8"/><polyline class="arrow-head" points="7,4 3,8 7,12"/></g></svg>
-        Back
-      </a>
-      <h1 class="case-study__title">Modernizing high-volume event management</h1>
-      <p class="case-study__desc">I designed an online event management system for a historic Las Vegas casino whose events had had been running on Excel sheets and a dry-erase board.</p>
-      <div class="case-study__meta">
-        <div class="case-study__meta-item">
-          <span class="case-study__meta-label">Role</span>
-          <span class="case-study__meta-value">Product Designer</span>
-        </div>
-        <div class="case-study__meta-item">
-          <span class="case-study__meta-label">Timeline</span>
-          <span class="case-study__meta-value">May–August 2025</span>
-        </div>
-        <div class="case-study__meta-item">
-          <span class="case-study__meta-label">Skills</span>
-          <span class="case-study__meta-value">UX Research, UX Design, Interaction Design, Figma, Claude Code, Lucidchart</span>
+    <nav class="nav-bar is-visible" aria-label="Main">
+      <div class="nav-bar__inner">
+        <a href="/" class="nav-bar__home" aria-label="Home"><img src="/profile.jpg" alt="" class="nav-bar__photo" /></a>
+        <div class="nav-bar__links">
+          <a href="/#design" class="nav-bar__link is-active">Case studies</a>
+          <a href="/#motion" class="nav-bar__link">Animations</a>
+          <a href="/#artwork" class="nav-bar__link">Illustrations</a>
+          <a href="/#about" class="nav-bar__link">About me</a>
         </div>
       </div>
-      <section class="problem">
-        <span class="section__badge">The Problem</span>
-        <h2 class="section__heading">Golden Nugget Las Vegas' biggest events were being held back by outdated tools and processes</h2>
-        <p class="section__subtitle">Interviews with Golden Nugget Las Vegas' Executive Director of Marketing Operations and Special Events Manager revealed the two main components of their event management workflow</p>
-        <div class="problem__cards">
-          <div class="problem__card">
-            <h3 class="problem__card-title">Guest data was too dense to manage efficiently</h3>
-            <p class="problem__card-text">Staff relied on a single Excel sheet to log guest information such as names, seat counts, and registration status.</p>
-          </div>
-          <div class="problem__card">
-            <h3 class="problem__card-title">Managing guest seating physically was cumbersome and contributed to long lines</h3>
-            <p class="problem__card-text">Staff used a 5-foot-tall whiteboard to plan table layouts and assign seats on event day.</p>
-          </div>
+    </nav>
+
+    <main class="case-study cs">
+      <header class="cs-hero">
+        <h1 class="case-study__title">Saving 22.5 hours per event with tables that show capacity at a glance</h1>
+        <p class="cs-lede">I designed an online event management system for a historic Las Vegas casino whose events had been running on Excel sheets and a dry-erase board.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+          <div><dt>Timeline</dt><dd>May–August 2025</dd></div>
+          <div><dt>Skills</dt><dd>UX Research, UX Design, Interaction Design</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Claude Code, Lucidchart</dd></div>
+        </dl>
+      </header>
+
+      <div class="cs-body">
+        <nav class="cs-toc" aria-label="On this page">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#opportunity">Opportunity</a>
+          <a href="#impact">Impact</a>
+          <a href="#final-design">Final design</a>
+          <a href="#explorations">Exploration 1</a>
+          <a href="#seat-distribution">Exploration 2</a>
+          <a href="#reflection">Reflection</a>
+        </nav>
+
+        <div class="cs-content">
+          <section class="cs-section" id="overview">
+            <p class="cs-eyebrow">Overview</p>
+            <p>My marketing internship at Golden Nugget Las Vegas was open-ended, so I went looking for the biggest problem I could solve. I found it in the special events department, which was still running guest check-in on a spreadsheet and a whiteboard. Fixing that turned into two tools I owned end to end: this system for running the casino’s biggest parties, and a <a class="cs-link" href="/case-study/tournament.html">registration tool for its blackjack tournaments</a>.</p>
+            <p>Along the way, I made the case for using generative AI to speed up workflows across the property, working with GNLV’s Vice President of Information Technology and Landry’s Director of App Design.</p>
+          </section>
+
+          <section class="cs-section" id="problem">
+            <p class="cs-eyebrow">01 / The problem</p>
+            <h2 class="cs-heading">GNLV’s events ran well in spite of their system, not because of it.</h2>
+            <p>Golden Nugget Las Vegas (GNLV) hosts three big parties a year: Super Bowl, March Madness and New Year's Eve.</p>
+            <p>Over years of working these events, they had made a manual process about as efficient as it could be:</p>
+            <ol class="cs-steps">
+              <li>
+                <span class="cs-steps__label">Before the event</span>
+                <p>They received a spreadsheet of prospective guests, compiled from mailers and casino hosts.</p>
+              </li>
+              <li>
+                <span class="cs-steps__label">During the event</span>
+                <p>They checked guests in on the spreadsheet and managed seating on a whiteboard.</p>
+                <aside class="cs-note cs-note--step">
+                  <span class="cs-note__label">User insight</span>
+                  <p>Every change had to be made in both places, which is where most of the friction and risk of error came from.</p>
+                </aside>
+              </li>
+              <li>
+                <span class="cs-steps__label">After the event</span>
+                <p>They balanced tickets by hand, resolved any mistakes and sent the spreadsheet to Accounting.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="opportunity">
+            <p class="cs-eyebrow">02 / The opportunity</p>
+            <h2 class="cs-heading">Check-in and seating needed a single source of truth.</h2>
+            <div class="cs-goals">
+              <div class="cs-goals__pair">
+                <div>
+                  <span class="cs-note__label">User goal</span>
+                  <p>Spend less time on each event</p>
+                </div>
+                <div>
+                  <span class="cs-note__label">Business goal</span>
+                  <p>Keep the team’s know-how in the system</p>
+                </div>
+              </div>
+              <svg class="cs-goals__join" aria-hidden="true">
+                <path pathLength="1" />
+                <path pathLength="1" />
+                <path pathLength="1" />
+              </svg>
+              <p class="cs-goals__result">One platform for check-in and seating</p>
+            </div>
+            <p>Before I started designing, I turned what I'd learned from the team into three features the system needed:</p>
+            <ul class="cs-features">
+              <li>
+                <h3>Capacity snapshot</h3>
+                <p>Guest counts at each registration stage: no table, reserved seats, claimed seats.</p>
+              </li>
+              <li>
+                <h3>Registration statuses</h3>
+                <p>Where each guest is in the registration flow, visible at a glance.</p>
+              </li>
+              <li>
+                <h3>Seating chart</h3>
+                <p>Table layouts that show when a table is over capacity, since staff often pulled up extra chairs (up to 3).</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="impact">
+            <p class="cs-eyebrow">03 / Impact</p>
+            <h2 class="cs-heading">Post-event work dropped 94% for each staff member.</h2>
+            <p>Staff used to spend about 8 hours each balancing tickets by hand after every event. Now that tickets and seating are recorded at check-in, it takes about 30 minutes, <strong>saving about 22.5 hours per event</strong> across three staff.</p>
+          </section>
+
+          <section class="cs-section" id="final-design">
+            <p class="cs-eyebrow">04 / Final design</p>
+            <h2 class="cs-heading">The guest list, seating chart and check-in now run as one system.</h2>
+            <h3 class="cs-subheading">Registration and seating each got their own view.</h3>
+            <p>I split the product into two views. The guest list handles registration. The seating chart gives an overview of the event and handles where people sit.</p>
+            <p>Colored badges show each guest’s registration stage, so staff can tell what to do next without opening the record.</p>
+            <figure class="cs-figure">
+              <img src="/Event Guest List.png" alt="Event guest list" />
+            </figure>
+            <h3 class="cs-subheading">The seating chart replaced a 5-foot-tall whiteboard.</h3>
+            <p>I recreated the real floor plan for each of the three events, so the seating chart matches the room. It does the whiteboard’s job, but seating is easier to read and easier to change.</p>
+            <figure class="cs-figure">
+              <img src="/seating chart.png" alt="Seating chart" />
+            </figure>
+            <h3 class="cs-subheading">Staff seat guests as they check them in.</h3>
+            <p>Staff seat each guest as part of check-in. At the team’s request, I added a way to look up other guests so a group can sit together.</p>
+            <figure class="cs-figure">
+              <img src="/case study registration 1.png" alt="Registration view 1" />
+            </figure>
+            <figure class="cs-figure">
+              <img src="/case study registration 2.png" alt="Registration view 2" />
+            </figure>
+          </section>
+
+          <section class="cs-section" id="explorations">
+            <p class="cs-eyebrow">05 / Exploration 1</p>
+            <h2 class="cs-heading">I designed a unique component to show how full a table is.</h2>
+            <p>Registration status already had its own colors. In the guest list, every guest carries a badge that shows where they are in check-in:</p>
+            <ul class="cs-badges">
+              <li><span class="be-badge be-badge--success">Claimed</span></li>
+              <li><span class="be-badge be-badge--warning">Reserved</span></li>
+              <li><span class="be-badge be-badge--error">Unseated</span></li>
+            </ul>
+            <p>The seating chart uses the same colors, so staff can read a guest’s status from either view. The challenge was keeping those colors for guest status while still showing when a table is nearly full or over capacity. I compared four approaches on one table filling from empty to 15 seats:</p>
+            <div class="cs-note cs-proto" data-table-proto aria-label="Animation: one table filling up and going over capacity, shown four ways">
+              <div class="cs-proto__option">
+                <div class="cs-proto__stage" data-proto="color"></div>
+                <span class="cs-proto__name">Color by capacity</span>
+                <ul class="cs-proto__checks">
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Displays capacity at a glance</li>
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows overflow</li>
+                  <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Shows guest types <span class="sr-only">(no)</span></li>
+                </ul>
+              </div>
+              <div class="cs-proto__option">
+                <div class="cs-proto__stage" data-proto="dots"></div>
+                <span class="cs-proto__name">A dot for every seat</span>
+                <ul class="cs-proto__checks">
+                  <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Displays capacity at a glance <span class="sr-only">(no)</span></li>
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows overflow</li>
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows guest types</li>
+                </ul>
+              </div>
+              <div class="cs-proto__option">
+                <div class="cs-proto__stage" data-proto="pie"></div>
+                <span class="cs-proto__name">Pie chart</span>
+                <ul class="cs-proto__checks">
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Displays capacity at a glance</li>
+                  <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Shows overflow <span class="sr-only">(no)</span></li>
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows guest types</li>
+                </ul>
+              </div>
+              <div class="cs-proto__option">
+                <div class="cs-proto__stage" data-proto="fill"></div>
+                <span class="cs-proto__name">Fill and overflow ring (shipped)</span>
+                <ul class="cs-proto__checks">
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Displays capacity at a glance</li>
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows overflow</li>
+                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows guest types</li>
+                </ul>
+              </div>
+            </div>
+            <p>The table fills from the bottom in the same status colors as the guest list, claimed seats first. Seats past 12 fill a segmented ring around the edge, partly inspired by the extra stamina wheel in <em>The Legend of Zelda: Breath of the Wild</em>. Status stays readable, and a table over capacity stands out because its ring has started to fill.</p>
+            <p>A familiar pattern would have been safer for a consumer product, but for a small group of power users working in it for hours on event night, a custom component was worth the short learning curve.</p>
+          </section>
+
+          <section class="cs-section" id="seat-distribution">
+            <p class="cs-eyebrow">06 / Exploration 2</p>
+            <h2 class="cs-heading">Most parties fit at one table, but the system had to handle the ones that don’t.</h2>
+            <p>With the table design settled, I needed a system for seating guests. The main use case was simple: put a party at one table. So tapping a table fills it automatically, up to its 12 standard seats, and the picker suggests tables with room for the whole party, tightest fit first. But it also had to let staff distribute a party’s seats across tables when it won’t fit at one.</p>
+            <section class="be-app be-step" data-split-proto aria-label="Seat picker prototype">
+              <div class="be-step__head">
+                <div>
+                  <h4 class="be-step__title">Choose a table</h4>
+                  <p class="be-step__sub">JAMIE R · 8 seats · Grand</p>
+                </div>
+              </div>
+              <div class="be-step__body">
+                <div class="be-step__room" aria-label="Seating chart"></div>
+                <div class="be-step__panel"></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="cs-section" id="reflection">
+            <p class="cs-eyebrow">07 / Reflection</p>
+            <h2 class="cs-heading">The best parts of the system came from the team’s own process.</h2>
+            <ul class="cs-learnings">
+              <li>
+                <h3>Respect the workflow that already works.</h3>
+                <p>The special events team had already made their process about as efficient as it could be. My job wasn’t to reinvent it but to translate it into software, so things like seating claimed guests first and allowing up to three extra chairs came straight from how they already worked.</p>
+              </li>
+              <li>
+                <h3>Once staff could click through it, they told me exactly what to fix.</h3>
+                <p>Building with generative AI meant staff could react to a working system instead of static mockups, and their feedback got much more specific. That experience is why I made the case for using generative AI to speed up manual workflows across the property, in a presentation at the end of my summer in Las Vegas.</p>
+              </li>
+            </ul>
+          </section>
         </div>
-        <div class="bracket">
-          <svg class="bracket__svg" preserveAspectRatio="none"></svg>
-          <p class="bracket__label">Using the insights surfaced from user research, I translated user needs into a clear set of product features.</p>
-        </div>
-        <div class="solution__cards">
-          <div class="problem__card">
-            <h3 class="problem__card-title">Capacity snapshot</h3>
-            <p class="problem__card-text">Quick visibility into guest counts at each registration stage (no table → reserved seats → claimed seats)</p>
-          </div>
-          <div class="problem__card">
-            <h3 class="problem__card-title">Registration statuses</h3>
-            <p class="problem__card-text">Clear identification of each guest's place in the registration flow</p>
-          </div>
-          <div class="problem__card">
-            <h3 class="problem__card-title">Seating chart</h3>
-            <p class="problem__card-text">Digital tabling diagrams capable of showing when tables exceeded their intended capacity (it wasn't uncommon for extra seats to be pulled over)</p>
-          </div>
-        </div>
-      </section>
-      <section class="showcase">
-        <div class="showcase__text">
-          <h2 class="section__heading">Early explorations of the tabling system were really frustrating</h2>
-          <p class="section__subtitle">My first instinct was to have tables change color as they approached and exceeded maximum capacity. However, that conflicted with the need to reserve color for registration statuses so they remained easily scannable, even in a tabling view.</p>
-          <p class="section__subtitle">This unique problem required a unique solution, and I ended up on a solution partially inspired by the stamina bar from <em>The Legend of Zelda: Breath of the Wild.</em></p>
-        </div>
-        <div class="showcase__media">
-          <img src="/stash sketches.png" alt="Early stash sketches" class="showcase__img" />
-        </div>
-      </section>
-      <section class="showcase">
-        <div class="showcase__text">
-          <h2 class="section__heading">Translating the Special Events team's existing process to a digital platform</h2>
-          <p class="section__subtitle">I wanted to clearly distinguish the Guest List from the Seating Chart, with the former controlling actions related to guest registration and the latter focused on providing a high-level event overview and seating arrangements.</p>
-          <p class="section__subtitle">Color-coded badges help staff instantly understand a guest’s registration stage and act on that information.</p>
-        </div>
-        <div class="showcase__media">
-          <img src="/Event Guest List.png" alt="Event guest list" class="showcase__img" />
-        </div>
-      </section>
-      <section class="showcase">
-        <div class="showcase__text">
-          <h2 class="section__heading">No more 5-foot tall whiteboard</h2>
-          <p class="section__subtitle">Real layouts of the event space were created digitally for each of the 3 events, effectively replicating the whiteboard and allowing for more clarity and easier modifications to seating.</p>
-        </div>
-        <div class="showcase__media">
-          <img src="/seating chart.png" alt="Seating chart" class="showcase__img" />
-        </div>
-      </section>
-      <section class="showcase showcase--pinned">
-        <div class="showcase__text">
-          <h2 class="section__heading">Seating Golden Nugget Las Vegas' biggest events, one guest at a time</h2>
-          <p class="section__subtitle">The seating system allows Special Events staff to quickly and efficiently seat guests, with additional features added upon request such as locating other guests to seat them together.</p>
-        </div>
-        <div class="showcase__media-stack">
-          <div class="showcase__media">
-            <img src="/case study registration 1.png" alt="Registration view 1" class="showcase__img" />
-          </div>
-          <div class="showcase__media">
-            <img src="/case study registration 2.png" alt="Registration view 2" class="showcase__img" />
-          </div>
-        </div>
-      </section>
+      </div>
     </main>
     <script type="module" src="/src/case-study.js"></script>
   </body>

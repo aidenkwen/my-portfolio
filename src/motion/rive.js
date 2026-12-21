@@ -7,18 +7,12 @@ export function initRive() {
     const src = canvas.dataset.rive;
     if (!src) return;
 
-    const isHoverOnly = canvas.closest('.card--dark') !== null;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             observer.unobserve(canvas);
-            if (isHoverOnly) {
-              loadRiveHover(canvas, src);
-            } else {
-              loadRive(canvas, src);
-            }
+            loadRive(canvas, src);
           }
         });
       },
@@ -51,43 +45,14 @@ function loadRive(canvas, src) {
     layout: new Layout({ fit, alignment: Alignment.Center }),
     onLoad: () => {
       rive.resizeDrawingSurfaceToCanvas();
-    },
-  });
-
-  window.addEventListener('resize', () => {
-    resizeCanvas(canvas);
-    rive.resizeDrawingSurfaceToCanvas();
-  });
-}
-
-function loadRiveHover(canvas, src) {
-  const card = canvas.closest('.card--dark');
-
-  resizeCanvas(canvas);
-
-  let hoverInput = null;
-
-  const rive = new Rive({
-    src: '/' + src,
-    canvas,
-    autoplay: true,
-    stateMachines: 'State Machine 1',
-    layout: new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),
-    onLoad: () => {
-      rive.resizeDrawingSurfaceToCanvas();
-      const inputs = rive.stateMachineInputs('State Machine 1');
-      if (inputs) {
-        hoverInput = inputs.find((i) => i.name === 'hover');
+      // Files with a "hover" input (Stash) react to the pointer over their card
+      const hover = rive.stateMachineInputs('State Machine 1')?.find((i) => i.name === 'hover');
+      const card = canvas.closest('.card');
+      if (hover && card) {
+        card.addEventListener('mouseenter', () => { hover.value = true; });
+        card.addEventListener('mouseleave', () => { hover.value = false; });
       }
     },
-  });
-
-  card.addEventListener('mouseenter', () => {
-    if (hoverInput) hoverInput.value = true;
-  });
-
-  card.addEventListener('mouseleave', () => {
-    if (hoverInput) hoverInput.value = false;
   });
 
   window.addEventListener('resize', () => {

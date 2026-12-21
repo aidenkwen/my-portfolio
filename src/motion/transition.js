@@ -1,8 +1,9 @@
 import gsap from 'gsap';
+import { duration, ease } from './tokens.js';
 
-const DURATION = 0.45;
-const EASE_IN = 'power2.in';
-const EASE_OUT = 'power2.out';
+const DURATION = duration.slower;
+const EASE_IN = ease.in;
+const EASE_OUT = ease.soft;
 
 let overlay;
 
