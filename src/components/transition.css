@@ -10,8 +10,16 @@
   view-transition-name: nav;
 }
 
+/* The nav doesn't move, but its two snapshots (with and without the line
+   and background under it) crossfade, so the line fades rather than popping
+   in or out. The duration is what the snapshots' fades inherit. */
 ::view-transition-group(nav) {
-  animation: none;
+  animation-name: none;
+  animation-duration: 450ms;
+}
+::view-transition-old(nav),
+::view-transition-new(nav) {
+  animation-timing-function: ease-in-out;
 }
 
 /* The old page fades out quickly and the new one fades in as it goes, a
