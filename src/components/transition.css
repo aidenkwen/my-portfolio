@@ -50,11 +50,19 @@
   animation-duration: 700ms;
   animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
+/* The pair and both snapshots are pinned to the moving box outright. Left
+   to the defaults, Safari could size the photo from the snapshot itself (in
+   device pixels, so ~3x on an iPhone) for a frame, and it flashed large. */
+::view-transition-image-pair(profile-photo) {
+  position: absolute;
+  inset: 0;
+}
 ::view-transition-old(profile-photo),
 ::view-transition-new(profile-photo) {
-  animation: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-}
-::view-transition-old(profile-photo) {
-  display: none;
+  object-fit: cover;
+  border-radius: 50%;
 }
