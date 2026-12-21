@@ -393,6 +393,15 @@
     grid-row: span 1 !important;
   }
 
+  /* Rows size to their cards: the laptop, typing, Legos and Stash pieces are
+     square; the rest keep the 180px strip. */
+  .section__inner--grid { grid-auto-rows: auto; }
+  .section__inner--grid > .card { height: 180px; }
+  .section__inner--grid > :is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(5)) {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
   .card {
     padding: var(--space-md);
   }

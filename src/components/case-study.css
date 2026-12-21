@@ -1074,9 +1074,10 @@
 
 /* User and business goals, side by side, joined by a bracket to what they
    both needed. The bracket runs between the centres of the two columns,
-   with a stem down to the result. Stacked, with no bracket, when narrow. */
+   with a stem down to the result, at every width. */
 .cs-goals {
   margin-block: var(--space-lg);
+  padding-inline: var(--space-md);
   text-align: center;
 }
 
@@ -1110,25 +1111,26 @@
   stroke-width: 2;
 }
 
+/* Body text, slightly bold, like the labels in the two-column lists. */
 .cs-goals p.cs-goals__result {
   margin: var(--space-sm) auto 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg); /* same as the timeline's step labels */
-  font-weight: var(--weight-display);
+  font-family: var(--font-sans);
+  font-size: var(--cs-text);
+  font-weight: var(--weight-label);
+  line-height: 1.6;
   color: var(--color-ink);
   max-width: none;
 }
 
+/* Phones keep the two goals side by side, so the bracket (and its drawing
+   animation) still joins them to the result; they used to stack with the
+   bracket hidden, which left the animation pausing on nothing. */
 @media (max-width: 600px) {
+  .cs-goals {
+    padding-inline: var(--space-sm);
+  }
   .cs-goals__pair {
-    grid-template-columns: 1fr;
     gap: var(--space-md);
-  }
-  .cs-goals__join {
-    display: none;
-  }
-  .cs-goals p.cs-goals__result {
-    margin-top: var(--space-md);
   }
 }
 
