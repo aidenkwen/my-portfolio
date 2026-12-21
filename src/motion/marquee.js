@@ -1,28 +1,41 @@
 import gsap from 'gsap';
 
+const SPEED = 60; // px per second, the same on 60Hz and 120Hz screens
+
 export function initMarquee() {
   const track = document.querySelector('.marquee__track');
   if (!track) return;
 
   // Duplicate children so the loop is seamless
   const items = [...track.children];
-  items.forEach((item) => {
+  const clones = items.map((item) => {
     const clone = item.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
     track.appendChild(clone);
+    return clone;
   });
 
-  // Measure half-width (original items) for seamless loop
-  const halfWidth = track.scrollWidth / 2;
+  // One loop is the distance from the first piece to its copy (gap
+  // included). Measured again whenever the pieces change size (images
+  // arriving, a resize); measuring once at load, before the images were in,
+  // put the wrap point in the wrong place and the strip jumped.
+  let loop = 0;
+  const measure = () => { loop = clones[0].offsetLeft - items[0].offsetLeft; };
+  measure();
+  new ResizeObserver(measure).observe(track);
 
-  // GSAP-driven infinite scroll
   const speed = { value: 1 };
   let x = 0;
+  let onScreen = true;
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }).observe(track);
 
-  gsap.ticker.add(() => {
-    x -= 1 * speed.value;
-    if (x <= -halfWidth) x += halfWidth;
-    gsap.set(track, { x });
+  const setX = gsap.quickSetter(track, 'x', 'px');
+  gsap.ticker.add((time, deltaMs) => {
+    if (!onScreen || loop <= 0) return;
+    // Time-based, and capped so a stalled frame doesn't lurch the strip
+    x -= SPEED * Math.min(deltaMs, 50) / 1000 * speed.value;
+    if (x <= -loop) x += loop;
+    setX(x);
   });
 
   // Smooth slow-down on hover (its caption comes from the cursor, cursor.js)
