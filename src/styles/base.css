@@ -85,7 +85,7 @@ section {
 }
 
 /* Same eyebrow style as the case studies (.cs-eyebrow) */
-/* Homepage section headlines: Satoshi, large, left-aligned to the same
+/* Homepage section headlines: PP Mori, large, left-aligned to the same
    edge as the content below (same max width and gutter as .section). */
 .section-heading {
   max-width: var(--content-max);

@@ -10,7 +10,7 @@
 .case-study__title {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: var(--weight-display);
+  font-weight: var(--weight-title);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-none);
   margin-top: var(--space-xl);
@@ -724,7 +724,7 @@
 }
 
 /* Left column of a two-column list: a label, not a heading, so it's set in
-   the body font (Inter Tight) rather than Satoshi, slightly bold, in full ink. */
+   the body font (Inter Tight) rather than PP Mori, slightly bold, in full ink. */
 .cs-features h3 {
   font-family: var(--font-sans);
   font-size: var(--text-base);

@@ -1,3 +1,27 @@
+/* PP Mori (Pangram Pangram, free for personal use, which covers a personal
+   portfolio): the headings' face. Weights 400, 600 and 900 only. */
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    Design tokens
 
@@ -72,7 +96,7 @@
   --color-focus: var(--color-accent);
 
   /* ── Type: families ── */
-  --font-display: 'Satoshi', system-ui, -apple-system, sans-serif;
+  --font-display: 'PP Mori', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-heading: var(--font-display); /* older name, kept */
@@ -98,7 +122,8 @@
   --weight-semibold: 600;
   --weight-bold: 700;
   --weight-black: 800;
-  --weight-display: var(--weight-bold);  /* Satoshi headings */
+  --weight-display: var(--weight-semibold);  /* PP Mori headings */
+  --weight-title: 900;  /* PP Mori Black: the hero sentence, case-study titles */
   --weight-label: var(--weight-medium);  /* left column of two-column lists */
 
   --tracking-display: -0.045em;
