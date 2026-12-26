@@ -43,3 +43,8 @@ html.has-cursor [contenteditable='true'] {
   line-height: 1.4;
   color: var(--color-accent);
 }
+
+/* During a page transition the dot is its own layer, above the pages, so it
+   stays put (or eases into its new size) instead of fading with the page. */
+.cursor { view-transition-name: cursor; }
+::view-transition-group(cursor) { animation-duration: 250ms; }

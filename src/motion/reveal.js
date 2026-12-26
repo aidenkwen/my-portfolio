@@ -41,6 +41,19 @@ export const HURRY = 'hero:hurry';
 let hurried = false;
 export const wasHurried = () => hurried;
 
+// Whatever below the hero is already on screen when the intro plays (on a
+// phone, the toolbar decides whether the next heading peeks in) waits for
+// the intro, rather than fading in at once, underneath it, and seeming to
+// have been there all along. Scrolling (hurry) lets it go straight away.
+let held = [];
+let holding = false;
+function releaseHeld() {
+  if (!holding) return;
+  holding = false;
+  held.forEach((run) => run());
+  held = [];
+}
+
 function listenForHurry(onHurry) {
   const keys = new Set(['ArrowDown', 'PageDown', 'End', ' ', 'Space']);
   const events = ['wheel', 'touchmove', 'keydown', 'scroll'];
@@ -93,6 +106,7 @@ export function initReveal() {
     revealOnScroll({ skipOnScreen: true });
     return;
   }
+  holding = true;
   revealHero();
   revealOnScroll();
 }
@@ -135,7 +149,7 @@ function splitLines(el) {
 function revealHero() {
   const first = document.querySelector('.hero__sentence');
   const rest = document.querySelector('.hero__rest');
-  if (!first || !rest) return;
+  if (!first || !rest) { releaseHeld(); return; }
   const photo = document.querySelector('.hero__photo-wrap');
   const navLinks = document.querySelector('.nav-bar__links');
 
@@ -167,6 +181,7 @@ function revealHero() {
   }
   const stopListening = listenForHurry(() => {
     settlePhoto();
+    releaseHeld();
     if (!intro) return;
     if (intro.time() === 0) intro.delay(0).restart(); // still in its start delay
     intro.timeScale(HURRY_SPEED);
@@ -222,6 +237,9 @@ function revealHero() {
         gsap.set(first, { clearProps: 'transform,opacity' });
       }, null, at + LINE_RISE + LINE_STAGGER * 2);
 
+    // Below the hero, what's on screen comes in as the headline settles.
+    intro.call(releaseHeld, null, at + LINE_RISE * 0.6);
+
     // 3. The nav links fade in with the headline.
     if (navLinks) {
       intro.fromTo(navLinks, { autoAlpha: 0 }, {
@@ -267,7 +285,7 @@ function revealOnScroll({ skipOnScreen = false } = {}) {
     once: true,
     onEnter: (batch, triggers) => {
       const fast = Math.abs(triggers[0]?.getVelocity() ?? 0) > FAST_SCROLL;
-      gsap.to(batch, {
+      const run = () => gsap.to(batch, {
         autoAlpha: 1,
         y: 0,
         duration: fast ? 0.35 : 0.7,
@@ -276,6 +294,8 @@ function revealOnScroll({ skipOnScreen = false } = {}) {
         overwrite: true,
         clearProps: 'transform,opacity,visibility',
       });
+      if (holding) held.push(run);
+      else run();
     },
   });
 }

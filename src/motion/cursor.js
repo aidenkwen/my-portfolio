@@ -18,6 +18,7 @@ const HOVERABLE = '[data-cursor-text], a, button, [role="button"], label, select
 // Text fields keep the normal I-beam (cursor.css), so the dot hides over them.
 const TEXT_FIELD = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
 const TEXT = '[data-cursor-text]';
+const CARRY = 'cursor-at'; // sessionStorage: the dot's place, for the next page
 // The label is clipped from its right edge: wiping in moves that edge out to
 // the right (left to right), wiping out pulls it back to the left.
 const HIDDEN = 'inset(0% 100% 0% 0%)';
@@ -152,6 +153,30 @@ export function initCursor() {
   // The page can scroll under a still pointer, so check what's beneath it.
   const recheck = () => { if (visible) react(document.elementFromPoint(last.x, last.y)); };
   window.addEventListener('scroll', recheck, { passive: true });
+
+  // Across a page change the dot stays where it is instead of vanishing
+  // until the mouse next moves: its place is handed to the next page, which
+  // shows it there straight away (transition.css keeps it out of the
+  // crossfade).
+  window.addEventListener('pageswap', () => {
+    if (!visible) return;
+    try { sessionStorage.setItem(CARRY, JSON.stringify(last)); } catch { /* private mode */ }
+  });
+  let carried = null;
+  try {
+    carried = JSON.parse(sessionStorage.getItem(CARRY));
+    sessionStorage.removeItem(CARRY);
+  } catch { /* nothing carried */ }
+  if (Number.isFinite(carried?.x) && Number.isFinite(carried?.y)) {
+    last = carried;
+    gsap.set(dot, { x: last.x, y: last.y, visibility: 'visible' });
+    gsap.set(label, { x: last.x + OFFSET, y: last.y, visibility: 'visible' });
+    dotTo.x(last.x, last.x); dotTo.y(last.y, last.y);
+    labelTo.x(last.x + OFFSET, last.x + OFFSET); labelTo.y(last.y, last.y);
+    visible = true;
+    // What's under it on this page, once it's laid out.
+    requestAnimationFrame(() => react(document.elementFromPoint(last.x, last.y)));
+  }
 
   document.documentElement.addEventListener('mouseleave', () => {
     visible = false;
