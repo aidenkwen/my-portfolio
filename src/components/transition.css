@@ -74,3 +74,20 @@
   object-fit: cover;
   border-radius: 50%;
 }
+
+/* The nav's divider sweeps instead of fading (nav.css): its width grows from
+   the left edge going into a case study and shrinks back to it going home.
+   Both snapshots stay fully shown (one of them is the invisible, zero-width
+   line), so the line is solid all the way through its sweep. */
+.nav-bar__line { view-transition-name: nav-line; }
+::view-transition-group(nav-line) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+::view-transition-old(nav-line),
+::view-transition-new(nav-line) {
+  animation: none;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+}

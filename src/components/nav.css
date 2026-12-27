@@ -19,7 +19,6 @@
   position: absolute;
   inset: 0;
   background: var(--color-bg);
-  box-shadow: var(--shadow-hairline);
   opacity: 0;
   transition: opacity var(--duration-slow) var(--ease-out);
 }
@@ -34,6 +33,29 @@
 
 .nav-bar.is-visible.is-at-top::before {
   opacity: 0;
+}
+
+/* The divider under the nav. A real element, not a shadow on the
+   background, so that during a page transition it can move on its own
+   (transition.css): it sweeps in from the left on the way into a case study
+   and back out to the left on the way home. It's drawn from the left edge,
+   so a page without it (the top of the homepage) has it at zero width
+   there (a width, not a scale: a zero scale can't be animated from). Scrolling on the homepage only fades it, with the background. */
+.nav-bar__line {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+  transition: opacity var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.nav-bar:not(.is-visible) .nav-bar__line,
+.nav-bar.is-at-top .nav-bar__line {
+  opacity: 0;
+  width: 0;
 }
 
 .nav-bar__inner {
