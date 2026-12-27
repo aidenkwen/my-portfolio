@@ -1546,7 +1546,7 @@
 }
 
 /* Reading progress, phones only (motion/read-progress.js): a thin teal bar
-   along the top of the screen, above the nav, filled as far as you've read. */
+   just under the nav, filled as far as you've read. */
 .read-progress {
   display: none;
 }
@@ -1555,7 +1555,7 @@
   .read-progress {
     display: block;
     position: fixed;
-    top: 0;
+    top: var(--nav-height); /* right under the nav, over its divider */
     left: 0;
     right: 0;
     height: 3px;

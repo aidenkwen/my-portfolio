@@ -1,4 +1,4 @@
-// Case studies, on phones: a thin teal bar along the top of the screen that
+// Case studies, on phones: a thin teal bar just under the nav that
 // fills from left to right as you read down the page. It's styled in
 // case-study.css, which hides it above 768px.
 export function initReadProgress() {
