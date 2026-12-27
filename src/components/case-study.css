@@ -523,15 +523,6 @@
   --cs-body: var(--color-ink-body);
 }
 
-.cs-eyebrow {
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
 /* Hero */
 .cs-hero {
   margin-top: var(--space-xl);
@@ -633,12 +624,12 @@
   font-weight: var(--weight-display);
   letter-spacing: var(--tracking-heading);
   line-height: var(--leading-tight);
-  margin-top: var(--space-sm);
+  margin-top: 0;
   margin-bottom: var(--space-lg);
   text-wrap: pretty;
 }
 
-.cs-section > p:not(.cs-eyebrow) {
+.cs-section > p {
   font-size: var(--cs-text);
   line-height: 1.7;
   color: var(--cs-body);
@@ -646,7 +637,7 @@
   text-wrap: pretty;
 }
 
-.cs-section > p:not(.cs-eyebrow) + p {
+.cs-section > p + p {
   margin-top: 1em;
 }
 
@@ -1391,7 +1382,6 @@
 }
 
 /* Overview: label straight into text, no headline */
-#overview .cs-eyebrow { margin-bottom: var(--space-md); }
 
 .cs-link {
   text-decoration: underline;
