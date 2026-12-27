@@ -1545,24 +1545,17 @@
   color: var(--color-ink);
 }
 
-/* Reading progress, phones only (motion/read-progress.js): a thin teal bar
-   just under the nav, filled as far as you've read. */
+/* Reading progress (motion/read-progress.js): a thin teal bar just under
+   the nav, filled as far as you've read. */
 .read-progress {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .read-progress {
-    display: block;
-    position: fixed;
-    top: var(--nav-height); /* right under the nav, over its divider */
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left center;
-    z-index: calc(var(--z-nav) + 1);
-    pointer-events: none;
-  }
+  position: fixed;
+  top: var(--nav-height); /* right under the nav, over its divider */
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: calc(var(--z-nav) + 1);
+  pointer-events: none;
 }
