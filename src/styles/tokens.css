@@ -128,7 +128,7 @@
      its own colour, about the step from Semibold to Bold, with the letter
      spacing opened by as much so the letters do not touch. */
   --weight-title: var(--weight-semibold);
-  --title-thicken: 0.04em;
+  --title-thicken: 0.03em;
   --weight-label: var(--weight-medium);  /* left column of two-column lists */
 
   --tracking-display: -0.045em;
