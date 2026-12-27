@@ -123,7 +123,7 @@
   --weight-bold: 700;
   --weight-black: 800;
   --weight-display: var(--weight-semibold);  /* PP Mori headings */
-  /* Case-study titles: bold. The free PP Mori has no
+  /* The hero sentence and case-study titles: bold. The free PP Mori has no
      Bold (600 then 900), so it's Semibold thickened by a thin outline of
      its own colour, about the step from Semibold to Bold, with the letter
      spacing opened by as much so the letters do not touch. */
