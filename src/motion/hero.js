@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Vara from 'vara';
-import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, wasHurried } from './reveal.js';
+import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, isReturning, wasHurried } from './reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,6 +35,7 @@ const LIFT_MIN = 0.05;        // seconds the pen is lifted between strokes…
 const LIFT_PER_UNIT = 0.0006; // …plus this per unit it travels
 const LIFT_JOINED = 2;        // strokes closer than this are treated as joined
 const SPACE_PAUSE = 0.12;     // seconds for a space between words
+const RETURN_WRITE = 0.6;     // seconds after arriving from another page that writing starts
 const HOLD = 0.75;            // seconds a written word stays up
 const ERASE = 0.8;            // seconds to erase a word (both passes)
 const ERASE_STROKE = 0.2;     // eraser stroke width, as a share of the word's height
@@ -357,6 +358,16 @@ function initHandwriting() {
   }
   window.addEventListener('resize', fitLine);
 
+  // Arriving from another page, the line is part of the page that the
+  // transition brings in: full length from the first frame, not drawn again.
+  // Otherwise it's hidden until it's time to draw it.
+  if (isReturning()) {
+    fitLine();
+    document.fonts.ready.then(fitLine);
+  } else if (!reducedMotion) {
+    gsap.set(line, { scaleX: 0 });
+  }
+
   buildWords(blank, words).then((built) => {
     // The blank fits the longest word and never changes length.
     const widest = Math.max(...built.map((w) => w.widthEm));
@@ -415,17 +426,8 @@ function initHandwriting() {
         .to({}, { duration: 0.2 });
     }
 
-    // The line draws in first, then the first word is written on it.
     shownArticle = articleFor(built[0].text);
     setArticle(shownArticle);
-    const lineIn = gsap.fromTo(line, { scaleX: 0 }, {
-      scaleX: 1, duration: 0.6, ease: 'power3.inOut', delay: ENTRY_DELAY,
-      onComplete: () => { announceLineDrawn(); cycle(); },
-    });
-    // Visitor scrolled during the intro: draw the line now, not after the wait.
-    const hurryLine = () => { if (lineIn.progress() === 0) lineIn.delay(0).restart(); };
-    if (wasHurried()) hurryLine();
-    else document.addEventListener(HURRY, hurryLine, { once: true });
 
     // Don't keep writing while the hero is off screen.
     ScrollTrigger.create({
@@ -434,6 +436,23 @@ function initHandwriting() {
       end: 'bottom top',
       onToggle: ({ isActive }) => current?.paused(!isActive),
     });
+
+    // The line is already there: just write, once the transition has settled.
+    if (isReturning()) {
+      announceLineDrawn();
+      gsap.delayedCall(RETURN_WRITE, cycle);
+      return;
+    }
+
+    // The line draws in first, then the first word is written on it.
+    const lineIn = gsap.fromTo(line, { scaleX: 0 }, {
+      scaleX: 1, duration: 0.6, ease: 'power3.inOut', delay: ENTRY_DELAY,
+      onComplete: () => { announceLineDrawn(); cycle(); },
+    });
+    // Visitor scrolled during the intro: draw the line now, not after the wait.
+    const hurryLine = () => { if (lineIn.progress() === 0) lineIn.delay(0).restart(); };
+    if (wasHurried()) hurryLine();
+    else document.addEventListener(HURRY, hurryLine, { once: true });
   }).catch(() => {
     // Font data didn't load: put the first word in the blank as plain text.
     blank.textContent = words[0];

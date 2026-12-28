@@ -87,11 +87,12 @@
 
 /* The space the handwriting goes in. It has no text of its own, so its
    bottom edge sits on the sentence's baseline, and so does the line.
-   JS sets its width to fit the longest word. */
+   JS sets its width to fit the longest word; this is that width already, so
+   nothing shifts when it does. */
 .hero__blank {
   position: relative;
   display: inline-block;
-  width: 6em;
+  width: 8.74em;
   height: 1em;
   margin-left: 0.15em;
 }
@@ -126,9 +127,11 @@
 /* Always holds "an". JS sets its width to fit "a" or "an" and eases
    between them; the clip hides the "n" while there's no room for it, so it
    slides out from behind the edge as the space opens. (clip-path rather
-   than overflow, which would knock the word off the baseline.) */
+   than overflow, which would knock the word off the baseline.) Starts at the
+   width of "a", for the first word. */
 .hero__article {
   display: inline-block;
+  width: 0.56em;
   text-align: left;
   clip-path: inset(-0.5em 0 -0.5em 0);
 }
