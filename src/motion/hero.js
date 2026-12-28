@@ -378,6 +378,7 @@ function initHandwriting() {
     const n = article.querySelector('.hero__article-n');
     const toEm = (px) => `${px / parseFloat(getComputedStyle(article).fontSize)}em`;
     const articleWidth = {};
+    article.style.width = 'auto'; // not the fixed width it starts at (hero.css)
     n.style.display = 'none';
     articleWidth.a = toEm(article.getBoundingClientRect().width);
     n.style.display = '';
