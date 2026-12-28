@@ -21,9 +21,15 @@ const LINE_STAGGER = 0.12;
 const EASE = 'expo.out';  // fast start, long gentle settle
 
 // The intro: the photo appears large, alone in the middle of the screen,
-// holds, then shrinks as it glides to its place above the headline; the rest of the hero follows.
+// flashes into the real photo and back (a hint that it can be hovered),
+// then shrinks as it glides to its place above the headline; the rest of the hero follows.
 const PHOTO_IN = 0.6;     // seconds for the photo to appear
-const PHOTO_HOLD = 0.25;  // seconds it waits in the middle
+// The flash (played by hero.js): into the photo, a beat, and back out. The
+// glide starts as the last of it clears; it sets off slowly, so they overlap.
+export const FLASH_IN = 0.65;
+export const FLASH_OUT = 0.55;
+const FLASH_BEAT = 0.2;
+const PHOTO_HOLD = FLASH_IN + FLASH_BEAT + FLASH_OUT - 0.2; // seconds it waits in the middle
 const PHOTO_MOVE = 1.1;   // seconds to glide into place
 const PHOTO_BIG = 0.5;    // its size in the middle, as a share of the window's shorter side…
 const PHOTO_BIG_MAX = 400; // …and at most this many px
@@ -208,8 +214,11 @@ function revealHero() {
         }),
       ];
       intro.add(photoTweens[0], 0).add(photoTweens[1], PHOTO_IN + PHOTO_HOLD);
-      // It can be hovered as soon as it has appeared, before it moves (hero.js).
-      intro.call(() => document.dispatchEvent(new Event('hero:photo-shown')), null, PHOTO_IN);
+      // It flashes, and can be hovered, as soon as it has appeared (hero.js).
+      // Neither matters if the intro was cut short and it's already in place.
+      const tell = (name) => () => { if (!photoLanded) document.dispatchEvent(new Event(name)); };
+      intro.call(tell('hero:photo-shown'), null, PHOTO_IN);
+      intro.call(tell('hero:flash-over'), null, PHOTO_IN + FLASH_IN + FLASH_BEAT);
     }
 
     // 2. The headline rises in, line by line, as the photo settles. Each line
