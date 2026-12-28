@@ -8,22 +8,23 @@ const renderBlockingEntry = {
   transformIndexHtml: (html) => html.replace(/<script type="module"/g, '<script type="module" blocking="render"'),
 };
 
-// Dev server only: there the CSS arrives through the scripts, after the
-// page's first frame, which drew it unstyled (a full-size photo, plain text)
-// for a moment on every load. The page stays hidden until the entry module,
-// and with it the CSS, has run. A production build links the CSS in the
-// head, so it never needed this.
-const devHideUntilStyled = {
-  name: 'dev-hide-until-styled',
+// Dev server only: a build moves the entry module into the head, but the dev
+// server leaves it at the end of the body, where blocking="render" is ignored.
+// The page was then shown before the CSS (which arrives through the scripts in
+// dev) and the scripts had run: a flash of unstyled page, and page transitions
+// aborted with an InvalidStateError. Moving it to the head matches the build.
+const devEntryInHead = {
+  name: 'dev-entry-in-head',
   apply: 'serve',
-  transformIndexHtml: (html) => html
-    .replace('</head>', '  <style id="dev-unstyled">html { visibility: hidden; }</style>\n  </head>')
-    // Modules run in order, so this one runs once the entry has.
-    .replace('</body>', '  <script type="module">document.getElementById("dev-unstyled")?.remove();</script>\n  </body>'),
+  transformIndexHtml: (html) => {
+    const entry = html.match(/<script type="module"[^>]*\ssrc="\/src\/[^"]*"[^>]*><\/script>/)?.[0];
+    if (!entry) return html;
+    return html.replace(entry, '').replace('</head>', () => `  ${entry}\n  </head>`);
+  },
 };
 
 export default defineConfig({
-  plugins: [renderBlockingEntry, devHideUntilStyled],
+  plugins: [renderBlockingEntry, devEntryInHead],
   build: {
     rollupOptions: {
       input: {
