@@ -4,7 +4,10 @@
    each filled edge to edge by its recording or screenshot, and a single
    caption line under it: the title in bold ink (teal on hover), then a slash and the
    client and status in grey. */
-.work-grid {
+/* The class is doubled so it beats .section__inner (hero.css) on the homepage
+   whichever loads first: a build puts this shared file before hero.css, and the
+   cards ended up in one full-width column. */
+.work-grid.work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-lg);
@@ -72,7 +75,7 @@
 }
 
 @media (max-width: 768px) {
-  .work-grid {
+  .work-grid.work-grid {
     grid-template-columns: 1fr;
     row-gap: var(--space-lg);
   }
