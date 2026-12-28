@@ -24,12 +24,13 @@ const EASE = 'expo.out';  // fast start, long gentle settle
 // flashes into the real photo and back (a hint that it can be hovered),
 // then shrinks as it glides to its place above the headline; the rest of the hero follows.
 const PHOTO_IN = 0.6;     // seconds for the photo to appear
-// The flash (played by hero.js): into the photo, a beat, and back out. The
+// The flash (played by hero.js): into the photo, a beat, and back out. Hovering
+// the photo plays the same wave, so both use these times. The
 // glide starts as the last of it clears; it sets off slowly, so they overlap.
-export const FLASH_IN = 0.65;
-export const FLASH_OUT = 0.55;
+export const WAVE_IN = 0.65;  // seconds to turn into the photo…
+export const WAVE_OUT = 0.55; // …and back into the drawing
 const FLASH_BEAT = 0.2;
-const PHOTO_HOLD = FLASH_IN + FLASH_BEAT + FLASH_OUT - 0.2; // seconds it waits in the middle
+const PHOTO_HOLD = WAVE_IN + FLASH_BEAT + WAVE_OUT - 0.2; // seconds it waits in the middle
 const PHOTO_MOVE = 1.1;   // seconds to glide into place
 const PHOTO_BIG = 0.5;    // its size in the middle, as a share of the window's shorter side…
 const PHOTO_BIG_MAX = 400; // …and at most this many px
@@ -247,7 +248,7 @@ function revealHero() {
       // Neither matters if the intro was cut short and it's already in place.
       const tell = (name) => () => { if (!photoLanded) document.dispatchEvent(new Event(name)); };
       intro.call(tell('hero:photo-shown'), null, PHOTO_IN);
-      intro.call(tell('hero:flash-over'), null, PHOTO_IN + FLASH_IN + FLASH_BEAT);
+      intro.call(tell('hero:flash-over'), null, PHOTO_IN + WAVE_IN + FLASH_BEAT);
     }
 
     // 2. The headline rises in, line by line, as the photo settles. Each line
