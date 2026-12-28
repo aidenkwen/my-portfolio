@@ -801,6 +801,21 @@
   .cs-clips { grid-template-columns: 1fr; gap: var(--space-lg); }
 }
 
+/* Phone recordings: three across, and a row to swipe through on small screens. */
+.cs-clips--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 600px) {
+  .cs-clips--phones {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 64%;
+    gap: var(--space-md);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .cs-clips--phones .cs-clip { scroll-snap-align: start; }
+}
+
 @media (max-width: 900px) {
   .cs-body { grid-template-columns: minmax(0, 1fr); }
   .cs-toc { display: none; }
