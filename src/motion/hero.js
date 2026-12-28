@@ -54,6 +54,8 @@ export function initHeroAnimation() {
 // sits exactly on the nav's photo, by the time it would have scrolled up
 // level with it. Then it's hidden and the nav's photo shown in its place;
 // scrolling back up reverses it. With reduced motion, both simply stay put.
+let dockDistance = 0; // px of scroll until it's in the nav; 0 if it doesn't move
+
 function initPhotoDock() {
   const photo = document.querySelector('.hero__photo');
   const navHome = document.querySelector('.nav-bar__home');
@@ -70,10 +72,17 @@ function initPhotoDock() {
     const p = photo.getBoundingClientRect();
     // Leave out any move the intro (reveal.js) has on the wrapper right now.
     const shift = new DOMMatrixReadOnly(getComputedStyle(photo.parentElement).transform);
-    from = { top: p.top + window.scrollY - shift.m42, left: p.left - shift.m41, size: p.width / shift.a };
+    // The wrapper scales about its centre, so work out from there.
+    const size = p.width / shift.a;
+    from = {
+      top: p.top + p.height / 2 - size / 2 + window.scrollY - shift.m42,
+      left: p.left + p.width / 2 - size / 2 - shift.m41,
+      size,
+    };
     const n = navHome.getBoundingClientRect();
     to = { top: n.top, left: n.left, size: n.width };
     distance = Math.max(1, from.top - to.top);
+    dockDistance = distance;
   }
 
   // Where the photo is drawn at a given scroll position: it starts in its own
@@ -169,7 +178,7 @@ function initPhotoDock() {
 
 // ── Hero photo: the drawing turns into the real photo, pixel by pixel ──
 //
-// With the mouse over the hero section, a wave of pixels crosses the circle
+// With the mouse over the circle itself, a wave of pixels crosses the circle
 // from the top left: each one pops in as a flat square, glints, then
 // sharpens into its piece of the photo. Moving away runs the wave backwards,
 // from wherever it had got to. Only near the top of the page: once it
@@ -182,13 +191,14 @@ const WAVE_WIDTH = 0.35;   // how much of the wave each pixel's change takes
 const WAVE_RIPPLE = 0.07;  // how far the wavefront bends
 const WAVE_SCATTER = 0.16; // how ragged it is: random delay per pixel
 const PIXEL_GLINT = 0.65;  // how white a pixel flashes as it changes
-const WAVE_SCROLL = 24;    // px scrolled before it turns back
+const WAVE_SCROLL = 24;    // px scrolled before it turns back…
+const WAVE_GONE = 0.75;    // …and the share of the way to the nav by which it must have
 
 function initPhotoPixels() {
-  const hero = document.querySelector('.hero');
-  const canvas = document.querySelector('.hero__photo canvas');
+  const circle = document.querySelector('.hero__photo');
+  const canvas = circle?.querySelector('canvas');
   const ctx = canvas?.getContext('2d');
-  if (!hero || !ctx) return;
+  if (!ctx) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const size = canvas.width;
   const cell = size / PIXELS;
@@ -227,13 +237,23 @@ function initPhotoPixels() {
     cells.forEach((c) => { c.at = (c.at - min) / range; });
   }
 
+  // How much of the photo the scroll allows. On a quick scroll the circle
+  // reaches the nav before the wave has run back, and the photo would snap to
+  // the nav's drawing; so the scroll itself pushes the wave back too.
+  function scrollLimit() {
+    if (!dockDistance) return 1;
+    const gone = Math.max(WAVE_SCROLL + 1, dockDistance * WAVE_GONE);
+    return 1 - Math.min(1, Math.max(0, (window.scrollY - WAVE_SCROLL) / (gone - WAVE_SCROLL)));
+  }
+
   function draw() {
     ctx.clearRect(0, 0, size, size);
-    if (!cells || wave.p <= 0) return;
-    if (wave.p >= 1) { ctx.drawImage(photo, 0, 0, size, size); return; }
+    const p = Math.min(wave.p, scrollLimit());
+    if (!cells || p <= 0) return;
+    if (p >= 1) { ctx.drawImage(photo, 0, 0, size, size); return; }
     const source = photo.naturalWidth / size;
     for (const { x, y, rgb, at } of cells) {
-      const t = Math.min(1, (wave.p * (1 + WAVE_WIDTH) - at) / WAVE_WIDTH);
+      const t = Math.min(1, (p * (1 + WAVE_WIDTH) - at) / WAVE_WIDTH);
       if (t <= 0) continue;
       // First half: the flat square grows to fill its place.
       const grow = Math.min(1, t * 2);
@@ -278,9 +298,9 @@ function initPhotoPixels() {
     hovering = value;
     update();
   };
-  hero.addEventListener('pointerenter', setHovering(true));
-  hero.addEventListener('pointerleave', setHovering(false));
-  window.addEventListener('scroll', update, { passive: true });
+  circle.addEventListener('pointerenter', setHovering(true));
+  circle.addEventListener('pointerleave', setHovering(false));
+  window.addEventListener('scroll', () => { update(); if (wave.p > 0) draw(); }, { passive: true });
   document.addEventListener('hero:photo-in', () => { ready = true; update(); });
   photo.onload = () => { build(); update(); };
   photo.src = canvas.dataset.src;

@@ -73,7 +73,7 @@
 }
 
 /* The drawing, and on top of it the canvas that motion/hero.js draws the
-   real photo on, pixel by pixel, while the mouse is over the hero. */
+   real photo on, pixel by pixel, while the mouse is over the circle. */
 .hero__photo-img {
   position: absolute;
   inset: 0;

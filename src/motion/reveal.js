@@ -5,8 +5,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Load and scroll reveals for the homepage.
 //
-// Hero: the photo appears alone in the middle of the screen and glides to its
-// place; then each line of the sentence rises into place from behind a mask
+// Hero: the photo appears large and alone in the middle of the screen, then
+// shrinks into its place; then each line of the sentence rises into place from behind a mask
 // (as if set in a slot), with a soft fade, one after another, and the nav
 // links fade in. Then hero.js draws the blank line and starts writing, at
 // HERO_TEXT_IN.
@@ -20,11 +20,13 @@ const LINE_RISE = 1.1;    // seconds for a line to rise into place
 const LINE_STAGGER = 0.12;
 const EASE = 'expo.out';  // fast start, long gentle settle
 
-// The intro: the photo appears alone in the middle of the screen, holds,
-// then glides to its place above the headline; the rest of the hero follows.
+// The intro: the photo appears large, alone in the middle of the screen,
+// holds, then shrinks as it glides to its place above the headline; the rest of the hero follows.
 const PHOTO_IN = 0.6;     // seconds for the photo to appear
 const PHOTO_HOLD = 0.25;  // seconds it waits in the middle
-const PHOTO_MOVE = 0.9;   // seconds to glide into place
+const PHOTO_MOVE = 1.1;   // seconds to glide into place
+const PHOTO_BIG = 0.5;    // its size in the middle, as a share of the window's shorter side…
+const PHOTO_BIG_MAX = 400; // …and at most this many px
 // The headline starts rising as the photo settles.
 const LINES_START = START + PHOTO_IN + PHOTO_HOLD + PHOTO_MOVE - 0.25;
 
@@ -200,12 +202,14 @@ function revealHero() {
         x: window.innerWidth / 2 - (r.left + r.width / 2),
         y: window.innerHeight / 2 - (r.top + r.height / 2),
       };
+      const big = Math.max(1, Math.min(PHOTO_BIG_MAX,
+        Math.min(window.innerWidth, window.innerHeight) * PHOTO_BIG) / r.width);
       photoTweens = [
-        gsap.fromTo(photo, { autoAlpha: 0, scale: 0.92, ...toCentre }, {
-          autoAlpha: 1, scale: 1, duration: PHOTO_IN, ease: 'power2.out',
+        gsap.fromTo(photo, { autoAlpha: 0, scale: big * 0.92, ...toCentre }, {
+          autoAlpha: 1, scale: big, duration: PHOTO_IN, ease: 'power2.out',
         }),
         gsap.to(photo, {
-          x: 0, y: 0, duration: PHOTO_MOVE, ease: 'power3.inOut',
+          x: 0, y: 0, scale: 1, duration: PHOTO_MOVE, ease: 'power3.inOut',
           clearProps: 'transform',
           // hero.js measures the photo's place for the scroll into the nav.
           onComplete: photoIn,
