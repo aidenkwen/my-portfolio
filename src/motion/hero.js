@@ -44,6 +44,7 @@ const BLANK_EXTRA = 0.25;     // em of line beyond the word
 export function initHeroAnimation() {
   initHandwriting();
   initPhotoDock();
+  initPhotoShimmer();
   initNav();
 }
 
@@ -164,6 +165,35 @@ function initPhotoDock() {
   window.addEventListener('load', () => { measure(); update(); });
   document.addEventListener('hero:photo-in', () => { measure(); update(); });
   update();
+}
+
+// ── Hero photo: the drawing shimmers into the real photo on hover ──
+//
+// Only with the mouse over the hero section, and only near the top of the
+// page: once it scrolls, it turns back into the drawing, to match the nav's
+// photo it's about to become. The shimmer itself is in hero.css.
+const SHIMMER_SCROLL = 24; // px scrolled before it turns back
+
+function initPhotoShimmer() {
+  const hero = document.querySelector('.hero');
+  const photo = document.querySelector('.hero__photo');
+  if (!hero || !photo) return;
+
+  let hovering = false;
+  // Waits for the intro to put the photo in its place (reveal.js).
+  let ready = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const update = () => {
+    photo.classList.toggle('is-real', ready && hovering && window.scrollY < SHIMMER_SCROLL);
+  };
+  const setHovering = (value) => (e) => {
+    if (e.pointerType === 'touch') return;
+    hovering = value;
+    update();
+  };
+  hero.addEventListener('pointerenter', setHovering(true));
+  hero.addEventListener('pointerleave', setHovering(false));
+  window.addEventListener('scroll', update, { passive: true });
+  document.addEventListener('hero:photo-in', () => { ready = true; update(); });
 }
 
 // ── Hero: write the blank, hold, erase, write the next word ──

@@ -37,7 +37,13 @@
          erased and rewritten in a loop (motion/hero.js) ── -->
     <section class="hero" id="top">
       <div class="hero__intro">
-        <div class="hero__photo-wrap"><img src="/profile-teal.png" alt="" class="hero__photo" /></div>
+        <div class="hero__photo-wrap">
+          <!-- The drawing; hovering the hero shimmers it into the photo (motion/hero.js) -->
+          <div class="hero__photo">
+            <img src="/profile-teal.png" alt="" class="hero__photo-img" />
+            <img src="/profile-photo.jpg" alt="" class="hero__photo-img hero__photo-img--real" />
+          </div>
+        </div>
         <h1 class="hero__sr">Aiden Kwen is a product designer, web developer, comms graduate, illustrator and human who turns messy problems into simple solutions.</h1>
         <p class="hero__sentence" aria-hidden="true">
           Aiden Kwen is <span class="hero__article">a<span class="hero__article-n">n</span></span>
