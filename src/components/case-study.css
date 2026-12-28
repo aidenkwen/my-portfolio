@@ -845,7 +845,7 @@
 }
 
 .cs-proto__name {
-  font-size: var(--text-sm);
+  font-size: var(--cs-text);
   font-weight: var(--weight-semibold);
   color: var(--color-ink);
   margin-top: var(--space-sm);
@@ -1054,14 +1054,15 @@
   color: var(--cs-body);
 }
 
+/* Body text, slightly bold, in teal so it stands apart from the text
+   under it. */
 .cs-note__label {
   display: block;
   font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
+  font-size: var(--cs-text);
+  font-weight: var(--weight-label);
+  line-height: 1.4;
+  color: var(--color-accent);
   margin-bottom: var(--space-xs);
 }
 
@@ -1538,11 +1539,11 @@
   }
 }
 
-/* Emphasis in case study text: black and slightly bold, like the labels in
-   the two-column lists, rather than the browser's full bold. */
+/* Emphasis in case study text: slightly bold and teal, like .cs-note__label,
+   rather than the browser's full bold. */
 .case-study strong {
   font-weight: var(--weight-label);
-  color: var(--color-ink);
+  color: var(--color-accent);
 }
 
 /* Reading progress (motion/read-progress.js): a thin teal bar just under
