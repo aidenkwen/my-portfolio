@@ -25,6 +25,14 @@
   display: none;
 }
 
+/* Touch screens: nothing to tap here, so touches pass through to the page
+   (it still scrolls). */
+@media (hover: none) {
+  .marquee__track {
+    pointer-events: none;
+  }
+}
+
 
 /* Phones: the pieces were 240px tall, about a third of the screen. Close to
    full width each, so one piece fills the view as it passes. */
