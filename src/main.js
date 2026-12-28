@@ -12,6 +12,7 @@ import { initReveal } from './motion/reveal.js';
 import { initCursor } from './motion/cursor.js';
 import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
+import { initClips } from './motion/clips.js';
 import { initPrefetch } from './motion/prefetch.js';
 
 // Modules run once the page is parsed, so this needn't wait for
@@ -26,4 +27,5 @@ import { initPrefetch } from './motion/prefetch.js';
   initCursor();
   initNavScroll();
   initPrefetch();
+  initClips();
 })();

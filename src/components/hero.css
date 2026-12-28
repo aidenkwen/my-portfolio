@@ -455,7 +455,7 @@
   background: var(--color-surface-sunken);
 }
 
-.work__media img {
+.work__media :is(img, video) {
   position: absolute;
   top: var(--space-lg);
   left: var(--space-lg);
@@ -469,7 +469,7 @@
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
-.work:hover .work__media img { transform: translateY(-6px); }
+.work:hover .work__media :is(img, video) { transform: translateY(-6px); }
 
 /* Plain inline text, so a long title wraps like a sentence and the slash and
    client carry on right after it rather than dropping to a line of their own. */
