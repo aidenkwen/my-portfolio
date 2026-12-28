@@ -22,6 +22,18 @@
   font-display: swap;
 }
 
+/* Inter Tight (SIL Open Font License): the text face, one file for every
+   weight. Served from here rather than Google Fonts, whose stylesheet the
+   page had to wait for: when that took over 4 seconds, the browser gave up
+   on the page transition. */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/InterTight-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    Design tokens
 
