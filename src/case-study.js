@@ -13,7 +13,6 @@ import { initPrefetch } from './motion/prefetch.js';
 import { initClips } from './motion/clips.js';
 import { initReadProgress } from './motion/read-progress.js';
 import { initTablePrototypes } from './prototypes/table-prototypes.js';
-import { initSplitPrototype } from './prototypes/split-prototype.js';
 
 function initTimelineLine() {
   const timeline = document.querySelector('.timeline');
@@ -197,7 +196,6 @@ function initStepsFocus() {
 (() => {
   initPhotoTransition();
   initTablePrototypes();
-  initSplitPrototype();
   initStepsFocus();
   initToc();
   initBracketScroll();
