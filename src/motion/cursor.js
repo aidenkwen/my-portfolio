@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 
 // A teal dot in place of the pointer, on every page, for mice and
 // trackpads only. It's 20px, and shrinks to 14px over anything you can click (projects, links,
-// interactive cards). Over text, it narrows into a thin upright bar, the
+// interactive cards) or that reacts to the pointer (the artwork strip). Over text, it narrows into a thin upright bar, the
 // same height as the dot and the same size over any text, like a text
 // cursor, so it doesn't sit on top of the words. Over anything with data-cursor-text (the projects'
 // "View project"), that text is wiped in beside it from the left, in teal
@@ -12,9 +12,10 @@ const OFFSET = 18;   // px from the pointer to the label's left edge
 const SHRUNK = 0.7;  // the dot's scale over something hoverable (20px → 14px)
 const DOT = 20;      // px
 const BAR = 2;       // px, the bar's width over text (its height is DOT)
-// Anything clickable or hoverable: links, buttons, the hero photo, the animation cards
+// Anything clickable or hoverable: links, buttons, the hero photo, the animation cards,
+// the artwork strip (all of it, so the dot doesn't pulse at the gaps between pieces)
 // and the tooltips.
-const HOVERABLE = '[data-cursor-text], a, button, [role="button"], label, select, .hero__photo, .card--rive, .tooltip';
+const HOVERABLE = '[data-cursor-text], a, button, [role="button"], label, select, .hero__photo, .card--rive, .marquee__track, .tooltip';
 // Text fields keep the normal I-beam (cursor.css), so the dot hides over them.
 const TEXT_FIELD = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
 const TEXT = '[data-cursor-text]';
