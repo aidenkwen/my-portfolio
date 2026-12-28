@@ -1159,7 +1159,7 @@
   font-size: var(--cs-text);
   font-weight: var(--weight-label);
   line-height: 1.6;
-  color: var(--color-ink);
+  color: var(--color-accent);
   max-width: none;
 }
 
