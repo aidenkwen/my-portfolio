@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goal options, round 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" />
+    <script type="module">
+      import '/src/styles/tokens.css';
+      import '/src/styles/base.css';
+      import '/src/components/case-study.css';
+    </script>
+    <style>
+      /* Temporary comparison page: not linked from the site, not in the build. */
+      .opts { max-width: var(--cs-measure); margin: 0 auto; padding: var(--space-xl) var(--space-md) var(--space-2xl); }
+      .opts__intro { max-width: none; font-size: var(--cs-text); color: var(--color-ink-muted); margin-bottom: var(--space-xl); }
+      .opt { margin-bottom: var(--space-xl); padding-bottom: var(--space-xl); border-bottom: 1px dashed var(--color-border-strong); }
+      .opt__name { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-ink); margin-bottom: var(--space-xs); }
+      .opt__note { font-size: var(--text-sm); color: var(--color-ink-muted); margin-bottom: var(--space-lg); max-width: none; }
+      .label { display: block; font-family: var(--font-sans); font-size: var(--text-eyebrow); font-weight: var(--weight-medium); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-ink-muted); margin-bottom: var(--space-xs); }
+      .body { font-size: var(--cs-text); color: var(--cs-body); line-height: 1.6; max-width: none; text-wrap: pretty; }
+
+      /* H: the two goals meet in the idea of the next section */
+      .h__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); text-align: center; }
+      .h__join { height: var(--space-lg); margin: var(--space-md) 25% 0; border: 2px solid var(--color-border-strong); border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+      .h__stem { width: 2px; height: var(--space-md); margin: 0 auto; background: var(--color-border-strong); }
+      .h__result { display: table; margin: 0 auto; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); background: var(--color-accent-wash); color: var(--color-accent); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+
+      /* I: one paragraph, the goals marked like a highlighter */
+      .i mark { background: var(--color-accent-soft); color: var(--color-ink); padding: 0.1em 0.25em; border-radius: var(--radius-sm); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+      /* J: a small comparison table */
+      .j { width: 100%; border-collapse: collapse; font-size: var(--cs-text); line-height: 1.6; }
+      .j th, .j td { text-align: left; vertical-align: top; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: 1px solid var(--color-border); }
+      .j thead th { font-size: var(--text-eyebrow); font-weight: var(--weight-medium); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-ink-muted); border-bottom-color: var(--color-border-strong); }
+      .j tbody th { width: 7rem; font-weight: var(--weight-bold); color: var(--color-ink); }
+      .j td { color: var(--cs-body); width: calc((100% - 7rem) / 2); }
+
+      /* M: columns under a teal rule */
+      .m { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+      .m > div { border-top: 2px solid var(--color-accent); padding-top: var(--space-sm); }
+      .m .label { color: var(--color-accent); }
+
+      @media (max-width: 600px) {
+        .h__pair, .m { grid-template-columns: 1fr; }
+        .h__pair { gap: var(--space-md); }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cs opts">
+      <p class="opts__intro">Round 2: ways to show the user and business goals, none of them a box, a rule list or bullets. Each sits right after the timeline. All use the site’s tokens; wording is a draft.</p>
+
+      <div class="opt">
+        <p class="opt__name">H. Two goals meeting in one answer</p>
+        <p class="opt__note">A small diagram: both goals lead to the single source of truth, which the next section is about.</p>
+        <div class="h">
+          <div class="h__pair">
+            <div>
+              <span class="label">User goal</span>
+              <p class="body">Spend less time on each event</p>
+            </div>
+            <div>
+              <span class="label">Business goal</span>
+              <p class="body">Keep the team’s know-how in the system</p>
+            </div>
+          </div>
+          <div class="h__join"></div>
+          <div class="h__stem"></div>
+          <span class="h__result">One place for check-in and seating</span>
+        </div>
+      </div>
+
+      <div class="opt">
+        <p class="opt__name">I. Highlighted in a paragraph</p>
+        <p class="opt__note">No new component at all: the goals are just part of the story, picked out with the teal wash like a highlighter.</p>
+        <p class="body i">The team wanted <mark>to spend less time on each event</mark>, making every change once and balancing less by hand afterwards. The business wanted <mark>the team’s know-how to live in the system</mark>, so these events run just as well no matter who is running them.</p>
+      </div>
+
+      <div class="opt">
+        <p class="opt__name">J. Side-by-side table</p>
+        <p class="opt__note">Who wanted what, and why, in one glance; rows can grow if you add more.</p>
+        <table class="j">
+          <thead>
+            <tr><th></th><th>User</th><th>Business</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Goal</th><td>Spend less time on each event</td><td>Keep the team’s know-how in the system</td></tr>
+            <tr><th>Why</th><td>Every change was made twice, and balancing took hours</td><td>The process relied on what two people knew</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="opt">
+        <p class="opt__name">K. The timeline’s last step</p>
+        <p class="opt__note">The goals become one more step on the timeline, so they read as where the story was heading.</p>
+        <ol class="cs-steps">
+          <li>
+            <span class="cs-steps__label">After the event</span>
+            <p>They balanced tickets by hand, resolved any mistakes and sent the spreadsheet to Accounting.</p>
+          </li>
+          <li>
+            <span class="cs-steps__label">What they needed</span>
+            <p><strong>Staff:</strong> less time on each event, with every change made once.</p>
+            <p><strong>The business:</strong> the team’s know-how in the system, so events run well whoever runs them.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="opt">
+        <p class="opt__name">M. Columns under a teal rule</p>
+        <p class="opt__note">Open columns, no fill; a short teal line on top marks each one.</p>
+        <div class="m">
+          <div>
+            <span class="label">User goal</span>
+            <p class="body">Spend less time on each event: make every change once, and balance less by hand afterwards.</p>
+          </div>
+          <div>
+            <span class="label">Business goal</span>
+            <p class="body">Keep the team’s know-how in the system, so events run just as well no matter who is running them.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
