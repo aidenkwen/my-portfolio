@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Vara from 'vara';
-import { FLASH_IN, FLASH_OUT, HERO_TEXT_IN, HURRY, wasHurried } from './reveal.js';
+import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, wasHurried } from './reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -184,11 +184,9 @@ function initPhotoDock() {
 // from wherever it had got to. On a touch screen, a tap turns it into the
 // photo and another tap turns it back. Only near the top of the page: once it
 // scrolls, it turns back into the drawing, to match the nav's photo it's
-// about to become. The intro plays it once by itself, quicker, to show the
-// photo can be hovered (reveal.js).
+// about to become. The intro plays it once by itself, at the same speed, to
+// show the photo can be hovered (reveal.js, where the speed is set).
 const PIXELS = 36;         // pixels across the circle
-const WAVE_IN = 1.1;       // seconds to turn into the photo…
-const WAVE_OUT = 0.8;      // …and back into the drawing
 const WAVE_WIDTH = 0.35;   // how much of the wave each pixel's change takes
 const WAVE_RIPPLE = 0.07;  // how far the wavefront bends
 const WAVE_SCATTER = 0.16; // how ragged it is: random delay per pixel
@@ -282,7 +280,7 @@ function initPhotoPixels() {
   let flashing = false; // the intro's own turn, with no mouse involved
   // Waits for the intro to have faded the photo in (reveal.js).
   let ready = reducedMotion;
-  function update({ quick = flashing } = {}) {
+  function update() {
     const show = Boolean(cells) && ready && (hovering || flashing) && window.scrollY < WAVE_SCROLL;
     if (show === shown) return;
     shown = show;
@@ -291,7 +289,7 @@ function initPhotoPixels() {
     if (reducedMotion) { wave.p = p; draw(); return; }
     gsap.to(wave, {
       p,
-      duration: (quick ? (show ? FLASH_IN : FLASH_OUT) : (show ? WAVE_IN : WAVE_OUT)) * Math.abs(p - wave.p),
+      duration: (show ? WAVE_IN : WAVE_OUT) * Math.abs(p - wave.p),
       ease: 'sine.inOut',
       onUpdate: draw,
     });
@@ -320,7 +318,7 @@ function initPhotoPixels() {
   }, { passive: true });
   document.addEventListener('hero:photo-shown', () => { ready = true; flashing = true; update(); });
   // With the mouse already on it, it stays the photo.
-  document.addEventListener('hero:flash-over', () => { flashing = false; update({ quick: true }); });
+  document.addEventListener('hero:flash-over', () => { flashing = false; update(); });
   // In place; or there was no intro, or it was cut short, perhaps mid-flash.
   document.addEventListener('hero:photo-in', () => { ready = true; flashing = false; update(); });
   photo.onload = () => { build(); update(); };
