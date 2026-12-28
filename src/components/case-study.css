@@ -620,9 +620,12 @@
 
 .cs-heading {
   font-family: var(--font-display);
-  font-size: clamp(30px, 3vw, 40px);
-  font-weight: var(--weight-display);
-  letter-spacing: var(--tracking-heading);
+  font-size: clamp(34px, 3.6vw, 48px);
+  font-weight: var(--weight-title);
+  /* thickened like the page title, so it stands apart from .cs-subheading */
+  -webkit-text-stroke: var(--title-thicken) currentColor;
+  paint-order: stroke fill;
+  letter-spacing: calc(var(--tracking-heading) + var(--title-thicken) / 2);
   line-height: var(--leading-tight);
   margin-top: 0;
   margin-bottom: var(--space-lg);
@@ -801,19 +804,13 @@
   .cs-clips { grid-template-columns: 1fr; gap: var(--space-lg); }
 }
 
-/* Phone recordings: three across, and a row to swipe through on small screens. */
+/* Phone recordings: three across, stacked on small screens. */
 .cs-clips--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 @media (max-width: 600px) {
-  .cs-clips--phones {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 64%;
-    gap: var(--space-md);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-  }
-  .cs-clips--phones .cs-clip { scroll-snap-align: start; }
+  /* One under the other at full width, cropped so each fits on the screen */
+  .cs-clips--phones { grid-template-columns: 1fr; }
+  .cs-clips--phones .cs-clip video { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
 }
 
 @media (max-width: 900px) {
