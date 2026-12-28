@@ -12,6 +12,7 @@ import { initReveal } from './motion/reveal.js';
 import { initCursor } from './motion/cursor.js';
 import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
+import { initPrefetch } from './motion/prefetch.js';
 
 // Modules run once the page is parsed, so this needn't wait for
 // DOMContentLoaded; running now means the page's first frame (the one a
@@ -24,4 +25,5 @@ import { initNavScroll } from './motion/nav-scroll.js';
   initRive();
   initCursor();
   initNavScroll();
+  initPrefetch();
 })();

@@ -9,6 +9,8 @@ import { initGoals } from './motion/goals.js';
 import { initCursor } from './motion/cursor.js';
 import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
+import { initPrefetch } from './motion/prefetch.js';
+import { initClips } from './motion/clips.js';
 import { initReadProgress } from './motion/read-progress.js';
 import { initTablePrototypes } from './prototypes/table-prototypes.js';
 import { initSplitPrototype } from './prototypes/split-prototype.js';
@@ -205,5 +207,7 @@ function initStepsFocus() {
   initCtaDemo();
   initCursor();
   initNavScroll();
+  initPrefetch();
   initReadProgress();
+  initClips();
 })();

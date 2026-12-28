@@ -72,22 +72,14 @@ function listenForHurry(onHurry) {
   return () => events.forEach((t) => window.removeEventListener(t, hurry));
 }
 
-// Back on the homepage later in the visit (from a case study, say): no
+// Coming to the homepage from another page of the site (a case study, say),
+// even if the visit started there: no
 // intro, and what's on screen on arrival is already in place, so the page
 // the transition slides in is the whole page, not an empty one that then
 // builds itself again. Everything further down still reveals on scroll.
 // A reload or a fresh visit plays the intro again: only arriving from
 // another page of the site (a link, or Back) counts.
-const SEEN = 'home-seen';
 function isReturnVisit() {
-  let seen = false;
-  try {
-    seen = sessionStorage.getItem(SEEN) === '1';
-    sessionStorage.setItem(SEEN, '1');
-  } catch {
-    return false;
-  }
-  if (!seen) return false;
   const type = performance.getEntriesByType('navigation')[0]?.type;
   if (type === 'back_forward') return true;
   if (type !== 'navigate') return false; // reload
@@ -216,6 +208,8 @@ function revealHero() {
         }),
       ];
       intro.add(photoTweens[0], 0).add(photoTweens[1], PHOTO_IN + PHOTO_HOLD);
+      // It can be hovered as soon as it has appeared, before it moves (hero.js).
+      intro.call(() => document.dispatchEvent(new Event('hero:photo-shown')), null, PHOTO_IN);
     }
 
     // 2. The headline rises in, line by line, as the photo settles. Each line
