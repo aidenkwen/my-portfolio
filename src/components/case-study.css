@@ -1241,6 +1241,14 @@
   text-align: center;
 }
 
+/* Spline Sans (SIL Open Font License): EPIC's own font, for its button only */
+@font-face {
+  font-family: 'Spline Sans';
+  src: url('/fonts/SplineSans-latin.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
 /* The button and menu copy EPIC's live site (Spline Sans, EPIC gold, square
    corners, underlined label), not this portfolio's styles. */
 .cs-cta-demo__menu {

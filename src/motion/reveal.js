@@ -62,12 +62,38 @@ function releaseHeld() {
   held = [];
 }
 
+// On a reload the browser puts the page back where it was scrolled to, which
+// also sends a scroll event. That isn't the visitor scrolling, and used to
+// cut the intro short. If the hero is still mostly in view, the page goes
+// to the top instead and the intro plays in full; further down, the page
+// stays where it was. Over at the first input, or soon after loading.
+const RESTORE_TO_TOP = 0.5; // share of the window's height
+let restoring = false;
+function watchForRestore() {
+  restoring = true;
+  const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const stop = () => {
+    restoring = false;
+    inputs.forEach((t) => window.removeEventListener(t, stop, true));
+  };
+  inputs.forEach((t) => window.addEventListener(t, stop, { capture: true, passive: true }));
+  const loaded = () => setTimeout(stop, 100);
+  if (document.readyState === 'complete') loaded();
+  else window.addEventListener('load', loaded, { once: true });
+}
+// True if the scroll was the browser's own, and has been undone.
+function undoRestore() {
+  if (!restoring || location.hash || window.scrollY > window.innerHeight * RESTORE_TO_TOP) return false;
+  if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+  return true;
+}
+
 function listenForHurry(onHurry) {
   const keys = new Set(['ArrowDown', 'PageDown', 'End', ' ', 'Space']);
   const events = ['wheel', 'touchmove', 'keydown', 'scroll'];
   function hurry(e) {
     if (e.type === 'keydown' && !keys.has(e.key)) return;
-    if (e.type === 'scroll' && window.scrollY < 4) return;
+    if (e.type === 'scroll' && (window.scrollY < 4 || undoRestore())) return;
     if (e.type === 'wheel' && e.deltaY <= 0) return;
     events.forEach((t) => window.removeEventListener(t, hurry));
     hurried = true;
@@ -107,6 +133,8 @@ export function initReveal() {
     return;
   }
   holding = true;
+  watchForRestore();
+  undoRestore();
   revealHero();
   revealOnScroll();
 }
@@ -188,6 +216,7 @@ function revealHero() {
   });
 
   document.fonts.ready.then(() => {
+    undoRestore(); // the photo is measured below, against the top of the page
     intro = gsap.timeline({ delay: hurried ? 0 : START, onComplete: stopListening });
     if (hurried) intro.timeScale(HURRY_SPEED);
 
