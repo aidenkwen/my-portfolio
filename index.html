@@ -38,10 +38,10 @@
     <section class="hero" id="top">
       <div class="hero__intro">
         <div class="hero__photo-wrap">
-          <!-- The drawing; hovering the hero shimmers it into the photo (motion/hero.js) -->
+          <!-- The drawing; hovering the hero turns it into the photo, pixel by pixel (motion/hero.js) -->
           <div class="hero__photo">
             <img src="/profile-teal.png" alt="" class="hero__photo-img" />
-            <img src="/profile-photo.jpg" alt="" class="hero__photo-img hero__photo-img--real" />
+            <canvas class="hero__photo-img" data-src="/profile-photo.jpg" width="576" height="576" aria-hidden="true"></canvas>
           </div>
         </div>
         <h1 class="hero__sr">Aiden Kwen is a product designer, web developer, comms graduate, illustrator and human who turns messy problems into simple solutions.</h1>

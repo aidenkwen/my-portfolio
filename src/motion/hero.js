@@ -44,7 +44,7 @@ const BLANK_EXTRA = 0.25;     // em of line beyond the word
 export function initHeroAnimation() {
   initHandwriting();
   initPhotoDock();
-  initPhotoShimmer();
+  initPhotoPixels();
   initNav();
 }
 
@@ -167,24 +167,112 @@ function initPhotoDock() {
   update();
 }
 
-// ── Hero photo: the drawing shimmers into the real photo on hover ──
+// ── Hero photo: the drawing turns into the real photo, pixel by pixel ──
 //
-// Only with the mouse over the hero section, and only near the top of the
-// page: once it scrolls, it turns back into the drawing, to match the nav's
-// photo it's about to become. The shimmer itself is in hero.css.
-const SHIMMER_SCROLL = 24; // px scrolled before it turns back
+// With the mouse over the hero section, a wave of pixels crosses the circle
+// from the top left: each one pops in as a flat square, glints, then
+// sharpens into its piece of the photo. Moving away runs the wave backwards,
+// from wherever it had got to. Only near the top of the page: once it
+// scrolls, it turns back into the drawing, to match the nav's photo it's
+// about to become.
+const PIXELS = 36;         // pixels across the circle
+const WAVE_IN = 1.1;       // seconds to turn into the photo…
+const WAVE_OUT = 0.8;      // …and back into the drawing
+const WAVE_WIDTH = 0.35;   // how much of the wave each pixel's change takes
+const WAVE_RIPPLE = 0.07;  // how far the wavefront bends
+const WAVE_SCATTER = 0.16; // how ragged it is: random delay per pixel
+const PIXEL_GLINT = 0.65;  // how white a pixel flashes as it changes
+const WAVE_SCROLL = 24;    // px scrolled before it turns back
 
-function initPhotoShimmer() {
+function initPhotoPixels() {
   const hero = document.querySelector('.hero');
-  const photo = document.querySelector('.hero__photo');
-  if (!hero || !photo) return;
+  const canvas = document.querySelector('.hero__photo canvas');
+  const ctx = canvas?.getContext('2d');
+  if (!hero || !ctx) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size = canvas.width;
+  const cell = size / PIXELS;
+  const wave = { p: 0 }; // 0 is the drawing, 1 the photo
+  const photo = new Image();
+  let cells = null;
+
+  // Each pixel's place, flat colour, and when the wave reaches it (0 to 1).
+  function build() {
+    const small = document.createElement('canvas');
+    small.width = small.height = PIXELS;
+    const sctx = small.getContext('2d', { willReadFrequently: true });
+    sctx.imageSmoothingQuality = 'high';
+    sctx.drawImage(photo, 0, 0, PIXELS, PIXELS);
+    const { data } = sctx.getImageData(0, 0, PIXELS, PIXELS);
+    cells = [];
+    for (let row = 0; row < PIXELS; row++) {
+      for (let col = 0; col < PIXELS; col++) {
+        const u = (col + 0.5) / PIXELS;
+        const v = (row + 0.5) / PIXELS;
+        if (Math.hypot(u - 0.5, v - 0.5) > 0.5 + 1 / PIXELS) continue; // outside the circle
+        const i = (row * PIXELS + col) * 4;
+        cells.push({
+          x: col * cell,
+          y: row * cell,
+          rgb: [data[i], data[i + 1], data[i + 2]],
+          at: u * 0.65 + v * 0.35
+            + Math.sin((v - u) * Math.PI * 3) * WAVE_RIPPLE
+            + Math.random() * WAVE_SCATTER,
+        });
+      }
+    }
+    const times = cells.map((c) => c.at);
+    const min = Math.min(...times);
+    const range = Math.max(...times) - min;
+    cells.forEach((c) => { c.at = (c.at - min) / range; });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, size, size);
+    if (!cells || wave.p <= 0) return;
+    if (wave.p >= 1) { ctx.drawImage(photo, 0, 0, size, size); return; }
+    const source = photo.naturalWidth / size;
+    for (const { x, y, rgb, at } of cells) {
+      const t = Math.min(1, (wave.p * (1 + WAVE_WIDTH) - at) / WAVE_WIDTH);
+      if (t <= 0) continue;
+      // First half: the flat square grows to fill its place.
+      const grow = Math.min(1, t * 2);
+      const side = cell * grow;
+      const inset = (cell - side) / 2;
+      // Second half: the photo shows through as the square fades.
+      const sharpen = Math.max(0, t * 2 - 1);
+      if (sharpen > 0) {
+        ctx.drawImage(photo, x * source, y * source, cell * source, cell * source, x, y, cell, cell);
+      }
+      if (sharpen < 1) {
+        const glint = Math.sin(t * Math.PI) * PIXEL_GLINT;
+        const [r, g, b] = rgb.map((c) => Math.round(c + (255 - c) * glint));
+        ctx.globalAlpha = 1 - sharpen;
+        ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+        ctx.fillRect(x + inset, y + inset, side, side);
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
 
   let hovering = false;
+  let shown = false;
   // Waits for the intro to put the photo in its place (reveal.js).
-  let ready = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const update = () => {
-    photo.classList.toggle('is-real', ready && hovering && window.scrollY < SHIMMER_SCROLL);
-  };
+  let ready = reducedMotion;
+  function update() {
+    const show = Boolean(cells) && ready && hovering && window.scrollY < WAVE_SCROLL;
+    if (show === shown) return;
+    shown = show;
+    const p = show ? 1 : 0;
+    gsap.killTweensOf(wave);
+    if (reducedMotion) { wave.p = p; draw(); return; }
+    gsap.to(wave, {
+      p,
+      duration: (show ? WAVE_IN : WAVE_OUT) * Math.abs(p - wave.p),
+      ease: 'sine.inOut',
+      onUpdate: draw,
+    });
+  }
   const setHovering = (value) => (e) => {
     if (e.pointerType === 'touch') return;
     hovering = value;
@@ -194,6 +282,8 @@ function initPhotoShimmer() {
   hero.addEventListener('pointerleave', setHovering(false));
   window.addEventListener('scroll', update, { passive: true });
   document.addEventListener('hero:photo-in', () => { ready = true; update(); });
+  photo.onload = () => { build(); update(); };
+  photo.src = canvas.dataset.src;
 }
 
 // ── Hero: write the blank, hold, erase, write the next word ──

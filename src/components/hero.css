@@ -70,22 +70,10 @@
   border-radius: var(--radius-full);
   overflow: hidden;
   transform-origin: top left;
-  transition: --shimmer 1.1s var(--ease-in-out);
 }
 
-/* Drawing to photo: with the mouse over the hero, a band of light sweeps
-   diagonally across the circle and leaves the photo behind it; moving away
-   sweeps it back. --shimmer is where the band is, and it drives both the
-   photo's mask and the light, so the two can't come apart. It starts and
-   ends far enough outside the circle for the band to be out of sight. */
-@property --shimmer {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: -30%;
-}
-
-.hero__photo.is-real { --shimmer: 130%; }
-
+/* The drawing, and on top of it the canvas that motion/hero.js draws the
+   real photo on, pixel by pixel, while the mouse is over the hero. */
 .hero__photo-img {
   position: absolute;
   inset: 0;
@@ -94,35 +82,6 @@
   height: 100%;
   border-radius: inherit;
   object-fit: cover;
-}
-
-.hero__photo-img--real {
-  --reveal: linear-gradient(115deg, #000 calc(var(--shimmer) - 10%), transparent calc(var(--shimmer) + 10%));
-  -webkit-mask-image: var(--reveal);
-  mask-image: var(--reveal);
-}
-
-/* The light: a bright core with a thinner glint on either side. */
-.hero__photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent calc(var(--shimmer) - 26%),
-    rgba(255, 255, 255, 0.35) calc(var(--shimmer) - 20%),
-    rgba(255, 255, 255, 0.05) calc(var(--shimmer) - 14%),
-    rgba(255, 255, 255, 0.85) var(--shimmer),
-    rgba(255, 255, 255, 0.05) calc(var(--shimmer) + 14%),
-    rgba(255, 255, 255, 0.35) calc(var(--shimmer) + 20%),
-    transparent calc(var(--shimmer) + 26%)
-  );
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__photo { transition: none; }
 }
 
 /* The space the handwriting goes in. It has no text of its own, so its
