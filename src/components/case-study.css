@@ -754,6 +754,53 @@
   }
 }
 
+/* Screen recordings (motion/clips.js). The frame is on the video, so the
+   description can sit under it. Short ones are cropped and go in pairs. */
+.cs-clip {
+  margin-top: var(--space-lg);
+}
+
+.cs-figure.cs-clip {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.cs-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.cs-clip figcaption {
+  margin-top: calc(var(--space-sm) + var(--space-xs));
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+.cs-clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.cs-clips .cs-clip { margin-top: 0; }
+
+@media (min-width: 1200px) {
+  .cs-clips { width: calc(100% + 240px); }
+}
+
+@media (max-width: 600px) {
+  .cs-clips { grid-template-columns: 1fr; gap: var(--space-lg); }
+}
+
 @media (max-width: 900px) {
   .cs-body { grid-template-columns: minmax(0, 1fr); }
   .cs-toc { display: none; }

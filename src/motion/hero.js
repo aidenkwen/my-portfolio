@@ -278,7 +278,7 @@ function initPhotoPixels() {
 
   let hovering = false;
   let shown = false;
-  // Waits for the intro to put the photo in its place (reveal.js).
+  // Waits for the intro to have faded the photo in (reveal.js).
   let ready = reducedMotion;
   function update() {
     const show = Boolean(cells) && ready && hovering && window.scrollY < WAVE_SCROLL;
@@ -316,7 +316,9 @@ function initPhotoPixels() {
     update();
     if (wave.p > 0) draw();
   }, { passive: true });
-  document.addEventListener('hero:photo-in', () => { ready = true; update(); });
+  const allow = () => { ready = true; update(); };
+  document.addEventListener('hero:photo-shown', allow);
+  document.addEventListener('hero:photo-in', allow); // no intro, or it was cut short
   photo.onload = () => { build(); update(); };
   photo.src = canvas.dataset.src;
 }
