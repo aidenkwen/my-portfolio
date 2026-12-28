@@ -787,6 +787,35 @@
   text-wrap: pretty;
 }
 
+/* A tablet, between the intro and the role, that stands up as you scroll to it (motion/tablet-tilt.js). */
+.cs-tablet {
+  /* As wide as it can be while the whole tablet still fits under the nav */
+  width: min(100%, 1040px, (100svh - 140px) * 1.36);
+  margin: var(--space-xl) auto 0;
+  perspective: 1000px;
+}
+
+.cs-tablet__device {
+  padding: clamp(6px, 1.2vw, 14px);
+  border: clamp(2px, 0.35vw, 4px) solid #333;
+  border-radius: clamp(16px, 2.6vw, 30px);
+  background: #141414;
+  box-shadow:
+    0 2px 6px rgba(0, 10, 50, 0.15),
+    0 14px 22px -8px rgba(0, 10, 50, 0.29);
+  will-change: transform;
+}
+
+.cs-tablet + .cs-meta { margin-top: calc(var(--space-xl) + var(--space-lg)); }
+
+.cs-tablet .cs-tablet__device video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: clamp(8px, 1.5vw, 18px);
+}
+
 .cs-clips {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

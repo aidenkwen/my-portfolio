@@ -39,6 +39,11 @@
       <header class="cs-hero">
         <h1 class="case-study__title">Saving 22.5 hours per event with tables that show capacity at a glance</h1>
         <p class="cs-lede">I designed an online event management system for a historic Las Vegas casino whose events had been running on Excel sheets and a dry-erase board.</p>
+        <figure class="cs-tablet" data-tablet-tilt>
+          <div class="cs-tablet__device">
+            <video src="/clips/montage.mp4" data-poster="/clips/montage.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-label="Screen recordings: the seating chart and the guest list in use"></video>
+          </div>
+        </figure>
         <dl class="cs-meta">
           <div><dt>Role</dt><dd>Product Designer</dd></div>
           <div><dt>Timeline</dt><dd>May–August 2025, shipped</dd></div>
@@ -54,21 +59,19 @@
           <a href="#opportunity">Opportunity</a>
           <a href="#impact">Impact</a>
           <a href="#final-design">Final design</a>
-          <a href="#explorations">Exploration 1</a>
-          <a href="#seat-distribution">Exploration 2</a>
+          <a href="#explorations">Table design</a>
+          <a href="#seat-distribution">Splitting parties</a>
           <a href="#reflection">Reflection</a>
         </nav>
 
         <div class="cs-content">
           <section class="cs-section" id="overview">
-            <p>My marketing internship at Golden Nugget Las Vegas was open-ended, so I went looking for the biggest problem I could solve. I found it in the special events department, which was still running guest check-in on a spreadsheet and a whiteboard. Fixing that turned into two tools I owned end to end: this system for running the casino’s biggest parties, and a <a class="cs-link" href="/case-study/tournament.html">registration tool for its blackjack tournaments</a>.</p>
-            <p>Along the way, I made the case for using generative AI to speed up workflows across the property, working with GNLV’s Vice President of Information Technology and Landry’s Director of App Design.</p>
+            <p>My marketing internship at Golden Nugget Las Vegas (GNLV) was open-ended, so I went looking for the biggest problem I could solve. I found it in special events, and it became two tools I owned end to end: this one and a <a class="cs-link" href="/case-study/tournament.html">registration tool for blackjack tournaments</a>.</p>
           </section>
 
           <section class="cs-section" id="problem">
             <h2 class="cs-heading">GNLV’s events ran well in spite of their system, not because of it.</h2>
-            <p>Golden Nugget Las Vegas (GNLV) hosts three big parties a year: Super Bowl, March Madness and New Year's Eve.</p>
-            <p>Over years of working these events, they had made a manual process about as efficient as it could be:</p>
+            <p>GNLV hosts three big parties a year: Super Bowl, March Madness and New Year’s Eve. Each one ran on a manual process:</p>
             <ol class="cs-steps">
               <li>
                 <span class="cs-steps__label">Before the event</span>
@@ -108,32 +111,17 @@
               </svg>
               <p class="cs-goals__result">One platform for check-in and seating</p>
             </div>
-            <p>Before I started designing, I turned what I'd learned from the team into three features the system needed:</p>
-            <ul class="cs-features">
-              <li>
-                <h3>Capacity snapshot</h3>
-                <p>Guest counts at each registration stage: no table, reserved seats, claimed seats.</p>
-              </li>
-              <li>
-                <h3>Registration statuses</h3>
-                <p>Where each guest is in the registration flow, visible at a glance.</p>
-              </li>
-              <li>
-                <h3>Seating chart</h3>
-                <p>Table layouts that show when a table is over capacity, since staff often pulled up extra chairs (up to 3).</p>
-              </li>
-            </ul>
           </section>
 
           <section class="cs-section" id="impact">
             <h2 class="cs-heading">Post-event work dropped 94% for each staff member.</h2>
-            <p>Staff used to spend about 8 hours each balancing tickets by hand after every event. Now that tickets and seating are recorded at check-in, it takes about 30 minutes, <strong>saving about 22.5 hours per event</strong> across three staff.</p>
+            <p>By staff estimates, balancing tickets by hand used to take each person about 8 hours after every event. Now that tickets and seating are recorded at check-in, it takes about 30 minutes, <strong>saving about 22.5 hours per event</strong> across three staff.</p>
           </section>
 
           <section class="cs-section" id="final-design">
             <h2 class="cs-heading">The guest list, seating chart and check-in now run as one system.</h2>
             <h3 class="cs-subheading">The spreadsheet and the whiteboard became two views of one tool.</h3>
-            <p>The guest list does the spreadsheet’s job: finding guests and tracking their registration. The seating chart does the whiteboard’s job: showing the room and who sits where. Both views share the same data, so staff only have to make a change once.</p>
+            <p>The guest list does the spreadsheet’s job: finding guests and tracking their registration. The seating chart does the whiteboard’s job: showing the room and who sits where.</p>
             <p>Colored badges show each guest’s registration stage, so staff can scan the list and see who still needs a table or hasn’t claimed their seats.</p>
             <figure class="cs-figure">
               <img src="/clips/guest-list.jpg" loading="lazy" width="2160" height="1320" alt="Guest list with seat counts across the top and a colored status badge on each guest" />
@@ -157,11 +145,9 @@
             <div class="cs-clips">
               <figure class="cs-clip">
                 <video src="/clips/overflow.mp4" data-poster="/clips/overflow.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: adding two seats to a full table"></video>
-                <figcaption>Staff often pulled up to 3 extra chairs to a full table, so the table visualization had to show them. Seats past 12 fill an outer ring.</figcaption>
               </figure>
               <figure class="cs-clip">
                 <video src="/clips/close-table.mp4" data-poster="/clips/close-table.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: closing a table and reopening it"></video>
-                <figcaption>Closing and reopening tables came out of user interviews. When staff close a table, its guests go back to unseated.</figcaption>
               </figure>
             </div>
             <h3 class="cs-subheading">Staff seat guests as they check them in.</h3>
@@ -177,13 +163,13 @@
 
           <section class="cs-section" id="explorations">
             <h2 class="cs-heading">I designed a unique component to show how full a table is.</h2>
-            <p>Registration status already had its own colors. In the guest list, every guest carries a badge that shows where they are in check-in:</p>
+            <p>Guests already had status colors in the guest list, and I wanted the seating chart to use the same ones:</p>
             <ul class="cs-badges">
               <li><span class="be-badge be-badge--success">Claimed</span></li>
               <li><span class="be-badge be-badge--warning">Reserved</span></li>
               <li><span class="be-badge be-badge--error">Unseated</span></li>
             </ul>
-            <p>The seating chart uses the same colors, so staff can read a guest’s status from either view. The challenge was keeping those colors for guest status while still showing when a table is nearly full or over capacity. I compared four approaches on one table filling from empty to 15 seats:</p>
+            <p>The challenge was keeping those colors while still showing when a table is nearly full or over capacity. I compared four approaches on one table filling from empty to 15 seats:</p>
             <div class="cs-note cs-proto" data-table-proto aria-label="Animation: one table filling up and going over capacity, shown four ways">
               <div class="cs-proto__option">
                 <div class="cs-proto__stage" data-proto="color"></div>
@@ -222,13 +208,13 @@
                 </ul>
               </div>
             </div>
-            <p>The table fills from the bottom in the same status colors as the guest list, claimed seats first. Seats past 12 fill a segmented ring around the edge, partly inspired by the extra stamina wheel in <em>The Legend of Zelda: Breath of the Wild</em>. Status stays readable, and a table over capacity stands out because its ring has started to fill.</p>
+            <p>The table fills from the bottom, claimed seats first. Seats past 12 fill a ring around the edge, partly inspired by the extra stamina wheel in <em>The Legend of Zelda: Breath of the Wild</em>.</p>
             <p>A familiar pattern would have been safer for a consumer product, but for a small group of power users working in it for hours on event night, a custom component was worth the short learning curve.</p>
           </section>
 
           <section class="cs-section" id="seat-distribution">
             <h2 class="cs-heading">Most parties fit at one table, but the system had to handle the ones that don’t.</h2>
-            <p>With the table design settled, I needed a system for seating guests. The main use case was simple: put a party at one table. So tapping a table fills it automatically, up to its 12 standard seats, and the picker suggests tables with room for the whole party, tightest fit first. But it also had to let staff distribute a party’s seats across tables when it won’t fit at one.</p>
+            <p>Tapping a table seats a whole party, up to its 12 standard seats, and the picker suggests tables with room for everyone, tightest fit first. When a party won’t fit at one table, staff can spread its seats across several.</p>
             <figure class="cs-clip">
               <video src="/clips/split-seats.mp4" data-poster="/clips/split-seats.jpg" width="1312" height="1084" muted loop playsinline preload="none" data-clip aria-label="Screen recording: the onboarding step where two of a guest’s five seats move to another table"></video>
               <figcaption>This is one step of the tool’s built-in onboarding flow, where staff practice splitting a party by moving two of its seats to another table.</figcaption>
@@ -240,15 +226,15 @@
             <ul class="cs-learnings">
               <li>
                 <h3>Respect the workflow that already works.</h3>
-                <p>The special events team had already made their process about as efficient as it could be. My job wasn’t to reinvent it but to translate it into software, so things like seating claimed guests first and allowing up to three extra chairs came straight from how they already worked.</p>
+                <p>The special events team already ran an efficient process, so my job was to translate it into software, not reinvent it. Details like seating claimed guests first came straight from how they worked.</p>
               </li>
               <li>
                 <h3>Make room for people to disagree.</h3>
-                <p>This project didn’t have much structure around it, so it would have been easy for whatever I said to just go. I had to make sure staff and stakeholders could voice their own opinions. Giving them a working system to react to, instead of static mockups, helped: their feedback got much more specific.</p>
+                <p>This project didn’t have much structure around it, so it would have been easy for whatever I said to just go. Giving staff and stakeholders a working system to react to, instead of static mockups, made their feedback much more specific.</p>
               </li>
               <li>
                 <h3>Not every good idea belongs in the product.</h3>
-                <p>It’s easy to keep saying yes when an idea would help someone. But everything I add is one more thing to learn, and a tool people use under pressure has to stay simple. I learned to ask whether something makes the job easier or just makes the product bigger.</p>
+                <p>Everything I add is one more thing to learn, and a tool people use under pressure has to stay simple. I learned to ask whether an idea makes the job easier or just makes the product bigger.</p>
               </li>
             </ul>
           </section>
