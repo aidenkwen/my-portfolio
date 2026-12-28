@@ -49,6 +49,9 @@ const HURRY_SPEED = 5;
 export const HURRY = 'hero:hurry';
 let hurried = false;
 export const wasHurried = () => hurried;
+// Arrived from another page of the site, so there's no intro (see below).
+let returning = false;
+export const isReturning = () => returning;
 
 // Whatever below the hero is already on screen when the intro plays (on a
 // phone, the toolbar decides whether the next heading peeks in) waits for
@@ -127,8 +130,9 @@ function isReturnVisit() {
 export function initReveal() {
   if (reducedMotion()) return;
   if (isReturnVisit()) {
-    // hero.js starts the line and the writing straight away
+    // hero.js has the line already in place, and starts the writing soon after
     hurried = true;
+    returning = true;
     requestAnimationFrame(() => document.dispatchEvent(new Event('hero:photo-in')));
     revealOnScroll({ skipOnScreen: true });
     return;
