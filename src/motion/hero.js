@@ -181,7 +181,8 @@ function initPhotoDock() {
 // With the mouse over the circle itself, a wave of pixels crosses the circle
 // from the top left: each one pops in as a flat square, glints, then
 // sharpens into its piece of the photo. Moving away runs the wave backwards,
-// from wherever it had got to. Only near the top of the page: once it
+// from wherever it had got to. On a touch screen, a tap turns it into the
+// photo and another tap turns it back. Only near the top of the page: once it
 // scrolls, it turns back into the drawing, to match the nav's photo it's
 // about to become.
 const PIXELS = 36;         // pixels across the circle
@@ -300,7 +301,21 @@ function initPhotoPixels() {
   };
   circle.addEventListener('pointerenter', setHovering(true));
   circle.addEventListener('pointerleave', setHovering(false));
-  window.addEventListener('scroll', () => { update(); if (wave.p > 0) draw(); }, { passive: true });
+  // Touch has no hover, so a tap switches it. On click, not pointerdown, so
+  // that starting a scroll on the circle doesn't set it off.
+  let touched = false;
+  circle.addEventListener('pointerdown', (e) => { touched = e.pointerType === 'touch'; });
+  circle.addEventListener('click', () => {
+    if (!touched) return;
+    hovering = !hovering;
+    update();
+  });
+  window.addEventListener('scroll', () => {
+    // A tap is forgotten once the page scrolls: back at the top, it's the drawing.
+    if (touched && window.scrollY >= WAVE_SCROLL) hovering = false;
+    update();
+    if (wave.p > 0) draw();
+  }, { passive: true });
   document.addEventListener('hero:photo-in', () => { ready = true; update(); });
   photo.onload = () => { build(); update(); };
   photo.src = canvas.dataset.src;
