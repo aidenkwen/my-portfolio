@@ -38,12 +38,15 @@ export function initMarquee() {
     setX(x);
   });
 
-  // Smooth slow-down on hover (its caption comes from the cursor, cursor.js)
-  track.addEventListener('mouseenter', () => {
+  // Smooth slow-down on hover (its caption comes from the cursor, cursor.js).
+  // Mouse only: a tap also sends "enter", but nothing sends "leave" until the
+  // next tap elsewhere, so the strip stopped and stayed stopped.
+  track.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
     gsap.to(speed, { value: 0, duration: 0.4, ease: 'power2.out' });
   });
 
-  track.addEventListener('mouseleave', () => {
+  track.addEventListener('pointerleave', () => {
     gsap.to(speed, { value: 1, duration: 0.4, ease: 'power2.out' });
   });
 }
