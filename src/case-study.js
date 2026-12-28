@@ -2,6 +2,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './components/nav.css';
 import './components/case-study.css';
+import './components/work.css';
 import './components/transition.css';
 import './components/cursor.css';
 import { initBracketScroll, initLandscapeScroll } from './motion/case-study-scroll.js';

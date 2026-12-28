@@ -2,6 +2,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './components/nav.css';
 import './components/hero.css';
+import './components/work.css';
 import './components/marquee.css';
 import './components/transition.css';
 import './components/cursor.css';
