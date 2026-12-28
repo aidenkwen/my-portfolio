@@ -12,9 +12,9 @@ const OFFSET = 18;   // px from the pointer to the label's left edge
 const SHRUNK = 0.7;  // the dot's scale over something hoverable (20px → 14px)
 const DOT = 20;      // px
 const BAR = 2;       // px, the bar's width over text (its height is DOT)
-// Anything clickable or hoverable: links, buttons, the animation cards, the
+// Anything clickable or hoverable: links, buttons, the hero photo, the animation cards, the
 // case-study prototypes' tables and the tooltips.
-const HOVERABLE = '[data-cursor-text], a, button, [role="button"], label, select, .card--rive, .be-pick-table, .tooltip';
+const HOVERABLE = '[data-cursor-text], a, button, [role="button"], label, select, .hero__photo, .card--rive, .be-pick-table, .tooltip';
 // Text fields keep the normal I-beam (cursor.css), so the dot hides over them.
 const TEXT_FIELD = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
 const TEXT = '[data-cursor-text]';
