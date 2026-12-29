@@ -35,23 +35,22 @@
       <span class="nav-bar__line" aria-hidden="true"></span>
     </nav>
 
-    <main class="case-study">
-      <h1 class="case-study__title">Blackjack tournaments that now take 10 fewer hours to run</h1>
-      <p class="case-study__desc">The existing tournament registration process at Golden Nugget Las Vegas required hours of manual balancing, so I redesigned it and introduced a seating experience that streamlined staff workflows.</p>
-      <div class="case-study__meta">
-        <div class="case-study__meta-item">
-          <span class="case-study__meta-label">Role</span>
-          <span class="case-study__meta-value">Product Designer</span>
-        </div>
-        <div class="case-study__meta-item">
-          <span class="case-study__meta-label">Timeline</span>
-          <span class="case-study__meta-value">May–August 2025, shipped</span>
-        </div>
-        <div class="case-study__meta-item">
-          <span class="case-study__meta-label">Skills</span>
-          <span class="case-study__meta-value">UX Research, UX Design, Interaction Design, Figma, Claude Code, Lucidchart</span>
-        </div>
-      </div>
+    <main class="case-study cs">
+      <header class="cs-hero">
+        <h1 class="case-study__title">Blackjack tournaments that now take 10 fewer hours to run</h1>
+        <p class="cs-lede">The existing tournament registration process at Golden Nugget Las Vegas required hours of manual balancing, so I redesigned it and introduced a seating experience that streamlined staff workflows.</p>
+        <figure class="cs-tablet" data-tablet-tilt>
+          <div class="cs-tablet__device">
+            <video src="/clips/tournament.mp4" data-poster="/clips/tournament.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-label="Screen recordings: checking in, seating and moving blackjack players"></video>
+          </div>
+        </figure>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+          <div><dt>Timeline</dt><dd>May–August 2025, shipped</dd></div>
+          <div><dt>Skills</dt><dd>UX Research, UX Design, Interaction Design</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Claude Code, Lucidchart</dd></div>
+        </dl>
+      </header>
       <section class="problem">
         <span class="section__badge">The problem</span>
         <h2 class="section__heading">The first thing I learned about the Golden Nugget's Special Events team’s operations was how many problems their tournament registration tool was causing them</h2>
@@ -226,6 +225,83 @@
           </svg>
         </div>
       </section>
+      <div class="cs-body">
+        <nav class="cs-toc" aria-label="On this page">
+          <a href="#check-in">Check-in</a>
+          <a href="#seating">Seating</a>
+          <a href="#rounds">Rounds</a>
+          <a href="#balancing">Balancing</a>
+        </nav>
+
+        <div class="cs-content">
+          <section class="cs-section" id="check-in">
+            <h2 class="cs-heading">Check-in, payment and seating now happen in one place.</h2>
+            <p>Players used to register in the tool, then draw their seat from a basket. Now staff swipe a player’s card, record how they paid and seat them, all on one system.</p>
+            <figure class="cs-figure cs-clip">
+              <video src="/clips/tournament-check-in.mp4" data-poster="/clips/tournament-check-in.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: swiping a player’s card, recording their payment and giving them a random seat"></video>
+              <figcaption>Random seat replaces the basket. It picks any open seat at the player’s time.</figcaption>
+            </figure>
+            <div class="cs-clips">
+              <figure class="cs-clip">
+                <video src="/clips/tournament-split.mp4" data-poster="/clips/tournament-split.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: splitting a $500 entry between cash and chips"></video>
+                <figcaption>When a player splits their payment, typing one amount fills in the other, so it always adds up to the entry fee.</figcaption>
+              </figure>
+              <figure class="cs-clip">
+                <video src="/clips/tournament-walk-in.mp4" data-poster="/clips/tournament-walk-in.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: registering a walk-in player and choosing their seat"></video>
+                <figcaption>When a card isn’t in the system yet, a form opens so staff can register the walk-in and seat them right there.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="seating">
+            <h2 class="cs-heading">Seating works around the players, not just the open seats.</h2>
+            <p>Players have preferences a random draw can’t account for: a seat they like, someone they want next to them, or someone they’d rather not play with. Staff note these in the comments, so whoever is seating that player knows what to work around.</p>
+            <figure class="cs-figure cs-clip">
+              <video src="/clips/tournament-preferences.mp4" data-poster="/clips/tournament-preferences.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: typing a seating request in the comments, then seating the player around it"></video>
+              <figcaption>This player prefers seat 1 or 6 and doesn’t want to sit with June Dubois. Staff mark the two seats and rule out June’s table, and Random seat picks from what’s left.</figcaption>
+            </figure>
+            <figure class="cs-figure cs-clip">
+              <video src="/clips/tournament-move.mp4" data-poster="/clips/tournament-move.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: dragging a player to another time and dropping them in an open seat"></video>
+              <figcaption>To move a player to another time, staff drag them over that time, then drop them in an open seat.</figcaption>
+            </figure>
+            <div class="cs-clips">
+              <figure class="cs-clip">
+                <video src="/clips/tournament-replace.mp4" data-poster="/clips/tournament-replace.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: dropping a player on a taken seat, cancelling, then replacing the other player"></video>
+                <figcaption>Dropping a player on a taken seat asks before replacing anyone.</figcaption>
+              </figure>
+              <figure class="cs-clip">
+                <video src="/clips/tournament-lock.mp4" data-poster="/clips/tournament-lock.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: locking a table and dragging one of its players to a new seat"></video>
+                <figcaption>Locking a table moves its players to “No seat yet,” ready to be dragged to a new one.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="rounds">
+            <h2 class="cs-heading">The tool knows who can play in each round.</h2>
+            <p>Staff pick a round from a list that comes with every tournament, instead of a dropdown that relied on corporate IT to clear out old entries.</p>
+            <div class="cs-clips">
+              <figure class="cs-clip">
+                <video src="/clips/tournament-rounds.mp4" data-poster="/clips/tournament-rounds.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: a player being stopped from entering the quarterfinals, then opening in Rebuy 1"></video>
+                <figcaption>A player who missed Round 2 can’t be registered for the quarterfinals, but they can still buy back in.</figcaption>
+              </figure>
+              <figure class="cs-clip">
+                <video src="/clips/tournament-setup.mp4" data-poster="/clips/tournament-setup.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: naming a new tournament and adding its invitee list"></video>
+                <figcaption>Setting up a tournament takes a name and the invitee list.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="balancing">
+            <h2 class="cs-heading">The totals are ready before the day ends.</h2>
+            <p>Every payment is recorded by type at check-in, so staff no longer have to work the totals out from exported spreadsheets.</p>
+            <figure class="cs-figure cs-clip">
+              <video src="/clips/tournament-balance.mp4" data-poster="/clips/tournament-balance.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening the payment totals, then the export"></video>
+              <figcaption>Totals are split by payment type, and each round can still be exported.</figcaption>
+            </figure>
+          </section>
+        </div>
+      </div>
+
       <section class="showcase">
         <div class="showcase__text">
           <h2 class="section__heading">Early explorations of the tabling system were really frustrating</h2>
