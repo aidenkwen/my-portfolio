@@ -57,10 +57,10 @@
         <!-- Tentative contents: sections below are placeholders until the case study is written. -->
         <nav class="cs-toc" aria-label="On this page">
           <a href="#overview">Overview</a>
-          <a href="#final-design">Final design</a>
           <a href="#problem">Problem</a>
           <a href="#audit">UX audit</a>
           <a href="#decision-1">Design decision</a>
+          <a href="#final-design">Final design</a>
           <a href="#reflection">Reflection</a>
         </nav>
 
@@ -69,48 +69,13 @@
             <p>EPIC is a Georgia Tech lab working to redefine human mobility through intelligent wearable robotics. When they reached out to me as a freelancer, their website had never brought in a single research participant.</p>
           </section>
 
-          <section class="cs-section" id="final-design">
-            <h2 class="cs-heading">The new site runs on a CMS where linked people, projects, papers and affected populations show up on each other’s pages.</h2>
-            <figure class="cs-figure cs-clip">
-              <video src="/clips/epic-home.mp4" data-poster="/clips/epic-home.jpg" width="1600" height="1000" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling through the new EPIC homepage"></video>
-            </figure>
-            <h3 class="cs-subheading">I made it easier to look through 30 people and 174 papers.</h3>
-            <div class="cs-clips">
-              <figure class="cs-clip">
-                <video src="/clips/epic-people-profile.mp4" data-poster="/clips/epic-people-profile.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening Ethan Park’s profile from the People page, then one of his projects"></video>
-                <figcaption>Each person’s profile links to the projects they’ve worked on.</figcaption>
-              </figure>
-              <figure class="cs-clip">
-                <video src="/clips/epic-publications.mp4" data-poster="/clips/epic-publications.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: searching the new Publications page and copying a citation"></video>
-                <figcaption>This page was shaped by what the lab told me about how students and academics would want to use it.</figcaption>
-              </figure>
-            </div>
-            <h3 class="cs-subheading">Visitors can find research by the population it affects.</h3>
-            <p>The lab and I talked a lot about how to retell the projects in a way that’s more conversational and less academic. “Powered Hip Exoskeleton,” for example, became “Reimagining movement after a stroke.”</p>
-            <div class="cs-clips">
-              <figure class="cs-clip">
-                <video src="/clips/epic-projects.mp4" data-poster="/clips/epic-projects.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: hovering over projects and opening one on the new site"></video>
-                <figcaption>Each project page leads with a plain-language summary. We chose to put everyday readers first, so the technical abstract moved into a dropdown.</figcaption>
-              </figure>
-              <figure class="cs-clip">
-                <video src="/clips/epic-about.mp4" data-poster="/clips/epic-about.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling through the new About page"></video>
-                <figcaption>The About page lists who the research is for. Each group links to a page with the projects and papers that affect them.</figcaption>
-              </figure>
-            </div>
-            <h3 class="cs-subheading">The lab can add to the site without having to build pages.</h3>
-            <p>On WordPress, they had to format each page by hand or clone an existing one, and type the same information in several places. Now they fill in a form, and the CMS makes the page and links it to everything else.</p>
-            <figure class="cs-figure cs-clip">
-              <video src="/clips/epic-cms.mp4" data-poster="/clips/epic-cms.jpg" width="1194" height="746" muted loop playsinline preload="none" data-clip aria-label="Screen recording: adding a new doctoral student in the Webflow CMS"></video>
-            </figure>
-          </section>
-
           <section class="cs-section" id="problem">
             <h2 class="cs-heading">The old site was failing all three of its audiences.</h2>
-            <p>Before I designed any of this, I had to understand who the site needed to reach and where it was letting them down.</p>
+            <p>Before I designed anything, I had to understand who the site needed to reach and where it was letting them down.</p>
             <ul class="cs-features">
               <li>
                 <h3>Prospective research participants</h3>
-                <p>The interest survey was hard to find, resulting in zero participant sign-ups from the website since EPIC’s inception.</p>
+                <p>The interest survey was hard to find, so people who wanted to take part had no clear way to sign up.</p>
               </li>
               <li>
                 <h3>Prospective students</h3>
@@ -193,6 +158,41 @@
             </div>
           </section>
 
+          <section class="cs-section" id="final-design">
+            <h2 class="cs-heading">People, projects, papers and affected populations now show up on each other’s pages.</h2>
+            <figure class="cs-figure cs-clip">
+              <video src="/clips/epic-home.mp4" data-poster="/clips/epic-home.jpg" width="1600" height="1000" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling through the new EPIC homepage"></video>
+            </figure>
+            <h3 class="cs-subheading">I made it easier to look through 30 people and 174 papers.</h3>
+            <div class="cs-clips">
+              <figure class="cs-clip">
+                <video src="/clips/epic-people-profile.mp4" data-poster="/clips/epic-people-profile.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening Ethan Park’s profile from the People page, then one of his projects"></video>
+                <figcaption>Each person’s profile links to the projects they’ve worked on.</figcaption>
+              </figure>
+              <figure class="cs-clip">
+                <video src="/clips/epic-publications.mp4" data-poster="/clips/epic-publications.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: searching the new Publications page and copying a citation"></video>
+                <figcaption>This page was shaped by what the lab told me about how students and academics would want to use it.</figcaption>
+              </figure>
+            </div>
+            <h3 class="cs-subheading">Visitors can find research by the population it affects.</h3>
+            <p>The lab and I talked a lot about how to retell the projects in a way that’s more conversational and less academic. “Powered Hip Exoskeleton,” for example, became “Reimagining movement after a stroke.”</p>
+            <div class="cs-clips">
+              <figure class="cs-clip">
+                <video src="/clips/epic-projects.mp4" data-poster="/clips/epic-projects.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: hovering over projects and opening one on the new site"></video>
+                <figcaption>Each project page leads with a plain-language summary. We chose to put everyday readers first, so the technical abstract moved into a dropdown.</figcaption>
+              </figure>
+              <figure class="cs-clip">
+                <video src="/clips/epic-about.mp4" data-poster="/clips/epic-about.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling through the new About page"></video>
+                <figcaption>The About page lists who the research is for. Each group links to a page with the projects and papers that affect them.</figcaption>
+              </figure>
+            </div>
+            <h3 class="cs-subheading">The lab can add to the site without having to build pages.</h3>
+            <p>On WordPress, they had to format each page by hand or clone an existing one, and type the same information in several places. Now they fill in a form, and the CMS makes the page and links it to everything else.</p>
+            <figure class="cs-figure cs-clip">
+              <video src="/clips/epic-cms.mp4" data-poster="/clips/epic-cms.jpg" width="1194" height="746" muted loop playsinline preload="none" data-clip aria-label="Screen recording: adding a new doctoral student in the Webflow CMS"></video>
+            </figure>
+          </section>
+
           <section class="cs-section" id="reflection">
             <h2 class="cs-heading">I was designing for the lab’s visitors as much as for the lab itself.</h2>
             <ul class="cs-learnings">
@@ -217,7 +217,7 @@
         <div class="work-grid">
           <a href="/case-study/event.html" class="work" data-cursor-text="View project">
             <span class="work__media"><video src="/clips/montage.mp4" data-poster="/clips/montage.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-hidden="true" tabindex="-1"></video></span>
-            <span class="work__caption"><span class="work__title">Saving 22.5 hours per event with tables that show capacity at a glance</span><span class="work__slash" aria-hidden="true">/</span><span class="work__sub">Golden Nugget Las Vegas, shipped 2025</span></span>
+            <span class="work__caption"><span class="work__title">Saving 22.5 hours per event by moving check‑in and seating into one system</span><span class="work__slash" aria-hidden="true">/</span><span class="work__sub">Golden Nugget Las Vegas, shipped 2025</span></span>
           </a>
           <a href="/case-study/tournament.html" class="work" data-cursor-text="View project">
             <span class="work__media"><video src="/clips/tournament.mp4" data-poster="/clips/tournament.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-hidden="true" tabindex="-1"></video></span>
