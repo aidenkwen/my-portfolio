@@ -10,6 +10,7 @@ const LOOK = 1800; // ms on Before when the clip can't play
 export function initBeforeAfter() {
   document.querySelectorAll('[data-before-after]').forEach((figure) => {
     const video = figure.querySelector('video');
+    const image = figure.querySelector('img');
     const buttons = [...figure.querySelectorAll('button')];
     const show = (at) => {
       figure.dataset.beforeAfter = at ? 'after' : 'before';
@@ -17,11 +18,26 @@ export function initBeforeAfter() {
     };
     buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
 
-    if (prefersReducedMotion()) return; // the poster is how the clip ends
+    // Both fetched a little early. The picture is covered until the sweep, so
+    // left lazy it would only load once the sweep is over.
+    const still = prefersReducedMotion(); // the poster is how the clip ends
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      image.loading = 'eager';
+      if (still) return;
+      video.poster = video.dataset.start;
+      video.preload = 'auto';
+    }, { rootMargin: '600px' });
+    near.observe(figure);
+    if (still) return;
+
     const after = buttons[1];
     const end = video.poster;
     after.disabled = true;
-    const finish = () => {
+    const finish = async () => {
+      image.loading = 'eager';
+      await image.decode().catch(() => {}); // nothing to sweep to until it's ready
       if (!after.disabled) return;
       after.disabled = false;
       show(1);
@@ -32,15 +48,6 @@ export function initBeforeAfter() {
     };
     video.addEventListener('ended', finish);
     video.addEventListener('error', giveUp);
-
-    // Fetched a little early, so it's ready by the time it's in view
-    const near = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      near.disconnect();
-      video.poster = video.dataset.start;
-      video.preload = 'auto';
-    }, { rootMargin: '600px' });
-    near.observe(figure);
 
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
