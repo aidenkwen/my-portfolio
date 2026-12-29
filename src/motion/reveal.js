@@ -93,6 +93,29 @@ function undoRestore() {
   return true;
 }
 
+// The intro is about the photo turning from the drawing into the real one, so
+// it waits for both pictures as well as the fonts. On a first visit they could
+// otherwise arrive after their moment, and the sweep was silently skipped. Not
+// forever, though: a very slow connection gets the page without them, and
+// scrolling ends the wait.
+const PHOTO_WAIT = 4000; // ms, at most
+function photosReady() {
+  const drawing = document.querySelector('.hero__photo img');
+  const canvas = document.querySelector('.hero__photo canvas');
+  if (!drawing || !canvas) return Promise.resolve();
+  const photo = new Image();
+  photo.src = canvas.dataset.src;
+  return Promise.race([
+    Promise.allSettled([drawing.decode(), photo.decode()]),
+    new Promise((resolve) => { setTimeout(resolve, PHOTO_WAIT); }),
+    new Promise((resolve) => { document.addEventListener(HURRY, resolve, { once: true }); }),
+  ]);
+}
+
+// Resolves when the intro starts; hero.js times the blank line from it.
+let startIntro;
+export const introStarted = new Promise((resolve) => { startIntro = resolve; });
+
 function listenForHurry(onHurry) {
   const keys = new Set(['ArrowDown', 'PageDown', 'End', ' ', 'Space']);
   const events = ['wheel', 'touchmove', 'keydown', 'scroll'];
@@ -129,8 +152,9 @@ function isReturnVisit() {
 }
 
 export function initReveal() {
-  if (reducedMotion()) return;
+  if (reducedMotion()) { startIntro(); return; }
   if (isReturnVisit()) {
+    startIntro();
     // hero.js has the line already in place, and starts the writing soon after
     hurried = true;
     returning = true;
@@ -183,7 +207,7 @@ function splitLines(el) {
 function revealHero() {
   const first = document.querySelector('.hero__sentence');
   const rest = document.querySelector('.hero__rest');
-  if (!first || !rest) { releaseHeld(); return; }
+  if (!first || !rest) { releaseHeld(); startIntro(); return; }
   const photo = document.querySelector('.hero__photo-wrap');
   const navLinks = document.querySelector('.nav-bar__links');
 
@@ -221,7 +245,8 @@ function revealHero() {
     intro.timeScale(HURRY_SPEED);
   });
 
-  document.fonts.ready.then(() => {
+  Promise.all([document.fonts.ready, photosReady()]).then(() => {
+    startIntro();
     undoRestore(); // the photo is measured below, against the top of the page
     intro = gsap.timeline({ delay: hurried ? 0 : START, onComplete: stopListening });
     if (hurried) intro.timeScale(HURRY_SPEED);

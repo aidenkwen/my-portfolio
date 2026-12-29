@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Vara from 'vara';
-import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, isReturning, wasHurried } from './reveal.js';
+import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, introStarted, isReturning, wasHurried } from './reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -368,7 +368,7 @@ function initHandwriting() {
     gsap.set(line, { scaleX: 0 });
   }
 
-  buildWords(blank, words).then((built) => {
+  Promise.all([buildWords(blank, words), introStarted]).then(([built]) => {
     // The blank fits the longest word and never changes length.
     const widest = Math.max(...built.map((w) => w.widthEm));
     blank.style.width = `${widest + BLANK_EXTRA}em`;
