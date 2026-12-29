@@ -4,6 +4,7 @@ import { prefersReducedMotion } from './tokens.js';
 // one, and a Before / After switch under them. Once it's all in view the clip
 // plays, then a line sweeps across to the new version. The clip plays only that
 // once and rests on its last frame, so the switch just sweeps between the two.
+// After clicked before that fades straight to how the clip ends, then sweeps.
 const LOOK = 1800; // ms on Before when the clip can't play
 
 export function initBeforeAfter() {
@@ -18,6 +19,7 @@ export function initBeforeAfter() {
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === at)));
     };
     let started = still;
+    let skipped = false;
     const start = () => {
       if (started) return;
       started = true;
@@ -28,7 +30,15 @@ export function initBeforeAfter() {
     };
     const finish = () => { if (!touched) show(1); };
     buttons.forEach((button, i) => button.addEventListener('click', () => {
+      const early = i === 1 && !still && !skipped && !video.ended;
       touched = true;
+      figure.toggleAttribute('data-skipping', early); // holds the sweep for the fade
+      if (early) {
+        started = skipped = true;
+        figure.querySelector('.cs-before-after__frame').style.backgroundImage = `url("${end}")`;
+        figure.toggleAttribute('data-skipped', true);
+        video.pause();
+      }
       show(i);
       start(); // if it's not all in view yet
     }));
@@ -42,6 +52,7 @@ export function initBeforeAfter() {
       near.disconnect();
       video.poster = video.dataset.start;
       video.preload = 'auto';
+      new Image().src = end;
     }, { rootMargin: '600px' });
     near.observe(figure);
 

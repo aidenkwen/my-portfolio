@@ -869,7 +869,7 @@
   width: 100%;
   height: 100%;
   clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--sweep);
+  transition: clip-path var(--sweep) var(--wait, 0s);
 }
 /* The teal line on the edge of the sweep. It waits just out of the frame. */
 .cs-before-after { --sweep: 1.1s cubic-bezier(0.645, 0.045, 0.355, 1); }
@@ -879,8 +879,14 @@
   inset: 0;
   border-left: 2px solid var(--color-accent);
   transform: translateX(-2px);
-  transition: transform var(--sweep);
+  transition: transform var(--sweep) var(--wait, 0s);
 }
+/* After clicked before the clip is done: the clip fades to the still of its
+   last frame behind it, and the sweep waits for that */
+.cs-before-after__frame { background: top / cover no-repeat; }
+.cs-before-after__frame video { transition: opacity 0.24s ease; }
+[data-skipped] video { opacity: 0; }
+[data-skipping] { --wait: 0.3s; }
 [data-before-after='after'] img { clip-path: inset(0); }
 [data-before-after='after'] .cs-before-after__frame::after { transform: translateX(100%); }
 @media (prefers-reduced-motion: reduce) {
