@@ -1271,6 +1271,29 @@
   }
 }
 
+/* An old tool's name crossed out, then the one that replaced it, over its
+   screen. src/motion/swap.js draws the line and brings in the new name. */
+.cs-clip .cs-swap {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(var(--space-sm) + var(--space-xs));
+  margin: 0 0 calc(var(--space-sm) + var(--space-xs));
+  font-size: var(--cs-text);
+}
+
+.cs-swap__old {
+  --strike: 1;
+  background: linear-gradient(currentColor, currentColor) 0 56% / calc(var(--strike) * 100%) 1.5px no-repeat;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.cs-swap__new {
+  color: var(--color-accent);
+  font-weight: var(--weight-label);
+  text-decoration: none;
+}
+
 /* Models sit on the page, without the gray box */
 .cs-note.cs-proto {
   background: none;
