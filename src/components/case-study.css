@@ -783,7 +783,7 @@
 
 /* Left column of a two-column list: a label, not a heading, so it's set in
    the body font (Inter Tight) rather than PP Mori, slightly bold, in full ink. */
-.cs-features h3 {
+.cs-features :is(h3, h4) {
   font-family: var(--font-sans);
   font-size: var(--text-base);
   font-weight: var(--weight-label);
