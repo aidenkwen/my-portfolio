@@ -614,6 +614,9 @@
   line-height: var(--leading-snug);
 }
 
+/* Where a collaborator works, quieter than what they do */
+.cs-meta__org { color: var(--color-ink-muted); }
+
 /* Body: sticky contents + reading column */
 .cs-body {
   display: grid;
