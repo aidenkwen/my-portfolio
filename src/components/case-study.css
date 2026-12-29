@@ -598,7 +598,7 @@
   display: grid;
   /* The second column starts where the reading column does. The last is wider,
      so each collaborator fits on a line. */
-  grid-template-columns: calc(180px + var(--space-xl) - var(--space-lg)) repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr);
+  grid-template-columns: calc(180px + var(--space-xl) - var(--space-lg)) repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
   gap: var(--space-lg);
   margin-top: var(--space-xl);
 }
