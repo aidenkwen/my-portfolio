@@ -179,7 +179,8 @@ function initStepsFocus() {
     let bestDist = Infinity;
     items.forEach((li) => {
       const r = li.getBoundingClientRect();
-      const d = Math.abs(r.top + r.height / 2 - mid);
+      // 0 inside a step, so a tall one (with pictures) stays current throughout
+      const d = Math.max(r.top - mid, mid - r.bottom, 0);
       if (d < bestDist) { bestDist = d; best = li; }
     });
     list.classList.add('is-tracking');
@@ -192,6 +193,26 @@ function initStepsFocus() {
   update();
 }
 
+// Keeps a word's tooltip 16px inside the screen: it's centred on the word, then
+// slid sideways if that would run it off an edge (--tip-shift, case-study.css).
+function initTooltips() {
+  const words = document.querySelectorAll('.tooltip');
+  if (!words.length) return;
+  const place = () => words.forEach((word) => {
+    const tip = word.querySelector('.tooltip__tip');
+    if (!tip) return;
+    const box = word.getBoundingClientRect();
+    const left = box.left + box.width / 2 - tip.offsetWidth / 2;
+    const over = left + tip.offsetWidth - (document.documentElement.clientWidth - 16);
+    const shift = left < 16 ? 16 - left : -Math.max(over, 0);
+    tip.style.setProperty('--tip-shift', `${Math.round(shift)}px`);
+    word.classList.add('is-placed');
+  });
+  place();
+  window.addEventListener('resize', place);
+  document.fonts?.ready.then(place);
+}
+
 // Modules run once the page is parsed, so this needn't wait for
 // DOMContentLoaded; running now means the page's first frame (the one a
 // page transition slides in) already has the reveal states set.
@@ -199,6 +220,7 @@ function initStepsFocus() {
   initPhotoTransition();
   initTablePrototypes();
   initStepsFocus();
+  initTooltips();
   initToc();
   initBracketScroll();
   initLandscapeScroll();
