@@ -1490,6 +1490,46 @@
   color: var(--color-accent);
 }
 
+/* Skip to the final design: a small button in the corner, styled like the
+   tooltip, only on screens too narrow for the side menu (case-study.js). */
+.cs-skip {
+  position: fixed;
+  right: var(--page-gutter);
+  bottom: max(var(--page-gutter), env(safe-area-inset-bottom));
+  z-index: var(--z-nav);
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  /* the tooltip's outline and shadow */
+  filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.3)) drop-shadow(0 2px 5px rgb(0 0 0 / 0.06));
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--space-sm));
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+}
+
+.cs-skip.is-shown {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.cs-skip:active { background: var(--color-surface-sunken); }
+
+@media (max-width: 900px) {
+  .cs-skip { display: inline-flex; }
+}
+
 /* Reading progress (motion/read-progress.js): a thin teal bar just under
    the nav, filled as far as you've read. */
 .read-progress {
