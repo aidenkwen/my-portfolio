@@ -58,6 +58,7 @@
           <a href="#problem">Problem</a>
           <a href="#impact">Impact</a>
           <a href="#final-design">Final design</a>
+          <a href="#decision-1">Design decision</a>
           <a href="#reflection">Reflection</a>
         </nav>
 
@@ -159,6 +160,21 @@
             <p>Every payment is logged in the tool at check-in, and the totals add themselves up. That removed the end-of-day check completely: there’s nothing left to balance by hand.</p>
             <figure class="cs-figure cs-clip">
               <video src="/clips/tournament-balance.mp4" data-poster="/clips/tournament-balance.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening the payment totals, then the export"></video>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="decision-1">
+            <h2 class="cs-heading">A conflict of interest shouldn’t look like a locked table.</h2>
+            <p>My first version used the same solid gray block for both. It was consistent, but it made a table that’s off limits to one player look closed to everyone. I chose a see-through pane instead, so staff can tell the table is still in play and see why this player can’t sit there.</p>
+            <figure class="cs-figure cs-clip cs-before-after" data-before-after="before">
+              <div class="cs-before-after__frame">
+                <video src="/clips/tournament-conflict.mp4" poster="/clips/tournament-conflict-before.jpg" data-start="/clips/tournament-conflict.jpg" width="2160" height="488" muted playsinline preload="none" aria-label="Before: clicking a seat to rule table 3 out for a conflict of interest turns it into the same solid gray block as the locked table above it"></video>
+                <img src="/clips/tournament-conflict-after.jpg" loading="lazy" width="2160" height="488" alt="After: the locked table is still solid, and table 3 sits behind a see-through pane with its seats showing" />
+              </div>
+              <div class="cs-before-after__switch" role="group" aria-label="Version shown">
+                <button type="button" aria-pressed="true">Before</button>
+                <button type="button" aria-pressed="false">After</button>
+              </div>
             </figure>
           </section>
 

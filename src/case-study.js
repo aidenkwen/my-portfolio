@@ -9,6 +9,7 @@ import { initBracketScroll, initLandscapeScroll } from './motion/case-study-scro
 import { initTabletTilt } from './motion/tablet-tilt.js';
 import { initGoals } from './motion/goals.js';
 import { initSwaps } from './motion/swap.js';
+import { initBeforeAfter } from './motion/before-after.js';
 import { initCursor } from './motion/cursor.js';
 import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
@@ -260,6 +261,7 @@ function initTooltips() {
   initTimelineLine();
   initGoals();
   initSwaps();
+  initBeforeAfter();
   initCtaDemo();
   initCursor();
   initNavScroll();
