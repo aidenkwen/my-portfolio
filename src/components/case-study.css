@@ -269,43 +269,94 @@
   height: auto;
 }
 
-/* ── Tooltip with squiggly underline ── */
-
+/* ── A word with its meaning ──
+   Underlined like the site's links. Its meaning opens out of the word after a
+   short pause, so brushing past it, or scrolling it under a still pointer,
+   does nothing; it closes at once. case-study.js sets --tip-shift, which slides
+   it off the edge of a narrow screen while its arrow stays on the word. */
 .tooltip {
   position: relative;
-  cursor: help;
-  text-decoration-line: underline;
-  text-decoration-style: wavy;
-  text-decoration-color: var(--color-ink-muted);
+  text-decoration: underline var(--color-border-strong) 1px;
   text-underline-offset: 3px;
-  text-decoration-thickness: var(--stroke-hairline);
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
 }
 
-.tooltip::after {
-  content: attr(data-tip);
+.tooltip:is(:hover, :focus) {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+.tooltip:focus { outline: none; }
+
+.tooltip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.tooltip__tip {
+  --tip-shift: 0px;
   position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--color-ink);
-  color: var(--color-bg);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-normal);
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-md);
-  /* Wraps rather than running on one long line: even hidden, a wide tip
-     widened the page on phones. */
+  z-index: 2;
+  bottom: calc(100% + 9px);
+  left: calc(50% + var(--tip-shift)); /* not in translate, which would glide it past the edge */
   width: max-content;
-  max-width: min(260px, 70vw);
-  white-space: normal;
+  max-width: calc(100vw - 32px);
+  padding: 7px 11px;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--duration-fast) var(--ease-out);
+  visibility: hidden;
+  translate: -50% 4px;
+  scale: 0.96;
+  transform-origin: calc(50% - var(--tip-shift)) 100%;
+  transition:
+    opacity 120ms ease-out,
+    translate 120ms ease-out,
+    scale 120ms ease-out,
+    visibility 120ms;
 }
 
-.tooltip:hover::after {
+.tooltip__tip::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 5px);
+  left: calc(50% - var(--tip-shift) - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 0 0 2px;
+  background: inherit;
+  rotate: 45deg;
+}
+
+/* Until case-study.js has placed it, it waits inside the screen: hanging off the
+   edge, even hidden, makes phones widen the whole page */
+.tooltip:not(.is-placed) .tooltip__tip {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+}
+
+.tooltip:is(:hover, :focus) .tooltip__tip {
   opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  scale: 1;
+  transition-duration: 220ms;
+  transition-delay: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* In a timeline step that's stepped back, the paragraph comes forward with it */
+.cs-steps.is-tracking li > p:has(.tooltip:is(:hover, :focus)) { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip .tooltip__tip { translate: -50% 0; scale: 1; transition-duration: 0ms; }
 }
 
 /* ── Bracket Connector ── */
@@ -685,10 +736,14 @@
 }
 
 .cs-steps__label {
+  /* Body text in teal, a touch larger; 32px keeps it centred on its dot */
   display: inline-block;
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: var(--text-lg);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-label);
+  font-size: 17px;
+  line-height: 32px;
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-accent);
 }
 
 .cs-steps p {
@@ -770,7 +825,8 @@
   overflow: visible;
 }
 
-.cs-clip video {
+.cs-clip video,
+.cs-clip > img {
   display: block;
   width: 100%;
   height: auto;
@@ -869,9 +925,8 @@
   text-wrap: pretty;
 }
 
-/* Timeline: the step nearest the middle of the screen grows */
+/* Timeline: the step nearest the middle of the screen comes forward, its label growing */
 .cs-steps li > * {
-  transform-origin: left center;
   transition: transform 300ms var(--ease-out), opacity 300ms var(--ease-out), color 300ms var(--ease-out);
 }
 
@@ -883,10 +938,8 @@
   opacity: 1;
 }
 
-.cs-steps li.is-current .cs-steps__label {
-  transform: scale(1.2);
-  color: var(--color-accent);
-}
+.cs-steps__label { transform-origin: left center; }
+.cs-steps li.is-current .cs-steps__label { transform: scale(1.2); }
 
 .cs-steps li::before {
   transition: transform 300ms var(--ease-out), background-color 300ms var(--ease-out), border-color 300ms var(--ease-out);

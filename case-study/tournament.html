@@ -51,193 +51,57 @@
           <div><dt>Tools</dt><dd>Figma, Claude Code, Lucidchart</dd></div>
         </dl>
       </header>
-      <section class="problem">
-        <span class="section__badge">The problem</span>
-        <h2 class="section__heading">The first thing I learned about the Golden Nugget's Special Events team’s operations was how many problems their tournament registration tool was causing them</h2>
-        <div class="timeline-h">
-          <div class="timeline-h__line"></div>
-          <div class="timeline-h__column">
-            <div class="timeline-h__header">
-              <div class="timeline-h__dot"></div>
-              <span class="timeline-h__label">Pre-event</span>
-            </div>
-            <div class="timeline-h__cards">
-              <div class="problem__card">
-                <h3 class="problem__card-title">Staff uploads invitee list received from Database Marketing department (40,000–60,000 rows)</h3>
-                <p class="problem__card-text">This invitee list accounted for most guests attending the tournament, though some walk-ins did register on-site.</p>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-h__column">
-            <div class="timeline-h__header">
-              <div class="timeline-h__dot"></div>
-              <span class="timeline-h__label">Registration flow <span class="timeline__category-note">(repeated every round)</span></span>
-            </div>
-            <div class="timeline-h__cards">
-              <div class="problem__card">
-                <h3 class="problem__card-title">Staff select round</h3>
-                <p class="problem__card-text">The "Event Name" dropdown contained every round (including <span class="tooltip" data-tip="Tickets that players can pay for to replace a bad hand">mulligan</span>-eligible rounds) and depended on a corporate IT contact to remove outdated entries</p>
-              </div>
-              <div class="problem__card">
-                <h3 class="problem__card-title">Staff records player information</h3>
-                <p class="problem__card-text">Staff records each player's payment method before confirming their registration for the selected round.</p>
-              </div>
-              <div class="problem__card">
-                <h3 class="problem__card-title">Player draws a table & seat card</h3>
-                <p class="problem__card-text">To distribute seating, players draw a random card from a basket that lists a table and seat number.</p>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-h__column">
-            <div class="timeline-h__header">
-              <div class="timeline-h__dot"></div>
-              <span class="timeline-h__label">Post-event</span>
-            </div>
-            <div class="timeline-h__cards">
-              <div class="problem__card">
-                <h3 class="problem__card-title">Staff export spreadsheets and manually balance them</h3>
-                <p class="problem__card-text">At the end of the day, staff balance the sheets to ensure all exported data was accurate, a necessary step given how error-prone the current system was</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="flowchart-section">
-        <div class="flowchart">
-          <svg viewBox="0 0 1320 300" class="flowchart__svg" xmlns="http://www.w3.org/2000/svg">
-            <style>.flowchart__svg text { font-family: var(--font-sans); }</style>
-            <defs>
-              <marker id="flow-arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
-                <polygon points="0 0, 10 3.5, 0 7" fill="#aaa"/>
-              </marker>
-            </defs>
-
-            <!-- ── Nodes ── -->
-
-            <!-- Start -->
-            <rect x="10" y="133" width="72" height="34" rx="17" fill="#d5f5e3" stroke="#2ecc71" stroke-width="1.5"/>
-            <text x="46" y="150" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#333" font-weight="500">Start</text>
-
-            <!-- Select round from dropdown -->
-            <rect x="108" y="125" width="108" height="50" rx="4" fill="#fef9e7" stroke="#f4d03f" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="10" fill="#333">
-              <tspan x="162" y="146">Select round</tspan>
-              <tspan x="162" y="158">from dropdown</tspan>
-            </text>
-
-            <!-- Enter account number/swipe card -->
-            <rect x="242" y="125" width="130" height="50" rx="4" fill="#fef9e7" stroke="#f4d03f" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="10" fill="#333">
-              <tspan x="307" y="146">Enter account</tspan>
-              <tspan x="307" y="158">number/swipe card</tspan>
-            </text>
-
-            <!-- Diamond: Query DB -->
-            <polygon points="462,100 534,150 462,200 390,150" fill="#fef9e7" stroke="#f4d03f" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="9" fill="#333">
-              <tspan x="462" y="142" font-weight="500">Query DB:</tspan>
-              <tspan x="462" y="153">Does registration</tspan>
-              <tspan x="462" y="164">already exist?</tspan>
-            </text>
-
-            <!-- Yes branch: Serve pre-filled form -->
-            <rect x="580" y="30" width="145" height="52" rx="4" fill="#d6eaf8" stroke="#5dade2" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="10" fill="#333">
-              <tspan x="652.5" y="50">Serve pre-filled form</tspan>
-              <tspan x="652.5" y="62">with existing data</tspan>
-            </text>
-
-            <!-- Yes branch: Complete form -->
-            <rect x="750" y="36" width="100" height="40" rx="4" fill="#d6eaf8" stroke="#5dade2" stroke-width="1.5"/>
-            <text x="800" y="56" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#333">Complete form</text>
-
-            <!-- Yes branch: Update DB (cylinder) -->
-            <ellipse cx="948.5" cy="76" rx="72.5" ry="8" fill="#fadbd8" stroke="#ec7063" stroke-width="1.5"/>
-            <rect x="876" y="36" width="145" height="40" fill="#fadbd8" stroke="none"/>
-            <line x1="876" y1="36" x2="876" y2="76" stroke="#ec7063" stroke-width="1.5"/>
-            <line x1="1021" y1="36" x2="1021" y2="76" stroke="#ec7063" stroke-width="1.5"/>
-            <ellipse cx="948.5" cy="36" rx="72.5" ry="8" fill="#fadbd8" stroke="#ec7063" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="9" fill="#333">
-              <tspan x="948.5" y="50" font-weight="500">Update DB:</tspan>
-              <tspan x="948.5" y="61">Save updated</tspan>
-              <tspan x="948.5" y="72">registration info</tspan>
-            </text>
-
-            <!-- No branch: Serve blank form -->
-            <rect x="580" y="218" width="145" height="52" rx="4" fill="#d6eaf8" stroke="#5dade2" stroke-width="1.5"/>
-            <text x="652.5" y="244" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#333">Serve blank form</text>
-
-            <!-- No branch: Complete form -->
-            <rect x="750" y="224" width="100" height="40" rx="4" fill="#d6eaf8" stroke="#5dade2" stroke-width="1.5"/>
-            <text x="800" y="244" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#333">Complete form</text>
-
-            <!-- No branch: Update DB (cylinder) -->
-            <ellipse cx="948.5" cy="264" rx="72.5" ry="8" fill="#fadbd8" stroke="#ec7063" stroke-width="1.5"/>
-            <rect x="876" y="224" width="145" height="40" fill="#fadbd8" stroke="none"/>
-            <line x1="876" y1="224" x2="876" y2="264" stroke="#ec7063" stroke-width="1.5"/>
-            <line x1="1021" y1="224" x2="1021" y2="264" stroke="#ec7063" stroke-width="1.5"/>
-            <ellipse cx="948.5" cy="224" rx="72.5" ry="8" fill="#fadbd8" stroke="#ec7063" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="9" fill="#333">
-              <tspan x="948.5" y="238" font-weight="500">Update DB:</tspan>
-              <tspan x="948.5" y="249">Save updated</tspan>
-              <tspan x="948.5" y="260">registration info</tspan>
-            </text>
-
-            <!-- Draw seating card from basket -->
-            <rect x="1075" y="125" width="125" height="50" rx="4" fill="#fef9e7" stroke="#f4d03f" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="10" fill="#333">
-              <tspan x="1137.5" y="146">Draw seating card</tspan>
-              <tspan x="1137.5" y="158">from basket</tspan>
-            </text>
-
-            <!-- Registration complete! -->
-            <rect x="1220" y="126" width="96" height="48" rx="24" fill="#d5f5e3" stroke="#2ecc71" stroke-width="1.5"/>
-            <text text-anchor="middle" font-size="10" fill="#333" font-weight="500">
-              <tspan x="1268" y="146">Registration</tspan>
-              <tspan x="1268" y="158">complete!</tspan>
-            </text>
-
-            <!-- ── Arrows ── -->
-
-            <!-- Horizontal arrows -->
-            <line x1="82" y1="150" x2="106" y2="150" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <line x1="216" y1="150" x2="240" y2="150" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <line x1="372" y1="150" x2="388" y2="150" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <line x1="725" y1="56" x2="748" y2="56" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <line x1="850" y1="56" x2="874" y2="56" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <line x1="725" y1="244" x2="748" y2="244" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <line x1="850" y1="244" x2="874" y2="244" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <line x1="1200" y1="150" x2="1218" y2="150" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-
-            <!-- Branch arrows from diamond -->
-            <polyline points="462,100 462,56 578,56" fill="none" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-            <polyline points="462,200 462,244 578,244" fill="none" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-
-            <!-- Merge lines -->
-            <line x1="1021" y1="56" x2="1050" y2="56" stroke="#aaa" stroke-width="1.2"/>
-            <line x1="1021" y1="244" x2="1050" y2="244" stroke="#aaa" stroke-width="1.2"/>
-            <line x1="1050" y1="56" x2="1050" y2="244" stroke="#aaa" stroke-width="1.2"/>
-            <line x1="1050" y1="150" x2="1073" y2="150" stroke="#aaa" stroke-width="1.2" marker-end="url(#flow-arrow)"/>
-
-            <!-- Yes / No labels -->
-            <text x="472" y="82" font-size="10" fill="#666">Yes</text>
-            <text x="472" y="218" font-size="10" fill="#666">No</text>
-          </svg>
-        </div>
-      </section>
       <div class="cs-body">
         <nav class="cs-toc" aria-label="On this page">
-          <a href="#check-in">Check-in</a>
-          <a href="#seating">Seating</a>
-          <a href="#rounds">Rounds</a>
-          <a href="#balancing">Balancing</a>
-          <a href="#explorations">Explorations</a>
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#impact">Impact</a>
+          <a href="#final-design">Final design</a>
+          <a href="#reflection">Reflection</a>
         </nav>
 
         <div class="cs-content">
-          <section class="cs-section" id="check-in">
+          <section class="cs-section" id="overview">
+            <p>This is one of two tools I owned end to end during my marketing internship at Golden Nugget Las Vegas (GNLV), alongside an <a class="cs-link" href="/case-study/event.html">event management system</a>. Staff use it to run a blackjack tournament from start to finish: checking players in, taking payment, seating them and tracking the day’s totals.</p>
+          </section>
+
+          <section class="cs-section" id="problem">
+            <h2 class="cs-heading">The registration tool was making tournaments harder to run.</h2>
+            <p>The first thing I learned about Golden Nugget’s Special Events team was how many problems their tournament registration tool was causing them. Each tournament ran like this:</p>
+            <ol class="cs-steps">
+              <li>
+                <span class="cs-steps__label">Before the event</span>
+                <p>Staff uploaded an invitee list from Database Marketing, 40,000 to 60,000 rows long. It covered most players, though some walk-ins registered on-site.</p>
+              </li>
+              <li>
+                <span class="cs-steps__label">During the event</span>
+                <p>Staff picked the round from a dropdown that listed every one, including <span class="tooltip" tabindex="0" aria-describedby="tip-mulligan">mulligan<span class="tooltip__tip" role="tooltip" id="tip-mulligan">A ticket players can buy to replace a bad hand</span></span>-eligible rounds, and relied on a corporate IT contact to clear out old entries. They recorded how each player paid, then the player drew a card from a basket for their table and seat.</p>
+                <div class="cs-clips">
+                  <figure class="cs-clip">
+                    <img src="/clips/old-tool-dropdown.jpg" loading="lazy" width="2160" height="1219" alt="The old tool’s event dropdown, open over the whole page, listing 26 entries with names like 2504 BJ Rebuy 1 MULL" />
+                  </figure>
+                  <figure class="cs-clip">
+                    <img src="/clips/old-tool-check-in.jpg" loading="lazy" width="2160" height="1219" alt="The old check-in form for a player who isn’t on the invite list, with fields for the event, account number, payment, comment and name in one long column" />
+                  </figure>
+                </div>
+                <aside class="cs-note cs-note--step">
+                  <p><strong>User insight:</strong> Every event was managed from this one dropdown, with a separate entry for each round, so it was easy to register a player in the wrong one.</p>
+                </aside>
+              </li>
+              <li>
+                <span class="cs-steps__label">After the event</span>
+                <p>Staff exported the spreadsheets and balanced them by hand at the end of the day, because the tool was too error-prone to trust.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="impact">
+            <h2 class="cs-heading">Staff no longer end the day balancing spreadsheets.</h2>
+            <p>Staff used to export spreadsheets and balance them by hand at the end of the day. By their estimates, each tournament now takes the two people managing it about 5 fewer hours each, <strong>saving about 10 hours per event</strong>.</p>
+          </section>
+
+          <section class="cs-section" id="final-design">
             <h2 class="cs-heading">Check-in, payment and seating now happen in one place.</h2>
-            <p>Players used to register in the tool, then draw their seat from a basket. Now staff swipe a player’s card, record how they paid and seat them, all on one system.</p>
             <figure class="cs-figure cs-clip">
               <video src="/clips/tournament-check-in.mp4" data-poster="/clips/tournament-check-in.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: swiping a player’s card, recording their payment and giving them a random seat"></video>
               <figcaption>Random seat replaces the basket. It picks any open seat at the player’s time.</figcaption>
@@ -245,19 +109,16 @@
             <div class="cs-clips">
               <figure class="cs-clip">
                 <video src="/clips/tournament-split.mp4" data-poster="/clips/tournament-split.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: splitting a $500 entry between cash and chips"></video>
-                <figcaption>When a player splits their payment, typing one amount fills in the other, so it always adds up to the entry fee.</figcaption>
+                <figcaption>When a player splits their payment, typing one amount fills in the other. That was deliberate: staff are power users, so I prioritized speed over the extra affordances a consumer product would need.</figcaption>
               </figure>
               <figure class="cs-clip">
                 <video src="/clips/tournament-walk-in.mp4" data-poster="/clips/tournament-walk-in.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: registering a walk-in player and choosing their seat"></video>
                 <figcaption>When a card isn’t in the system yet, a form opens so staff can register the walk-in and seat them right there.</figcaption>
               </figure>
             </div>
-          </section>
 
-          <section class="cs-section" id="seating">
-            <h2 class="cs-heading">Seating works around the players, not just the open seats.</h2>
-            <p>Players have preferences a random draw can’t account for: a seat they like, someone they want next to them, or someone they’d rather not play with. Staff note these in the comments, so whoever is seating that player knows what to work around.</p>
-            <p>Preferred seats and conflicts of interest are meant to be used together. Staff mark the seats a player likes and rule out any table with someone they shouldn’t sit with, and Random seat only picks a preferred seat at a table that’s still allowed.</p>
+            <h3 class="cs-subheading">Seating works around the players, not just the open seats.</h3>
+            <p>Many of the players are older and have trouble seeing, so they usually prefer seats 1 and 6. That’s where the preferred seat selector came from: staff mark the seats a player likes, and Random seat picks from those.</p>
             <figure class="cs-figure cs-clip">
               <video src="/clips/tournament-preferences.mp4" data-poster="/clips/tournament-preferences.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: typing a seating request in the comments, marking the preferred seats, ruling out a table for a conflict of interest, then picking a random seat"></video>
               <figcaption>This player prefers seat 1 or 6 and doesn’t want to sit with June Dubois. Staff mark both seats, rule out June’s table as a conflict of interest, and Random seat finds a match.</figcaption>
@@ -269,43 +130,33 @@
             <div class="cs-clips">
               <figure class="cs-clip">
                 <video src="/clips/tournament-replace.mp4" data-poster="/clips/tournament-replace.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: dropping a player on a taken seat, cancelling, then replacing the other player"></video>
-                <figcaption>Dropping a player on a taken seat asks before replacing anyone.</figcaption>
               </figure>
               <figure class="cs-clip">
                 <video src="/clips/tournament-lock.mp4" data-poster="/clips/tournament-lock.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: locking a table and dragging one of its players to a new seat"></video>
-                <figcaption>Locking a table moves its players to “No seat yet,” ready to be dragged to a new one.</figcaption>
               </figure>
             </div>
-          </section>
 
-          <section class="cs-section" id="rounds">
-            <h2 class="cs-heading">The tool knows who can play in each round.</h2>
+            <h3 class="cs-subheading">The tool knows who can play in each round.</h3>
             <p>Staff pick a round from a list that comes with every tournament, instead of a dropdown that relied on corporate IT to clear out old entries.</p>
             <div class="cs-clips">
               <figure class="cs-clip">
                 <video src="/clips/tournament-rounds.mp4" data-poster="/clips/tournament-rounds.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: a player being stopped from entering the quarterfinals, then opening in Rebuy 1"></video>
-                <figcaption>A player who missed Round 2 can’t be registered for the quarterfinals, but they can still buy back in.</figcaption>
               </figure>
               <figure class="cs-clip">
                 <video src="/clips/tournament-setup.mp4" data-poster="/clips/tournament-setup.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: naming a new tournament and adding its invitee list"></video>
-                <figcaption>Setting up a tournament takes a name and the invitee list.</figcaption>
               </figure>
             </div>
-          </section>
 
-          <section class="cs-section" id="balancing">
-            <h2 class="cs-heading">The totals are ready before the day ends.</h2>
-            <p>Every payment is recorded by type at check-in, so staff no longer have to work the totals out from exported spreadsheets.</p>
+            <h3 class="cs-subheading">The totals are ready before the day ends.</h3>
+            <p>Every payment is logged in the tool at check-in, and the totals add themselves up. That removed the end-of-day check completely: there’s nothing left to balance by hand.</p>
             <figure class="cs-figure cs-clip">
               <video src="/clips/tournament-balance.mp4" data-poster="/clips/tournament-balance.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening the payment totals, then the export"></video>
-              <figcaption>Totals are split by payment type, and each round can still be exported.</figcaption>
             </figure>
           </section>
 
-          <section class="cs-section" id="explorations">
-            <h2 class="cs-heading">The seating chart got better as I took things out of it.</h2>
-            <p>An earlier version showed how each player paid right on their seat, with a color for each payment type. But when staff are seating someone, they mainly need to see who is sitting where and which seats are open. Payments moved to the player list, and color now marks taken seats and how full each time is.</p>
-            <p>Dropping a player on a taken seat also used to swap the two. That sounded efficient, but it moved someone nobody had asked to move. Now the tool asks before replacing anyone, and the replaced player waits in “No seat yet” until staff give them a new seat.</p>
+          <section class="cs-section" id="reflection">
+            <h2 class="cs-heading">I learned to look for the workarounds first.</h2>
+            <p>When I designed the team’s <a class="cs-link" href="/case-study/event.html">event management system</a>, their process already worked, so I translated it into software. Here, staff were working around a tool they couldn’t trust. If I had copied that process, I would have copied the workarounds too.</p>
           </section>
         </div>
       </div>
