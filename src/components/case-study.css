@@ -304,8 +304,10 @@
   max-width: calc(100vw - 32px);
   padding: 7px 11px;
   border-radius: var(--radius-md);
-  background: var(--color-ink);
-  color: var(--color-surface);
+  background: #fff;
+  color: var(--color-ink);
+  /* one outline and shadow around the label and its arrow together */
+  filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.35)) drop-shadow(0 3px 8px rgb(0 0 0 / 0.12));
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   line-height: 1.4;
