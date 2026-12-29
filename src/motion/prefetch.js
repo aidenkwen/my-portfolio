@@ -1,8 +1,9 @@
 // Browsers drop a page transition if the next page takes more than about 4
 // seconds to be ready, which on a slow connection it could on a first visit.
 // So once this page has loaded, the scripts and styles of the site's other
-// pages it links to are fetched quietly, ready for the click.
-export function initPrefetch() {
+// pages it links to are fetched quietly, ready for the click. `ready` can say
+// it's time sooner: the homepage's own load also waits for its recordings.
+export function initPrefetch(ready) {
   if (import.meta.env.DEV || navigator.connection?.saveData) return;
 
   const added = new Set();
@@ -35,7 +36,13 @@ export function initPrefetch() {
     }
   }
 
-  const whenIdle = () => (window.requestIdleCallback ?? setTimeout)(run);
+  let started = false;
+  const whenIdle = () => {
+    if (started) return;
+    started = true;
+    (window.requestIdleCallback ?? setTimeout)(run);
+  };
+  ready?.then(whenIdle);
   if (document.readyState === 'complete') whenIdle();
   else window.addEventListener('load', whenIdle, { once: true });
 }

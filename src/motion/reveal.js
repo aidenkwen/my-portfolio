@@ -116,19 +116,32 @@ function photosReady() {
 let startIntro;
 export const introStarted = new Promise((resolve) => { startIntro = resolve; });
 
+// A hand resting on a trackpad sends scrolls of a pixel or two, and one of those
+// used to cancel the whole intro, most easily on a first visit, while the page
+// was still loading. So the page holds still until a scroll adds up to a real one.
+const NUDGE = 60;       // px of scrolling, in one go, that counts as meaning it
+const NUDGE_GAP = 250;  // ms without any that ends one go
 function listenForHurry(onHurry) {
+  let scrolled = 0;
+  let lastWheel = 0;
   const keys = new Set(['ArrowDown', 'PageDown', 'End', ' ', 'Space']);
   const events = ['wheel', 'touchmove', 'keydown', 'scroll'];
   function hurry(e) {
     if (e.type === 'keydown' && !keys.has(e.key)) return;
     if (e.type === 'scroll' && (window.scrollY < 4 || undoRestore())) return;
-    if (e.type === 'wheel' && e.deltaY <= 0) return;
+    if (e.type === 'wheel') {
+      if (e.deltaY <= 0 || e.ctrlKey) return; // up, or a pinch to zoom
+      if (e.timeStamp - lastWheel > NUDGE_GAP) scrolled = 0;
+      lastWheel = e.timeStamp;
+      scrolled += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+      if (scrolled < NUDGE) { if (e.cancelable) e.preventDefault(); return; }
+    }
     events.forEach((t) => window.removeEventListener(t, hurry));
     hurried = true;
     onHurry();
     document.dispatchEvent(new Event(HURRY));
   }
-  events.forEach((t) => window.addEventListener(t, hurry, { passive: true }));
+  events.forEach((t) => window.addEventListener(t, hurry, { passive: t !== 'wheel' }));
   return () => events.forEach((t) => window.removeEventListener(t, hurry));
 }
 
