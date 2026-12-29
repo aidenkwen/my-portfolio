@@ -8,6 +8,7 @@ import './components/cursor.css';
 import { initBracketScroll, initLandscapeScroll } from './motion/case-study-scroll.js';
 import { initTabletTilt } from './motion/tablet-tilt.js';
 import { initGoals } from './motion/goals.js';
+import { initSwaps } from './motion/swap.js';
 import { initCursor } from './motion/cursor.js';
 import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
@@ -227,6 +228,7 @@ function initTooltips() {
   initTabletTilt();
   initTimelineLine();
   initGoals();
+  initSwaps();
   initCtaDemo();
   initCursor();
   initNavScroll();
