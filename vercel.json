@@ -7,6 +7,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aidenkwen.com"
+        }
+      ],
+      "destination": "https://aidenkwen.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
