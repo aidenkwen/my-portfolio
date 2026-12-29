@@ -57,6 +57,41 @@ function initCtaDemo() {
   demo.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); trigger.focus(); } });
 }
 
+// Glides to a section instead of jumping. Longer trips take a little longer
+// (capped), on an ease-in-out so it starts and lands softly.
+let glide = 0;
+const glideEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+function glideTo(section) {
+  const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+  const from = window.scrollY;
+  const to = Math.max(0, Math.min(
+    from + section.getBoundingClientRect().top - margin,
+    document.documentElement.scrollHeight - window.innerHeight,
+  ));
+  history.replaceState(null, '', `#${section.id}`);
+  cancelAnimationFrame(glide);
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(to - from) < 2) {
+    window.scrollTo(0, to);
+    return;
+  }
+
+  const duration = Math.min(1100, 450 + Math.abs(to - from) * 0.12);
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    window.scrollTo(0, from + (to - from) * glideEase(t));
+    if (t < 1) glide = requestAnimationFrame(step);
+  };
+  glide = requestAnimationFrame(step);
+}
+
+// A wheel or touch during the glide hands control back straight away.
+const stopGlide = () => cancelAnimationFrame(glide);
+window.addEventListener('wheel', stopGlide, { passive: true });
+window.addEventListener('touchstart', stopGlide, { passive: true });
+
 function initToc() {
   const links = [...document.querySelectorAll('.cs-toc a')];
   if (!links.length) return;
@@ -118,46 +153,41 @@ function initToc() {
   window.addEventListener('resize', schedule);
   update();
 
-  // Clicking a chapter glides there instead of jumping. Longer trips take a
-  // little longer (capped), on an ease-in-out so it starts and lands softly.
-  let glide = 0;
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
   links.forEach((a, i) => {
     a.addEventListener('click', (event) => {
-      const section = sections[i];
-      if (!section) return;
+      if (!sections[i]) return;
       event.preventDefault();
-      const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-      const from = window.scrollY;
-      const to = Math.max(0, Math.min(
-        from + section.getBoundingClientRect().top - margin,
-        document.documentElement.scrollHeight - window.innerHeight,
-      ));
-      history.replaceState(null, '', `#${section.id}`);
-      cancelAnimationFrame(glide);
-
-      if (reduced.matches || Math.abs(to - from) < 2) {
-        window.scrollTo(0, to);
-        section.focus?.({ preventScroll: true });
-        return;
-      }
-
-      const duration = Math.min(1100, 450 + Math.abs(to - from) * 0.12);
-      const start = performance.now();
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / duration);
-        window.scrollTo(0, from + (to - from) * ease(t));
-        if (t < 1) glide = requestAnimationFrame(step);
-      };
-      glide = requestAnimationFrame(step);
+      glideTo(sections[i]);
     });
   });
+}
 
-  // A wheel or touch during the glide hands control back straight away.
-  const stop = () => cancelAnimationFrame(glide);
-  window.addEventListener('wheel', stop, { passive: true });
-  window.addEventListener('touchstart', stop, { passive: true });
+// Phones have no side menu, so a small button in the corner skips to the
+// final design. It shows once you start scrolling and leaves when you get there.
+function initSkip() {
+  const section = document.getElementById('final-design');
+  if (!section) return;
+  const skip = document.createElement('a');
+  skip.className = 'cs-skip';
+  skip.href = '#final-design';
+  skip.textContent = 'Skip to final designs';
+  document.body.append(skip);
+  skip.addEventListener('click', (event) => {
+    event.preventDefault();
+    glideTo(section);
+  });
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const started = window.scrollY > window.innerHeight * 0.15;
+    const ahead = section.getBoundingClientRect().top > window.innerHeight * 0.6;
+    skip.classList.toggle('is-shown', started && ahead);
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
 }
 
 function initStepsFocus() {
@@ -223,6 +253,7 @@ function initTooltips() {
   initStepsFocus();
   initTooltips();
   initToc();
+  initSkip();
   initBracketScroll();
   initLandscapeScroll();
   initTabletTilt();
