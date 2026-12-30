@@ -1,0 +1,32 @@
+/* ── Enlarging a screenshot or recording (motion/zoom.js) ── */
+.zoom-shade {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgb(20 20 20 / 0.82);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slower) var(--ease-zoom);
+}
+.zoom-shade.is-open { opacity: 1; pointer-events: auto; }
+
+.can-zoom {
+  cursor: zoom-in;
+  transition: transform var(--duration-slower) var(--ease-zoom), border-radius var(--duration-slower) var(--ease-zoom);
+}
+.can-zoom:focus { outline: none; }
+.can-zoom:focus-visible:not(.is-zoomed) { outline: var(--focus-ring); outline-offset: 2px; }
+
+.is-zoomed {
+  position: relative;
+  z-index: calc(var(--z-overlay) + 1);
+  will-change: transform;
+}
+.is-zoomed.is-open {
+  cursor: zoom-out;
+  transform: translate(var(--zoom-x), var(--zoom-y)) scale(var(--zoom));
+  border-radius: calc(var(--radius-lg) / var(--zoom)); /* the same corners at any size */
+}
+
+/* A dimmed step would hold its pictures under the shade */
+.cs-steps.is-tracking li > :has(.is-zoomed) { opacity: 1; transition: none; }

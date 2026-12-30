@@ -198,6 +198,7 @@
 
   --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);      /* GSAP power3.out */
   --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);  /* GSAP power3.inOut */
+  --ease-zoom: cubic-bezier(0.32, 0.72, 0, 1);         /* quick start, long soft landing */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);     /* small overshoot */
 
   /* ── Focus ── */

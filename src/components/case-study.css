@@ -16,7 +16,8 @@
   letter-spacing: calc(var(--tracking-display) + var(--title-thicken) / 2);
   line-height: var(--leading-none);
   margin-top: var(--space-xl);
-  max-width: var(--prose-max);
+  max-width: none;
+  text-wrap: pretty; /* fills the width, but never leaves a word alone */
 }
 
 .case-study__desc {
@@ -571,7 +572,6 @@
 /* ═══ Article layout (.cs): long-form, scannable case study ═══ */
 
 .cs {
-  --cs-measure: 680px;
   --cs-text: 16px;
   --cs-body: var(--color-ink-body);
 }
@@ -590,8 +590,8 @@
   line-height: 1.45;
   color: var(--color-ink-muted);
   margin-top: var(--space-lg);
-  max-width: var(--prose-max);
-  text-wrap: pretty;
+  max-width: none;
+  text-wrap: wrap; /* fills the first line, like the title */
 }
 
 .cs-meta {
@@ -661,10 +661,6 @@
   color: var(--color-accent);
   font-weight: var(--weight-medium);
   transform: scale(1.12);
-}
-
-.cs-content {
-  max-width: var(--cs-measure);
 }
 
 .cs-section {
@@ -798,10 +794,9 @@
   text-wrap: pretty;
 }
 
-/* Images: wider than the text column */
+/* Images: as wide as the text */
 .cs-figure {
   margin-top: var(--space-lg);
-  width: min(100%, var(--content-wide));
   background: var(--color-surface-sunken);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -811,12 +806,6 @@
 .cs-figure img {
   width: 100%;
   height: auto;
-}
-
-@media (min-width: 1200px) {
-  .cs-figure {
-    width: calc(100% + 240px);
-  }
 }
 
 /* Screen recordings (motion/clips.js). The frame is on the video, so the
@@ -962,10 +951,6 @@
 }
 
 .cs-clips .cs-clip { margin-top: 0; }
-
-@media (min-width: 1200px) {
-  .cs-clips { width: calc(100% + 240px); }
-}
 
 @media (max-width: 600px) {
   .cs-clips { grid-template-columns: 1fr; gap: var(--space-lg); }

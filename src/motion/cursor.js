@@ -154,6 +154,8 @@ export function initCursor() {
   // The page can scroll under a still pointer, so check what's beneath it.
   const recheck = () => { if (visible) react(document.elementFromPoint(last.x, last.y)); };
   window.addEventListener('scroll', recheck, { passive: true });
+  // A click can change the label (Enlarge becomes Close) or what's underneath.
+  window.addEventListener('click', () => requestAnimationFrame(recheck));
 
   // Across a page change the dot stays where it is instead of vanishing
   // until the mouse next moves: its place is handed to the next page, which

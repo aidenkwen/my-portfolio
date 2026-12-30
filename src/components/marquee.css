@@ -10,7 +10,11 @@
   gap: var(--space-md);
   width: max-content;
   will-change: transform;
+  user-select: none;
+  cursor: grab;
 }
+
+.marquee__track.is-held { cursor: grabbing; }
 
 .marquee__img {
   height: clamp(240px, 30vw, 420px);
