@@ -286,6 +286,7 @@
   font-size: var(--text-base);
   color: var(--color-ink-body);
   margin-top: var(--space-md);
+  text-wrap: pretty; /* fills the width, but never leaves a word alone */
 }
 
 /* No gap above the first paragraph, right under the heading. */
