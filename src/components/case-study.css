@@ -620,6 +620,11 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   margin-top: var(--space-xl);
 }
 
+/* No collaborators: the other three share the full width */
+@media (min-width: 901px) {
+  .cs-meta--solo { grid-template-columns: calc(180px + var(--space-xl) - var(--space-lg)) repeat(3, minmax(0, 1fr)); }
+}
+
 .cs-meta dt {
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
@@ -982,6 +987,47 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   .cs-clips--phones .cs-clip video { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
 }
 
+/* App recordings, each in a drawn phone. The phone is the video's own border, so it zooms as one piece. */
+.cs-phones {
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  gap: var(--space-xl) var(--space-lg);
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--teal-600);
+  border-radius: var(--radius-lg);
+}
+.cs-phone { width: 100%; max-width: 300px; margin-inline: auto; }
+.cs-phone.cs-clip video {
+  padding: 2.4%;
+  border: 0;
+  border-radius: 16% / 7.5%;
+  background: #0b0b0c;
+  box-shadow: 0 0 0 1px #4a4a4e, 0 24px 40px -14px rgba(28, 18, 13, 0.4);
+}
+.cs-phone .cs-phone__tag {
+  margin: 0 0 var(--space-md);
+  font-size: var(--cs-text);
+  font-weight: var(--weight-label);
+  text-align: center;
+  color: var(--color-bg);
+}
+.cs-phones--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 600px) {
+  .cs-phones { grid-template-columns: 1fr; padding-inline: var(--space-md); }
+  .cs-phone { max-width: 260px; }
+}
+
+/* The cover: three phones on their own background, in place of the tablet */
+.cs-cover { margin-top: var(--space-xl); }
+.cs-cover video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: var(--teal-600);
+}
+
 @media (max-width: 900px) {
   .cs-body { grid-template-columns: minmax(0, 1fr); }
   .cs-toc { display: none; }
@@ -1270,6 +1316,9 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   color: oklch(0.370 0.130 22);
 }
 
+.cs-section > .cs-note:first-child { margin-top: 0; }
+.cs-subheading + .cs-note { margin-top: var(--space-md); }
+
 .cs-note--step {
   margin-block: var(--space-md) 0;
 }
@@ -1351,6 +1400,36 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   .cs-goals__pair {
     gap: var(--space-md);
   }
+}
+
+/* Results from testing, three across */
+.cs-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+.cs-content .cs-counts li > strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+}
+.cs-counts p {
+  margin-top: var(--space-sm);
+  font-size: var(--cs-text);
+  line-height: 1.6;
+  color: var(--cs-body);
+  text-wrap: pretty;
+}
+@media (max-width: 600px) {
+  .cs-counts { grid-template-columns: 1fr; gap: var(--space-md); }
+  .cs-counts p { margin-top: var(--space-xs); }
 }
 
 /* An old tool's name crossed out, then the one that replaced it, over its
@@ -1621,3 +1700,39 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   z-index: calc(var(--z-nav) + 1);
   pointer-events: none;
 }
+
+/* Stash: how shopping feels, as one line that splits at checkout */
+.cs-feeling {
+  margin: var(--space-lg) 0 0;
+  background: var(--teal-600);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.cs-feeling__art { display: block; width: 100%; height: auto; }
+.cs-feeling__art--tall { display: none; }
+.cs-feeling path { fill: none; stroke-width: 2; stroke-linecap: round; }
+.cs-feeling__rise, .cs-feeling__hold { stroke: #fff; }
+.cs-feeling__fall { stroke: oklch(1 0 0 / 0.5); }
+.cs-feeling__dot { fill: #fff; }
+.cs-feeling__base { stroke: oklch(1 0 0 / 0.25); }
+.cs-feeling text { font-family: inherit; fill: #fff; }
+.cs-feeling__name { font-size: 15px; }
+.cs-feeling .cs-feeling__tick { font-size: 14px; fill: oklch(1 0 0 / 0.8); }
+@media (max-width: 600px) {
+  .cs-feeling__art--wide { display: none; }
+  .cs-feeling__art--tall { display: block; }
+}
+
+/* Plays once on scroll (feeling.js): up to checkout, a beat, then the split */
+.cs-feeling.is-armed path { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
+.cs-feeling.is-armed .cs-feeling__dot { transform: scale(0); transform-box: fill-box; transform-origin: center; }
+.cs-feeling.is-armed .cs-feeling__name { opacity: 0; }
+.cs-feeling.is-drawn path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.45, 0, 0.3, 1), opacity 0.01s;
+}
+.cs-feeling.is-drawn .cs-feeling__hold, .cs-feeling.is-drawn .cs-feeling__fall { transition-delay: 1.3s; }
+.cs-feeling.is-drawn .cs-feeling__dot { transform: none; transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1) 1.05s; }
+.cs-feeling.is-drawn .cs-feeling__name { opacity: 1; transition: opacity 0.4s ease 2s; }
+.cs-feeling.is-drawn .cs-feeling__name[data-fall] { transition-delay: 2.2s; }
