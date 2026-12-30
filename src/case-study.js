@@ -2,6 +2,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './components/nav.css';
 import './components/case-study.css';
+import './components/zoom.css';
 import './components/work.css';
 import './components/transition.css';
 import './components/cursor.css';
@@ -15,6 +16,7 @@ import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
 import { initPrefetch } from './motion/prefetch.js';
 import { initClips } from './motion/clips.js';
+import { initZoom } from './motion/zoom.js';
 import { initReadProgress } from './motion/read-progress.js';
 import { initTablePrototypes } from './prototypes/table-prototypes.js';
 
@@ -263,6 +265,7 @@ function initTooltips() {
   initSwaps();
   initBeforeAfter();
   initCtaDemo();
+  initZoom();
   initCursor();
   initNavScroll();
   initPrefetch();
