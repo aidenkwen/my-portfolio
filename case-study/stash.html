@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stash — Aiden Kwen</title>
+    <!-- The card shown when someone shares a link: the drawn portrait (public/link-preview.png). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aidenkwen.com/case-study/stash.html" />
+    <meta property="og:title" content="Stash — Aiden Kwen" />
+    <meta property="og:image" content="https://aidenkwen.com/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Drawn portrait of Aiden Kwen" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- The custom cursor (motion/cursor.js) hides the pointer from the first moment, so the arrow never flashes in between pages. -->
+    <script>if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('has-cursor');</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/PPMori-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <nav class="nav-bar is-visible" aria-label="Main">
+      <div class="nav-bar__inner">
+        <a href="/" class="nav-bar__home" aria-label="Back to home" data-cursor-text="Back to home"><img src="/profile-teal.png" alt="" class="nav-bar__photo" /></a>
+        <div class="nav-bar__links">
+          <a href="/#design" class="nav-bar__link is-active"><span class="nav-bar__label-long">Case studies</span><span class="nav-bar__label-short" aria-hidden="true">Work</span></a>
+          <a href="/#motion" class="nav-bar__link"><span class="nav-bar__label-long">Animations</span><span class="nav-bar__label-short" aria-hidden="true">Motion</span></a>
+          <a href="/#artwork" class="nav-bar__link"><span class="nav-bar__label-long">Illustrations</span><span class="nav-bar__label-short" aria-hidden="true">Art</span></a>
+          <a href="/#about" class="nav-bar__link"><span class="nav-bar__label-long">About me</span><span class="nav-bar__label-short" aria-hidden="true">About</span></a>
+        </div>
+      </div>
+      <span class="nav-bar__line" aria-hidden="true"></span>
+    </nav>
+
+    <main class="case-study cs">
+      <header class="cs-hero">
+        <h1 class="case-study__title">Turning the urge to shop into money for things that matter</h1>
+        <p class="cs-lede">Stash is a savings app that works like a store. You browse, find something you want and check out, but the money goes into a jar for something you’re saving for.</p>
+        <figure class="cs-cover">
+          <video src="/clips/stash.mp4" data-poster="/clips/stash.jpg" width="1600" height="1176" muted loop playsinline preload="none" data-clip aria-label="Screen recordings: looking back month by month, filling the last of a rent jar, and adding to a laptop jar"></video>
+        </figure>
+        <dl class="cs-meta cs-meta--solo">
+          <div><dt>Role</dt><dd>Product Designer</dd><dd>Design Engineer</dd></div>
+          <div><dt>Timeline</dt><dd>2025, academic capstone project</dd></div>
+          <div><dt>Skills</dt><dd>Interaction Design, Motion Design, Prototyping</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Claude Code, Three.js</dd></div>
+        </dl>
+      </header>
+      <div class="cs-body">
+        <nav class="cs-toc" aria-label="On this page">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#impact">Impact</a>
+          <a href="#final-design">Final design</a>
+          <a href="#decision-1">Design rationale</a>
+          <a href="#reflection">Reflection</a>
+        </nav>
+
+        <div class="cs-content">
+          <section class="cs-section" id="overview">
+            <aside class="cs-note">
+              <p><strong>Note:</strong> This was an academic capstone project. It isn’t affiliated with <a class="cs-link" href="https://www.stash.com" target="_blank" rel="noopener">Stash</a>, the investing and banking app. The two only share a name.</p>
+            </aside>
+            <p>In Stash, the purchase is pretend and the saving isn’t. When you stash a $130 pair of shoes, nothing gets delivered. The $130 leaves your checking account and goes toward your rent, a trip or whatever else you’ve made a jar for.</p>
+          </section>
+
+          <section class="cs-section" id="problem">
+            <h2 class="cs-heading">Regret set in at checkout, not when the package arrived.</h2>
+            <p>I interviewed 15 people who identify as compulsive online shoppers. Buyer’s remorse is usually thought to hit once the package shows up, but all 15 said they felt regret almost immediately after paying.</p>
+
+            <h3 class="cs-subheading">The rush comes from shopping, not from getting the thing.</h3>
+            <p>Dopamine has more to do with anticipating a reward than with receiving it. The feeling passes quickly, and once it does, the regret sets in.</p>
+            <p>So if the feeling doesn’t depend on a package, maybe the package doesn’t need to exist. I wanted to keep the experience of shopping and put the money toward something people wouldn’t regret.</p>
+            <figure class="cs-feeling" role="img" aria-label="Sketch of how shopping feels over time. The good feeling builds through browsing and choosing and peaks at checkout. With regular shopping it then drops into regret before the package arrives. With Stash it holds, because the money is in a jar.">
+              <svg class="cs-feeling__art cs-feeling__art--wide" viewBox="0 0 730 350" aria-hidden="true">
+                <line class="cs-feeling__base" x1="40" x2="690" y1="290" y2="290" />
+                <path class="cs-feeling__fall" pathLength="1" d="M365 80 C475 80 475 220 585 220 L690 220" />
+                <path class="cs-feeling__hold" pathLength="1" d="M365 80 L690 80" />
+                <path class="cs-feeling__rise" pathLength="1" d="M40 220 C202.5 220 202.5 80 365 80" />
+                <circle class="cs-feeling__dot" cx="365" cy="80" r="4" />
+                <text class="cs-feeling__name" x="690" y="60" text-anchor="end">With Stash: the money’s in a jar</text>
+                <text class="cs-feeling__name" x="690" y="248" data-fall text-anchor="end">Regular shopping: regret</text>
+                <text class="cs-feeling__tick" x="40" y="318" text-anchor="start">Browse</text>
+                <text class="cs-feeling__tick" x="202" y="318" text-anchor="middle">Choose</text>
+                <text class="cs-feeling__tick" x="365" y="318" text-anchor="middle">Check out</text>
+                <text class="cs-feeling__tick" x="690" y="318" text-anchor="end">Package arrives</text>
+              </svg>
+              <svg class="cs-feeling__art cs-feeling__art--tall" viewBox="0 0 330 320" aria-hidden="true">
+                <line class="cs-feeling__base" x1="20" x2="310" y1="256" y2="256" />
+                <path class="cs-feeling__fall" pathLength="1" d="M150 86 C206 86 206 194 262 194 L310 194" />
+                <path class="cs-feeling__hold" pathLength="1" d="M150 86 L310 86" />
+                <path class="cs-feeling__rise" pathLength="1" d="M20 194 C85 194 85 86 150 86" />
+                <circle class="cs-feeling__dot" cx="150" cy="86" r="4" />
+                <text class="cs-feeling__name" x="310" y="44" text-anchor="end">With Stash:</text>
+                <text class="cs-feeling__name" x="310" y="64" text-anchor="end">the money’s in a jar</text>
+                <text class="cs-feeling__name" x="310" y="220" data-fall text-anchor="end">Regular shopping: regret</text>
+                <text class="cs-feeling__tick" x="20" y="284" text-anchor="start">Browse</text>
+                <text class="cs-feeling__tick" x="150" y="284" text-anchor="middle">Check out</text>
+                <text class="cs-feeling__tick" x="310" y="284" text-anchor="end">Package arrives</text>
+              </svg>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="impact">
+            <h2 class="cs-heading">Would shopping without buying still feel good?</h2>
+            <p>Once the app was built, I had 15 people try it.</p>
+            <ul class="cs-counts">
+              <li><strong>15 of 15</strong><p>found it delightful, with none of the usual regret</p></li>
+              <li><strong>15 of 15</strong><p>completed every task without getting stuck</p></li>
+              <li><strong>15 of 15</strong><p>could see themselves using it in real life</p></li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="final-design">
+            <h2 class="cs-heading">You check out like you would anywhere else, and the money lands in a jar.</h2>
+            <p>Pick something from the shop and a receipt prints, gets stamped and drops away to show the jar it paid into. For things you want outside the app, take a photo and list it yourself. The app can fill in the details from the photo, and you can edit all of it.</p>
+            <aside class="cs-note">
+              <p><strong>User insight:</strong> Shopping in the app had to be delightful and use patterns people already knew from real stores. Otherwise, they wouldn’t be convinced by it.</p>
+            </aside>
+            <div class="cs-clips cs-phones">
+              <figure class="cs-clip cs-phone">
+                <video src="/clips/stash-checkout.mp4" data-poster="/clips/stash-checkout.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling the shop, opening a pair of shoes and stashing them, then coins dropping into the Japan Trip jar"></video>
+              </figure>
+              <figure class="cs-clip cs-phone">
+                <video src="/clips/stash-list.mp4" data-poster="/clips/stash-list.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: adding a photo of a radio, having the listing filled in from it, and adding it to the shop"></video>
+              </figure>
+            </div>
+
+            <h3 class="cs-subheading">You can see and handle what you’ve saved.</h3>
+            <p>Every goal is a glass jar of coins. To add money from savings, you drag the level up to where you want it, and it catches on round totals so you don’t have to be precise.</p>
+            <p>It was really important that reaching a goal felt satisfying, because people needed to feel rewarded for saving the way they do for shopping. So a full jar gets confetti, and when you cash out, you get to watch it smash.</p>
+            <aside class="cs-note">
+              <p><strong>User insight:</strong> The urge to shop comes and goes like an itch. Once it passes, people have no real interest in shopping until the next one, so money they cash out can sit safely in their account until they want to stash again.</p>
+            </aside>
+            <div class="cs-clips cs-phones">
+              <figure class="cs-clip cs-phone">
+                <video src="/clips/stash-fill.mp4" data-poster="/clips/stash-fill.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: swiping between jars, then dragging the level up in the New laptop jar and pouring coins in"></video>
+              </figure>
+              <figure class="cs-clip cs-phone">
+                <video src="/clips/stash-cash-out.mp4" data-poster="/clips/stash-cash-out.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: stashing a jacket that fills the Rent jar, cashing out so the jar smashes, and the extra $40 going to Japan Trip"></video>
+              </figure>
+            </div>
+
+            <h3 class="cs-subheading">Looking back shows you how you shop.</h3>
+            <div class="cs-clips cs-phones cs-phones--three">
+              <figure class="cs-clip cs-phone">
+                <video src="/clips/stash-months.mp4" data-poster="/clips/stash-months.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening Insights and switching between August, September and November"></video>
+              </figure>
+              <figure class="cs-clip cs-phone">
+                <video src="/clips/stash-habits.mp4" data-poster="/clips/stash-habits.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: swiping through cards about shopping habits"></video>
+              </figure>
+              <figure class="cs-clip cs-phone">
+                <video src="/clips/stash-receipt.mp4" data-poster="/clips/stash-receipt.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening the Japan Trip jar’s receipt, which lists everything that went into it"></video>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="decision-1">
+            <h2 class="cs-heading">Saving should always look like progress.</h2>
+            <h3 class="cs-subheading">A bigger goal shouldn’t shrink your savings.</h3>
+            <p>In an earlier version, raising a jar’s goal made its pile of coins shrink, since you were now further from the goal. The math was right and no money had left the jar, but it still looked like a loss. Now the jar grows and the coins stay where they are.</p>
+            <div class="cs-clips cs-phones">
+              <figure class="cs-clip cs-phone">
+                <figcaption class="cs-phone__tag">Before</figcaption>
+                <video src="/clips/stash-goal-before.mp4" data-poster="/clips/stash-goal-before.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: raising a jar’s goal from $800 to $1,200 while its pile of coins sinks"></video>
+              </figure>
+              <figure class="cs-clip cs-phone">
+                <figcaption class="cs-phone__tag">After</figcaption>
+                <video src="/clips/stash-goal-after.mp4" data-poster="/clips/stash-goal-after.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: raising the same goal while the jar grows taller and its coins stay put"></video>
+              </figure>
+            </div>
+
+            <h3 class="cs-subheading">Every purchase adds to one long receipt.</h3>
+            <aside class="cs-note">
+              <p><strong>User insight:</strong> People wanted to keep their receipts, but a collection of small ones made it hard to feel how much they’d saved. One long receipt was more delightful, because they could take in the full amount at once instead of piece by piece.</p>
+            </aside>
+            <div class="cs-clips cs-phones">
+              <figure class="cs-clip cs-phone">
+                <figcaption class="cs-phone__tag">Before</figcaption>
+                <video src="/clips/stash-receipts-before.mp4" data-poster="/clips/stash-receipts-before.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening saved receipts one at a time"></video>
+              </figure>
+              <figure class="cs-clip cs-phone">
+                <figcaption class="cs-phone__tag">After</figcaption>
+                <video src="/clips/stash-receipts-after.mp4" data-poster="/clips/stash-receipts-after.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening the jar’s one long receipt, which lists everything saved and ends on the total"></video>
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="reflection">
+            <h2 class="cs-heading">The idea turned out to have an audience!</h2>
+            <p>The year after my capstone, fake shopping apps took off in South Korea. People fill a cart and check out, and nothing ever arrives. It’s called <a class="cs-link" href="https://www.bluewin.ch/en/news/fake-shopping-sites-lure-young-south-koreans-on-a-dopamine-hunt-li.3696846" target="_blank" rel="noopener">“dopamine shopping,”</a> and one site was drawing up to 30,000 people a day. It was validating to see that kind of interest in something I’d been exploring on my own.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="keep-reading" aria-labelledby="keep-reading">
+        <h2 class="keep-reading__heading" id="keep-reading">Keep <span class="section-heading__accent">reading</span></h2>
+        <div class="work-grid">
+          <a href="/case-study/event.html" class="work" data-cursor-text="View project">
+            <span class="work__media"><video src="/clips/montage.mp4" data-poster="/clips/montage.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-hidden="true" tabindex="-1"></video></span>
+            <span class="work__caption"><span class="work__title">Saving 22.5 hours per event by moving check‑in and seating into one system</span><span class="work__slash" aria-hidden="true">/</span><span class="work__sub">Golden Nugget Las Vegas, shipped 2025</span></span>
+          </a>
+          <a href="/case-study/tournament.html" class="work" data-cursor-text="View project">
+            <span class="work__media"><video src="/clips/tournament.mp4" data-poster="/clips/tournament.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-hidden="true" tabindex="-1"></video></span>
+            <span class="work__caption"><span class="work__title">Blackjack tournaments that now take 10 fewer hours to run</span><span class="work__slash" aria-hidden="true">/</span><span class="work__sub">Golden Nugget Las Vegas, shipped 2025</span></span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/case-study.js"></script>
+  </body>
+</html>

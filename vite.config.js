@@ -29,6 +29,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        stash: resolve(__dirname, 'case-study/stash.html'),
         event: resolve(__dirname, 'case-study/event.html'),
         tournament: resolve(__dirname, 'case-study/tournament.html'),
         epic: resolve(__dirname, 'case-study/epic.html'),
