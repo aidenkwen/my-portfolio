@@ -597,24 +597,25 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   text-wrap: wrap; /* fills the first line, like the title */
 }
 
-/* Title on the left, summary beside it, both ending on the same line */
+/* Title on the left, summary beside it, starting level on every page.
+   The summary starts where Collaborators does, further down. */
 @media (min-width: 1100px) {
   .cs-hero {
+    --cs-aside: 324px;
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    column-gap: var(--space-xl);
-    align-items: last baseline;
+    grid-template-columns: minmax(0, 1fr) var(--cs-aside);
+    column-gap: calc(var(--space-xl) + var(--space-lg));
   }
   .cs-hero > * { grid-column: 1 / -1; min-width: 0; }
-  .cs-hero > .case-study__title { grid-column: 1; margin-top: 0; }
-  .cs-hero > .cs-lede { grid-column: 2; margin-top: 0; text-wrap: pretty; }
+  .cs-hero > .case-study__title { grid-column: 1; margin-top: 0; align-self: start; }
+  .cs-hero > .cs-lede { grid-column: 2; margin: 0 0 2px; align-self: end; text-wrap: pretty; }
 }
 
 .cs-meta {
   display: grid;
   /* The second column starts where the reading column does. The last is wider,
      so each collaborator fits on a line. */
-  grid-template-columns: calc(180px + var(--space-xl) - var(--space-lg)) repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+  grid-template-columns: calc(180px + var(--space-xl) - var(--space-lg)) repeat(3, minmax(0, 1fr)) var(--cs-aside, minmax(0, 1.4fr));
   gap: var(--space-lg);
   margin-top: var(--space-xl);
 }
