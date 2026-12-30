@@ -368,7 +368,13 @@ function initHandwriting() {
     gsap.set(line, { scaleX: 0 });
   }
 
-  Promise.all([buildWords(blank, words), introStarted]).then(([built]) => {
+  // The sentence's font has to be in before "a" is measured below. The intro
+  // waits for it, but arriving from another page skips the intro, and "a" was
+  // measured in the stand-in font and then cut off.
+  const { fontWeight, fontFamily } = getComputedStyle(article);
+  const fontIn = document.fonts.load(`${fontWeight} 1em ${fontFamily}`, 'an').catch(() => {});
+
+  Promise.all([buildWords(blank, words), introStarted, fontIn]).then(([built]) => {
     // The blank fits the longest word and never changes length.
     const widest = Math.max(...built.map((w) => w.widthEm));
     blank.style.width = `${widest + BLANK_EXTRA}em`;
