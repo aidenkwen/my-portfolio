@@ -430,8 +430,9 @@
   }
 }
 
-/* Tiles you can hover or click get a small tag in the corner, in the
-   accent teal: the wash behind, teal text and icon, a soft teal outline. */
+/* Project cards, and animations you can play with, get a small tag in the
+   corner: teal text and icon on frosted glass, so it stays readable over a
+   recording while what's behind still shows through. */
 .card__tag {
   position: absolute;
   top: var(--space-md);
@@ -444,11 +445,19 @@
   font-weight: var(--weight-medium);
   line-height: 1.2;
   color: var(--color-accent);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: var(--stroke-hairline) solid color-mix(in srgb, var(--color-accent) 14%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
   pointer-events: none;
-  transition: opacity var(--duration-base) var(--ease-out);
+  transition: opacity var(--duration-slower) var(--ease-out); /* in step with the zoom and title color in work.css */
 }
 
 .card__tag svg { flex: none; }
 
-/* Dims, rather than hides, while the animation is being played with. */
-.card--rive:hover .card__tag { opacity: 0.4; }
+/* Dims, rather than hides, while the card is hovered, so it's out of the way of
+   the animation or recording. */
+.card--rive:hover .card__tag,
+.work:hover .card__tag { opacity: 0.4; }
