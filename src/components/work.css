@@ -45,6 +45,15 @@
 /* The frame stays put; what's in it moves a touch closer. */
 .work:hover .work__media :is(img, video) { transform: scale(1.025); }
 
+/* The animation cards' corner tag (.card__tag, hero.css), on a white chip: these
+   frames are filled by recordings, and bare teal text gets lost over them. */
+.work__media .card__tag {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  border: var(--stroke-hairline) solid var(--color-border);
+  background: var(--color-surface);
+}
+
 /* Plain inline text, so a long title wraps like a sentence and the slash and
    client carry on right after it rather than dropping to a line of their own. */
 .work__caption {
