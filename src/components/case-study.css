@@ -4,8 +4,11 @@
   max-width: var(--content-max);
   margin-inline: auto;
   /* clear the fixed nav bar */
-  padding: calc(var(--nav-height) + var(--space-lg)) var(--space-sm) var(--space-xl);
+  padding: calc(var(--nav-height) + var(--space-lg)) max(var(--space-sm), var(--page-gutter) - max(0px, (100vw - var(--content-max)) / 2)) var(--space-xl);
 }
+
+/* The tilted tablet reaches past the edge on small laptops. Don't let it scroll the page sideways. */
+html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 
 .case-study__title {
   font-family: var(--font-display);
@@ -592,6 +595,19 @@
   margin-top: var(--space-lg);
   max-width: none;
   text-wrap: wrap; /* fills the first line, like the title */
+}
+
+/* Title on the left, summary beside it, both ending on the same line */
+@media (min-width: 1100px) {
+  .cs-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: var(--space-xl);
+    align-items: last baseline;
+  }
+  .cs-hero > * { grid-column: 1 / -1; min-width: 0; }
+  .cs-hero > .case-study__title { grid-column: 1; margin-top: 0; }
+  .cs-hero > .cs-lede { grid-column: 2; margin-top: 0; text-wrap: pretty; }
 }
 
 .cs-meta {
