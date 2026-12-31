@@ -1096,8 +1096,8 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   --tp-reserved: oklch(0.830 0.130 82);
   --tp-over: oklch(0.790 0.110 20);
   --tp-over-strong: oklch(0.700 0.150 22);
-  --tp-empty: #ffffff;
-  --tp-ring: #d8d8d5;
+  --tp-empty: #e6e6e4; /* a step darker than this page, as the app’s gray is from white */
+  --tp-ring: #b9b9b5;
   --tp-spring: linear(0, 0.0324, 0.1029, 0.1887, 0.2929, 0.4003, 0.5044, 0.5941, 0.6817, 0.7581, 0.823, 0.873, 0.917, 0.9516, 0.978, 0.996, 1.0099, 1.019, 1.0243, 1.0267, 1.0272, 1.0262, 1.0242, 1.0218, 1.019, 1.0161, 1.0132, 1.0108, 1.0085, 1.0064, 1.0047, 1.0033, 1.0022, 1.0012, 1.0005, 1.0001, 0.9997, 0.9995, 0.9993, 0.9993, 1);
   padding: var(--space-lg);
 }
@@ -1187,13 +1187,21 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 64px;
-  height: 64px;
+  /* Stops halfway under the line drawn over it, so the edge of a fill never shows */
+  width: 62px;
+  height: 62px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1.5px solid var(--tp-ring);
   background: var(--tp-empty);
   overflow: hidden;
+}
+
+/* The line between the table's own seats and its overflow seats */
+.tp-inner-line {
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--tp-ring);
+  border-radius: 50%;
 }
 
 .tp-fill {
@@ -1242,7 +1250,7 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 
 /* Dots */
 .tp-dot {
-  fill: var(--color-surface);
+  fill: var(--tp-empty);
   stroke: var(--tp-ring);
   stroke-width: 1.2;
   transition: fill 300ms var(--ease-out), stroke 300ms var(--ease-out), opacity 300ms var(--ease-out);
