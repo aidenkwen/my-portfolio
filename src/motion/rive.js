@@ -16,7 +16,7 @@ export function initRive() {
           }
         });
       },
-      // The box fills up once, so it waits until it can be seen
+      // The box waits until it can be seen, so it starts from empty
       src === 'boxes.riv' ? { threshold: 0.6 } : { rootMargin: '200px' }
     );
 
