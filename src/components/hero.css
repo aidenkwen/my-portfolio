@@ -79,6 +79,8 @@
 .hero__link {
   --arrow: 16px;
   --arrow-gap: var(--space-xs);
+  --shift: calc((var(--arrow) + var(--arrow-gap)) / 2); /* how far it moves on hover */
+  position: relative;
   display: block;
   padding-block: var(--space-sm); /* easier to tap */
   font-size: 18px;
@@ -92,9 +94,20 @@
 .hero__link svg { flex: none; }
 
 /* What moves on hover is inside the link, so the link itself stays put under
-   the mouse and the others aren't pushed. */
+   the mouse and the others aren't pushed. The moving part ignores the mouse:
+   its edges sliding out from under it would switch the hover off and on. The
+   mouse meets this still area instead, as wide as the link is with its arrow. */
+@media (hover: hover) {
+  .hero__link::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--shift) * -1);
+  }
+}
+
 .hero__link-inner {
   position: relative;
+  pointer-events: none;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -121,7 +134,7 @@
 @media (hover: hover) {
   /* Left by half the room the arrow takes, so the whole stays centered. */
   .hero__link:is(:hover, :focus-visible) .hero__link-inner {
-    transform: translateX(calc((var(--arrow) + var(--arrow-gap)) / -2));
+    transform: translateX(calc(var(--shift) * -1));
   }
   .hero__link:is(:hover, :focus-visible) .hero__arrow svg { transform: none; }
 }
