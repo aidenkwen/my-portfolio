@@ -51,12 +51,24 @@ export function initHeroAnimation() {
 
 // ── Hero photo: glides into the nav as the page scrolls ──
 //
-// The photo above the headline rises and shrinks with the scroll until it
-// sits exactly on the nav's photo, by the time it would have scrolled up
-// level with it. On the way the drawing fades, leaving the plain teal circle
+// The photo above the headline heads in a straight line for the nav's photo,
+// shrinking as it goes, and lands just as the headline reaches the nav. That's
+// the most scroll it can have without the headline running into it; with less,
+// it shot sideways. On the way the drawing fades, leaving the plain teal circle
 // the nav has. Then it's hidden and the nav's circle shown in its place;
 // scrolling back up reverses it. With reduced motion, both simply stay put.
 const DRAWING_FADE = [0.2, 0.85]; // the share of the way over which it fades
+// Landing on a hard scroll, at either end, it carries on past its place, then
+// springs back.
+// Speeds are px of scroll per ms: nothing at the first, all of it by the second.
+const OVERSHOOT_SPEED = [1.5, 5];
+// px past its place, at most: in the nav (12px of room above), and back in the
+// hero, where it's bigger (the headline is close below).
+const OVERSHOOT_NAV = { x: 26, y: 8 };
+const OVERSHOOT_HERO = { x: 40, y: 12 };
+const OVERSHOOT_TIME = 750;  // ms until it's still again
+const OVERSHOOT_SWING = 480; // ms for one full swing, there and back
+const OVERSHOOT_DAMP = 0.45; // how quickly the swing dies down (1 = no swing back)
 let dockDistance = 0; // px of scroll until it's in the nav; 0 if it doesn't move
 
 function initPhotoDock() {
@@ -69,9 +81,14 @@ function initPhotoDock() {
   let from = null; // the photo's own place on the page, untransformed
   let to = null;   // the nav photo's place in the window
   let distance = 1;
-  const ease = gsap.parseEase('power1.inOut');
+  let spring = null; // the overshoot, while it plays
+  // Mostly in step with the scroll, just softened at both ends: the hand on
+  // the scroll already eases it, and a stronger ease makes it lurch midway.
+  const soften = gsap.parseEase('sine.inOut');
+  const ease = (p) => (p + soften(p)) / 2;
 
   function measure() {
+    spring?.cancel(); // or its place would be measured mid-swing
     photo.style.transform = '';
     const p = photo.getBoundingClientRect();
     // Leave out any move the intro (reveal.js) has on the wrapper right now.
@@ -85,20 +102,74 @@ function initPhotoDock() {
     };
     const n = navHome.getBoundingClientRect();
     to = { top: n.top, left: n.left, size: n.width };
-    distance = Math.max(1, from.top - to.top);
+    // Until the headline, just under the photo, reaches the nav's lower edge.
+    const gap = parseFloat(getComputedStyle(photo.parentElement).marginBottom) || 0;
+    const navBottom = navHome.closest('.nav-bar').getBoundingClientRect().bottom;
+    distance = Math.max(1, from.top + from.size + gap - navBottom);
     dockDistance = distance;
   }
 
   // Where the photo is drawn at a given scroll position: it starts in its own
-  // place, ends exactly on the nav photo, and eases between the two.
+  // place and ends exactly on the nav photo. Its position in the window (not on
+  // the page, which is moving too) is what's eased, so the path is straight.
   function transformAt(scroll) {
     const t = ease(Math.min(1, Math.max(0, scroll / distance)));
-    const top = from.top - scroll; // where the photo would be at this scroll
     const x = (to.left - from.left) * t;
-    const y = (to.top - top) * t;
+    const y = (to.top - from.top) * t + scroll; // + scroll: undoes the page's own move
     const scale = 1 + (to.size / from.size - 1) * t;
     return `translate(${x}px, ${y}px) scale(${scale})`;
   }
+
+  // The overshoot: on along the photo's line, further the faster the scroll.
+  // In the nav, the nav's own circle has taken over by now, so that's what
+  // moves. It uses translate, which adds to the photo's scroll-driven transform.
+  const circle = navHome.querySelector('.nav-bar__photo');
+  function overshoot(el, speed, limit, direction) {
+    const [min, max] = OVERSHOOT_SPEED;
+    const force = Math.min(1, (speed - min) / (max - min));
+    if (!el || force <= 0) return;
+    const dx = (to.left - from.left) * direction;
+    const dy = (to.top - from.top) * direction;
+    const reach = force * Math.min(limit.x / Math.abs(dx || 1e-6), limit.y / Math.abs(dy || 1e-6));
+    // A damped spring, scaled so its first swing peaks at exactly 1.
+    const w = (2 * Math.PI) / OVERSHOOT_SWING;
+    const decay = (w * OVERSHOOT_DAMP) / Math.sqrt(1 - OVERSHOOT_DAMP ** 2);
+    const swing = (ms) => Math.exp(-decay * ms) * Math.sin(w * ms);
+    const peak = swing(Math.atan(w / decay) / w);
+    const steps = 45;
+    const frames = [];
+    for (let k = 0; k <= steps; k++) {
+      const s = k === steps ? 0 : (swing((k / steps) * OVERSHOOT_TIME) / peak) * reach;
+      frames.push({ translate: `${dx * s}px ${dy * s}px` });
+    }
+    spring?.cancel();
+    spring = el.animate(frames, { duration: OVERSHOOT_TIME });
+  }
+
+  // Speed is taken over the last few scroll events. A jump straight past (a
+  // link, a reload) has no run-up, so it has no speed and doesn't overshoot.
+  let lastScroll = window.scrollY;
+  let runUp = [];
+  window.addEventListener('scroll', () => {
+    const now = performance.now();
+    const y = window.scrollY;
+    runUp = runUp.filter((s) => now - s.time < 80);
+    const first = runUp[0];
+    if (from && first) {
+      const speed = (y - first.y) / Math.max(8, now - first.time);
+      if (lastScroll < distance && y >= distance) {
+        overshoot(circle, speed, OVERSHOOT_NAV, 1);
+      } else if (lastScroll > 0 && y <= 0) {
+        // The top of the page cuts the last step short, so the speed just
+        // before it counts too.
+        const last = runUp[runUp.length - 1];
+        const before = (last.y - first.y) / Math.max(8, last.time - first.time);
+        overshoot(photo, -Math.min(speed, before), OVERSHOOT_HERO, -1);
+      }
+    }
+    runUp.push({ time: now, y });
+    lastScroll = y;
+  }, { passive: true });
 
   // Preferred: a scroll-driven animation. The browser moves the photo in
   // step with the scroll itself, so it can't trail the page by a frame the
