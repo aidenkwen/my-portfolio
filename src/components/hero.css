@@ -32,7 +32,7 @@
   color: var(--color-ink);
 }
 
-/* Stacks the photo and the sentence, left-aligned. As wide as the sentence, so
+/* Stacks the photo, sentence and links; the sentence is left-aligned. As wide as the sentence, so
    the line under the handwriting stops where the text does, and in the middle
    of the page. */
 .hero__intro {
@@ -248,6 +248,7 @@
    it glides up and shrinks into the nav's photo, then hands over to it
    (motion/hero.js). Above the nav, so it isn't hidden behind it on the way. */
 .hero__photo-wrap {
+  align-self: center; /* over the middle of the sentence, like the links under it */
   margin-bottom: var(--space-lg);
 }
 
@@ -645,6 +646,7 @@
     --hero-width: var(--hero-column);
     --hero-type: min(var(--text-display), var(--hero-column) / 9);
   }
+  .hero__photo-wrap { align-self: flex-start; }
   .hero__kind { display: block; }
   /* "product designer" only just fits at the size of the type around it */
   .hero__word { font-size: 1em; }
