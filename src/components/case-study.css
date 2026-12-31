@@ -1711,37 +1711,160 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 }
 
 /* Stash: how shopping feels, as one line that splits at checkout */
-.cs-feeling {
-  margin: var(--space-lg) 0 0;
-  background: var(--teal-100);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-.cs-feeling__art { display: block; width: 100%; height: auto; }
+.cs-feeling__art { display: block; width: 100%; height: auto; overflow: visible; }
 .cs-feeling__art--tall { display: none; }
-.cs-feeling path { fill: none; stroke-width: 2; stroke-linecap: round; }
-.cs-feeling__rise, .cs-feeling__hold { stroke: var(--color-accent); }
-.cs-feeling__fall { stroke: rgb(0 110 118 / 0.45); }
-.cs-feeling__dot { fill: var(--color-accent); }
-.cs-feeling__base { stroke: rgb(0 110 118 / 0.25); }
-.cs-feeling text { font-family: inherit; fill: var(--color-ink); }
-.cs-feeling__name { font-size: 15px; }
-.cs-feeling .cs-feeling__tick { font-size: 14px; fill: var(--teal-700); }
+.cs-feeling__line { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 5px 6px rgb(0 110 118 / 0.2)); }
+.cs-feeling__line--regret { stroke: var(--line); filter: none; }
+.cs-feeling__guide { stroke: var(--gray-300); }
+.cs-feeling__dot { fill: var(--color-accent); stroke: var(--color-accent); stroke-width: 2; }
+.cs-feeling__dot--regret { fill: var(--gray-500); stroke: var(--gray-500); }
+.cs-feeling text { font-family: inherit; font-size: 14px; font-weight: var(--weight-label); fill: var(--color-ink); }
+.cs-feeling .cs-feeling__note { font-weight: var(--weight-regular); fill: var(--cs-body); }
+/* The drawing shrinks on tablets, so its text is set larger to stay near 14px */
+@media (max-width: 900px) {
+  .cs-feeling__art--wide text { font-size: 17px; }
+}
 @media (max-width: 600px) {
   .cs-feeling__art--wide { display: none; }
-  .cs-feeling__art--tall { display: block; }
+  .cs-feeling__art--tall { display: block; max-width: 420px; }
 }
 
-/* Plays once on scroll (feeling.js): up to checkout, a beat, then the split */
-.cs-feeling.is-armed path { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
-.cs-feeling.is-armed .cs-feeling__dot { transform: scale(0); transform-box: fill-box; transform-origin: center; }
-.cs-feeling.is-armed .cs-feeling__name { opacity: 0; }
-.cs-feeling.is-drawn path {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  transition: stroke-dashoffset 1.2s cubic-bezier(0.45, 0, 0.3, 1), opacity 0.01s;
+/* Plays once on scroll (feeling.js). The steps are there from the start with
+   empty dots; the line fills each one as it gets there. The endings follow. */
+.cs-feeling.is-armed .cs-feeling__point:not(.is-in) .cs-feeling__dot { fill: var(--color-bg); stroke: var(--line); }
+.cs-feeling.is-armed .is-in .cs-feeling__dot { transition: fill 0.25s ease, stroke 0.25s ease; }
+.cs-feeling.is-armed .cs-feeling__ending { opacity: 0; }
+.cs-feeling.is-armed.is-done .cs-feeling__ending { opacity: 1; transition: opacity 0.5s ease; }
+.cs-feeling.is-armed.is-done .cs-feeling__ending + .cs-feeling__ending { transition-delay: 0.3s; }
+.cs-feeling.is-armed.is-done .cs-feeling__ending + .cs-feeling__ending + .cs-feeling__ending { transition-delay: 0.6s; }
+
+/* ── Pictures that do the explaining: straight on the page, no box ──
+   All of them share these: text one step under the body (14px, like the clip
+   captions), near-black medium labels, one gray for every line and arrow.
+   Teal is the only color, for icons and the better number. */
+.cs-visual { --line: var(--gray-400); margin-top: var(--space-lg); font-size: var(--text-sm); line-height: 1.5; color: var(--cs-body); }
+.cs-flow strong,
+.cs-visual .cs-proto__name { font-size: inherit; font-weight: var(--weight-label); color: var(--color-ink); }
+.cs-clip.cs-captioned figcaption { color: var(--cs-body); }
+.cs-section > .cs-captioned + .cs-clip,
+.cs-clips:has(.cs-captioned) + .cs-clips,
+.cs-captioned + .cs-clips,
+.cs-clips:has(.cs-captioned) + .cs-captioned { margin-top: calc(var(--space-lg) + var(--space-md)); }
+
+/* A process, left to right; on phones, top to bottom */
+.cs-flow ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.cs-feeling.is-drawn .cs-feeling__hold, .cs-feeling.is-drawn .cs-feeling__fall { transition-delay: 1.3s; }
-.cs-feeling.is-drawn .cs-feeling__dot { transform: none; transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1) 1.05s; }
-.cs-feeling.is-drawn .cs-feeling__name { opacity: 1; transition: opacity 0.4s ease 2s; }
-.cs-feeling.is-drawn .cs-feeling__name[data-fall] { transition-delay: 2.2s; }
+.cs-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--space-sm);
+  text-align: center;
+  text-wrap: balance;
+}
+.cs-flow__icon { width: 22px; height: 22px; margin-bottom: calc(var(--space-sm) + var(--space-xs)); color: var(--color-accent); }
+/* The line to the next step, and its arrowhead */
+.cs-flow li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 2px;
+  background: var(--line);
+}
+.cs-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: calc(150% - 33px);
+  width: 8px;
+  height: 8px;
+  border: solid var(--line);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+/* Two steps that happen together: a plain line, no arrowhead */
+.cs-flow li.cs-flow__together::after { display: none; }
+.cs-flow--three ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 700px) {
+  .cs-flow ol { grid-template-columns: 1fr; gap: var(--space-lg); padding: 0; }
+  .cs-flow li { display: grid; grid-template-columns: 22px 1fr; column-gap: var(--space-md); padding: 0; text-align: left; }
+  /* Icons centred on their two lines of text; each line has 8px clear at both ends */
+  .cs-flow__icon { grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .cs-flow li > :not(svg) { grid-column: 2; }
+  .cs-flow li:not(:last-child)::before { top: calc(50% + 19px); left: 10px; width: 2px; height: calc(100% + var(--space-lg) - 38px); }
+  .cs-flow li:not(:last-child)::after { top: calc(150% + var(--space-lg) - 28px); left: 7px; transform: rotate(135deg); }
+}
+
+.cs-visual + .cs-clips,
+.cs-clips--phones + .cs-clips,
+.cs-clips + .cs-features,
+.cs-visual + .cs-features { margin-top: calc(var(--space-lg) + var(--space-md)); }
+
+/* The time it took, and the time it takes now, either side of an arrow */
+.cs-drop {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+  text-align: center;
+}
+.cs-drop p { text-wrap: balance; }
+.cs-drop__time {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.cs-drop__time--now { color: var(--color-accent); }
+.cs-drop__arrow { width: 48px; height: 24px; color: var(--line); }
+
+/* Ideas tried in a row, and the one that shipped under them with its parts named */
+.cs-visual.cs-proto { display: block; padding: 0; }
+.cs-visual .cs-proto__checks li { color: inherit; }
+.cs-proto__tried .cs-proto__stage { height: 104px; }
+.cs-proto__tried .tp-table { transform: scale(1.2); }
+.cs-proto__tried { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.cs-proto__shipped {
+  display: grid;
+  grid-template-columns: 1fr 168px 1fr;
+  align-items: center;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+}
+.cs-proto__shipped .cs-proto__name { grid-column: 1 / -1; margin: 0; text-align: center; }
+.cs-proto__shipped .cs-proto__stage { height: 120px; margin-top: var(--space-md); }
+.cs-proto__shipped .tp-table { transform: scale(1.5); }
+.cs-callout { position: relative; margin-top: var(--space-md); text-wrap: balance; }
+.cs-callout::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  background: var(--line);
+}
+.cs-callout--fill { padding-right: 44px; text-align: right; }
+.cs-callout--fill::after { right: -18px; width: 50px; } /* stops just short of the table */
+.cs-callout--ring { padding-left: 44px; }
+.cs-callout--ring::after { left: -18px; width: 50px; }
+.cs-visual + p { margin-top: var(--space-lg); }
+
+@media (max-width: 700px) {
+  .cs-drop { grid-template-columns: 1fr; justify-items: center; gap: var(--space-md); }
+  .cs-drop__arrow { width: 40px; height: 20px; rotate: 90deg; }
+  .cs-proto__tried { grid-template-columns: 1fr; }
+  .cs-proto__shipped { grid-template-columns: 1fr; justify-items: center; }
+  .cs-clips:has(.cs-captioned) { gap: calc(var(--space-lg) + var(--space-md)); }
+  .cs-callout { padding: 0; max-width: 30ch; text-align: center; }
+  .cs-callout::after { display: none; }
+}

@@ -51,7 +51,6 @@
       </header>
       <div class="cs-body">
         <nav class="cs-toc" aria-label="On this page">
-          <a href="#overview">Overview</a>
           <a href="#problem">Problem</a>
           <a href="#impact">Impact</a>
           <a href="#final-design">Final designs</a>
@@ -60,52 +59,116 @@
         </nav>
 
         <div class="cs-content">
-          <section class="cs-section" id="overview">
-            <aside class="cs-note">
-              <p><strong>Note:</strong> This was an academic capstone project. It isn’t affiliated with <a class="cs-link" href="https://www.stash.com" target="_blank" rel="noopener">Stash</a>, the investing and banking app. The two only share a name.</p>
-            </aside>
-            <p>In Stash, the purchase is pretend and the saving isn’t. When you stash a $130 pair of shoes, nothing gets delivered. The $130 leaves your checking account and goes toward your rent, a trip or whatever else you’ve made a jar for.</p>
-          </section>
-
           <section class="cs-section" id="problem">
-            <h2 class="cs-heading">Regret set in at checkout, not when the package arrived.</h2>
-            <p>I interviewed 15 people who identify as compulsive online shoppers. Buyer’s remorse is usually thought to hit once the package shows up, but all 15 said they felt regret almost immediately after paying.</p>
-
-            <h3 class="cs-subheading">The rush comes from shopping, not from getting the thing.</h3>
-            <p>Dopamine has more to do with anticipating a reward than with receiving it. The feeling passes quickly, and once it does, the regret sets in.</p>
-            <p>So if the feeling doesn’t depend on a package, maybe the package doesn’t need to exist. I wanted to keep the experience of shopping and put the money toward something people wouldn’t regret.</p>
-            <figure class="cs-feeling" role="img" aria-label="Sketch of how shopping feels over time. The good feeling builds through browsing and choosing and peaks at checkout. With regular shopping it then drops into regret before the package arrives. With Stash it holds, because the money is in a jar.">
-              <svg class="cs-feeling__art cs-feeling__art--wide" viewBox="0 0 730 350" aria-hidden="true">
-                <line class="cs-feeling__base" x1="40" x2="690" y1="290" y2="290" />
-                <path class="cs-feeling__fall" pathLength="1" d="M365 80 C475 80 475 220 585 220 L690 220" />
-                <path class="cs-feeling__hold" pathLength="1" d="M365 80 L690 80" />
-                <path class="cs-feeling__rise" pathLength="1" d="M40 220 C202.5 220 202.5 80 365 80" />
-                <circle class="cs-feeling__dot" cx="365" cy="80" r="4" />
-                <text class="cs-feeling__name" x="690" y="60" text-anchor="end">With Stash: the money’s in a jar</text>
-                <text class="cs-feeling__name" x="690" y="248" data-fall text-anchor="end">Regular shopping: regret</text>
-                <text class="cs-feeling__tick" x="40" y="318" text-anchor="start">Browse</text>
-                <text class="cs-feeling__tick" x="202" y="318" text-anchor="middle">Choose</text>
-                <text class="cs-feeling__tick" x="365" y="318" text-anchor="middle">Check out</text>
-                <text class="cs-feeling__tick" x="690" y="318" text-anchor="end">Package arrives</text>
+            <h2 class="cs-heading">For compulsive online shoppers, regret sets in right after paying.</h2>
+            <p>I interviewed 15 people who identify this way. For all of them, the good feeling ended at checkout, not when the package arrived.</p>
+            <figure class="cs-visual cs-feeling" role="img" aria-label="Sketch of how shopping feels. The good feeling builds from browsing to choosing and peaks at checkout. With regular shopping it drops into regret right after paying, before the package arrives. With Stash the money goes in a jar and the good feeling lasts.">
+              <svg data-checkout="400" class="cs-feeling__art cs-feeling__art--wide" viewBox="0 36 836 258" aria-hidden="true">
+                <defs>
+                  <linearGradient id="feel-wide-good" x1="0" x2="0" y1="50" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="var(--teal-300)" stop-opacity="0.55" /><stop offset="1" stop-color="var(--teal-300)" stop-opacity="0.04" /></linearGradient>
+                  <linearGradient id="feel-wide-regret" x1="0" x2="0" y1="190" y2="264" gradientUnits="userSpaceOnUse"><stop stop-color="var(--gray-400)" stop-opacity="0.04" /><stop offset="1" stop-color="var(--gray-400)" stop-opacity="0.45" /></linearGradient>
+                  <clipPath id="feel-wide-below"><rect x="0" y="190" width="836" height="200" /></clipPath>
+                  <linearGradient id="feel-wide-fade" x1="-110" x2="0" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+                  <mask id="feel-wide-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="836" height="400"><rect data-wash="110" x="-1000" y="0" width="1000" height="400" fill="url(#feel-wide-fade)" /></mask>
+                  <clipPath id="feel-wide-head"><rect data-head x="-10" y="0" width="856" height="400" /></clipPath>
+                </defs>
+                <line class="cs-feeling__guide" x1="0" x2="836" y1="190" y2="190" />
+                <g class="cs-feeling__drawn">
+                  <g class="cs-feeling__wash">
+                    <path class="cs-feeling__area" fill="url(#feel-wide-good)" d="M0 190 C200 190 200 50 400 50 L836 50 L836 190 Z" />
+                    <path class="cs-feeling__area" fill="url(#feel-wide-regret)" clip-path="url(#feel-wide-below)" d="M400 50 C520 50 510 264 640 264 L836 264 L836 190 L400 190 Z" />
+                  </g>
+                  <path class="cs-feeling__line cs-feeling__line--regret" d="M400 50 C520 50 510 264 640 264 L836 264" />
+                  <path class="cs-feeling__line cs-feeling__line--stash" d="M400 50 L836 50" />
+                  <path class="cs-feeling__line" d="M0 190 C200 190 200 50 400 50" />
+                </g>
+                <g class="cs-feeling__point" data-at="0">
+                  <circle class="cs-feeling__dot" cx="0" cy="190" r="4.5" />
+                  <text class="cs-feeling__step" x="0" y="213">Browse</text>
+                </g>
+                <g class="cs-feeling__point" data-at="200">
+                  <line class="cs-feeling__guide" x1="200" x2="200" y1="120" y2="190" />
+                  <circle class="cs-feeling__dot" cx="200" cy="120" r="4.5" />
+                  <text class="cs-feeling__step" x="200" y="213" text-anchor="middle">Choose</text>
+                </g>
+                <g class="cs-feeling__point" data-at="400">
+                  <line class="cs-feeling__guide" x1="400" x2="400" y1="50" y2="190" />
+                  <circle class="cs-feeling__dot" cx="400" cy="50" r="4.5" />
+                  <text class="cs-feeling__step" x="400" y="213" text-anchor="middle">Check out</text>
+                </g>
+                <g class="cs-feeling__ending">
+                  <text class="cs-feeling__end" x="820" y="82" text-anchor="end">With Stash</text>
+                  <text class="cs-feeling__end cs-feeling__note" x="820" y="103" text-anchor="end">The money goes in a jar</text>
+                </g>
+                <g class="cs-feeling__ending">
+                  <text class="cs-feeling__end" x="820" y="216" text-anchor="end">Regular shopping</text>
+                  <text class="cs-feeling__end cs-feeling__note" x="820" y="237" text-anchor="end">The good feeling turns to regret</text>
+                </g>
+                <g class="cs-feeling__ending">
+                  <circle class="cs-feeling__dot cs-feeling__dot--regret" cx="768" cy="264" r="4.5" />
+                  <text class="cs-feeling__end" x="820" y="289" text-anchor="end">Package arrives</text>
+                </g>
               </svg>
-              <svg class="cs-feeling__art cs-feeling__art--tall" viewBox="0 0 330 320" aria-hidden="true">
-                <line class="cs-feeling__base" x1="20" x2="310" y1="256" y2="256" />
-                <path class="cs-feeling__fall" pathLength="1" d="M150 86 C206 86 206 194 262 194 L310 194" />
-                <path class="cs-feeling__hold" pathLength="1" d="M150 86 L310 86" />
-                <path class="cs-feeling__rise" pathLength="1" d="M20 194 C85 194 85 86 150 86" />
-                <circle class="cs-feeling__dot" cx="150" cy="86" r="4" />
-                <text class="cs-feeling__name" x="310" y="44" text-anchor="end">With Stash:</text>
-                <text class="cs-feeling__name" x="310" y="64" text-anchor="end">the money’s in a jar</text>
-                <text class="cs-feeling__name" x="310" y="220" data-fall text-anchor="end">Regular shopping: regret</text>
-                <text class="cs-feeling__tick" x="20" y="284" text-anchor="start">Browse</text>
-                <text class="cs-feeling__tick" x="150" y="284" text-anchor="middle">Check out</text>
-                <text class="cs-feeling__tick" x="310" y="284" text-anchor="end">Package arrives</text>
+              <svg data-checkout="150" class="cs-feeling__art cs-feeling__art--tall" viewBox="0 36 328 240" aria-hidden="true">
+                <defs>
+                  <linearGradient id="feel-tall-good" x1="0" x2="0" y1="50" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="var(--teal-300)" stop-opacity="0.55" /><stop offset="1" stop-color="var(--teal-300)" stop-opacity="0.04" /></linearGradient>
+                  <linearGradient id="feel-tall-regret" x1="0" x2="0" y1="170" y2="246" gradientUnits="userSpaceOnUse"><stop stop-color="var(--gray-400)" stop-opacity="0.04" /><stop offset="1" stop-color="var(--gray-400)" stop-opacity="0.45" /></linearGradient>
+                  <clipPath id="feel-tall-below"><rect x="0" y="170" width="328" height="200" /></clipPath>
+                  <linearGradient id="feel-tall-fade" x1="-50" x2="0" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+                  <mask id="feel-tall-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="328" height="400"><rect data-wash="50" x="-1000" y="0" width="1000" height="400" fill="url(#feel-tall-fade)" /></mask>
+                  <clipPath id="feel-tall-head"><rect data-head x="-10" y="0" width="348" height="400" /></clipPath>
+                </defs>
+                <line class="cs-feeling__guide" x1="0" x2="328" y1="170" y2="170" />
+                <g class="cs-feeling__drawn">
+                  <g class="cs-feeling__wash">
+                    <path class="cs-feeling__area" fill="url(#feel-tall-good)" d="M0 170 C75 170 75 50 150 50 L328 50 L328 170 Z" />
+                    <path class="cs-feeling__area" fill="url(#feel-tall-regret)" clip-path="url(#feel-tall-below)" d="M150 50 C190 50 186 246 228 246 L328 246 L328 170 L150 170 Z" />
+                  </g>
+                  <path class="cs-feeling__line cs-feeling__line--regret" d="M150 50 C190 50 186 246 228 246 L328 246" />
+                  <path class="cs-feeling__line cs-feeling__line--stash" d="M150 50 L328 50" />
+                  <path class="cs-feeling__line" d="M0 170 C75 170 75 50 150 50" />
+                </g>
+                <g class="cs-feeling__point" data-at="0">
+                  <circle class="cs-feeling__dot" cx="0" cy="170" r="4.5" />
+                  <text class="cs-feeling__step" x="0" y="193">Browse</text>
+                </g>
+                <g class="cs-feeling__point" data-at="150">
+                  <line class="cs-feeling__guide" x1="150" x2="150" y1="50" y2="170" />
+                  <circle class="cs-feeling__dot" cx="150" cy="50" r="4.5" />
+                  <text class="cs-feeling__step" x="150" y="193" text-anchor="middle">Check out</text>
+                </g>
+                <g class="cs-feeling__ending">
+                  <text class="cs-feeling__end" x="320" y="82" text-anchor="end">With Stash</text>
+                  <text class="cs-feeling__end cs-feeling__note" x="320" y="103" text-anchor="end">Money goes in a jar</text>
+                </g>
+                <g class="cs-feeling__ending">
+                  <text class="cs-feeling__end" x="320" y="196" text-anchor="end">Regular shopping</text>
+                  <text class="cs-feeling__end cs-feeling__note" x="320" y="217" text-anchor="end">Regret sets in</text>
+                </g>
+                <g class="cs-feeling__ending">
+                  <circle class="cs-feeling__dot cs-feeling__dot--regret" cx="272" cy="246" r="4.5" />
+                  <text class="cs-feeling__end" x="320" y="271" text-anchor="end">Package arrives</text>
+                </g>
               </svg>
             </figure>
+            <ul class="cs-features">
+              <li>
+                <h3>Goal</h3>
+                <p>Let people enjoy shopping without spending money they’ll regret.</p>
+              </li>
+              <li>
+                <h3>Challenge</h3>
+                <p>People know the purchase is pretend, and it still has to feel like a real one.</p>
+              </li>
+              <li>
+                <h3>Why it matters</h3>
+                <p>Compulsive shoppers keep paying for a feeling that’s gone moments after checkout.</p>
+              </li>
+            </ul>
           </section>
 
           <section class="cs-section" id="impact">
-            <h2 class="cs-heading">Would shopping without buying still feel good?</h2>
+            <h2 class="cs-heading">Stashing took away most of the urge to buy.</h2>
             <p>Once the app was built, I had 15 people try it.</p>
             <ul class="cs-counts">
               <li><strong>15 of 15</strong><p>enjoyed shopping this way, with none of the usual regret</p></li>
@@ -116,9 +179,6 @@
 
           <section class="cs-section" id="final-design">
             <h2 class="cs-heading">You check out like you would anywhere else, and the money lands in a jar.</h2>
-            <aside class="cs-note">
-              <p><strong>User insight:</strong> Shopping in the app had to feel good and use patterns people already knew from real stores. Otherwise, they wouldn’t be convinced by it.</p>
-            </aside>
             <div class="cs-clips cs-phones">
               <figure class="cs-clip cs-phone">
                 <video src="/clips/stash-checkout.mp4" data-poster="/clips/stash-checkout.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling the shop, opening a pair of shoes and stashing them, then coins dropping into the Japan Trip jar"></video>
@@ -129,10 +189,7 @@
             </div>
 
             <h3 class="cs-subheading">You can see and handle what you’ve saved.</h3>
-            <p>At first, you could only add money with buttons. But tapping a button doesn’t feel like handling your own money, so I made the jar itself something you can drag. In <a class="cs-link" href="https://www.bc.edu/content/bc-web/bcnews/news-archive-2011-to-2015/chronicle/2013/features/boston-college-study-shows-impact-of-touchscreen-technology-on-s.html" target="_blank" rel="noopener">one study</a>, people who picked a product on a touchscreen felt more like it was theirs than people who used a mouse or touchpad. <strong>People who tried it hadn’t seen an app let you drag money before. They had fun with it and said it made saving feel like a game.</strong></p>
-            <aside class="cs-note">
-              <p><strong>User insight:</strong> The urge to shop comes and goes like an itch, and once it passes, people lose interest in shopping until the next one. That meant I didn’t have to lock the money away to keep it from being spent. People can cash out a jar whenever they want, and the money can sit safely in their checking account until they need it.</p>
-            </aside>
+            <p>Tapping a button doesn’t feel like handling your own money, so I made the jar something you can drag. People said it made saving feel like a game.</p>
             <div class="cs-clips cs-phones cs-phones--three">
               <figure class="cs-clip cs-phone">
                 <video src="/clips/stash-jars.mp4" data-poster="/clips/stash-jars.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: swiping through four jars and back, each with its own Fill jar button that slides in and out with it"></video>
@@ -162,7 +219,7 @@
           <section class="cs-section" id="decision-1">
             <h2 class="cs-heading">Saving should always look like progress.</h2>
             <h3 class="cs-subheading">A bigger goal shouldn’t shrink your savings.</h3>
-            <p>In an earlier version, every jar was the same size, so raising the goal made the coins inside smaller to fit. The math was right and no money had left the jar, but it still looked like a loss. Now the jar grows and the coins stay as they are.</p>
+            <p>Raising a goal used to shrink the coins to fit, which looked like losing money. Now the jar grows instead.</p>
             <div class="cs-clips cs-phones">
               <figure class="cs-clip cs-phone">
                 <figcaption class="cs-phone__tag">Before</figcaption>
@@ -175,9 +232,7 @@
             </div>
 
             <h3 class="cs-subheading">Every purchase adds to one long receipt.</h3>
-            <aside class="cs-note">
-              <p><strong>User insight:</strong> People wanted to keep their receipts, but a collection of small ones made it hard to feel how much they’d saved. One long receipt was more satisfying, because they could take in the full amount at once instead of piece by piece.</p>
-            </aside>
+            <p>A pile of small receipts made it hard to feel how much you’d saved. One long receipt shows it all at once.</p>
             <div class="cs-clips cs-phones">
               <figure class="cs-clip cs-phone">
                 <figcaption class="cs-phone__tag">Before</figcaption>
@@ -190,10 +245,7 @@
             </div>
 
             <h3 class="cs-subheading">The purchase ends at the jar, not at your door.</h3>
-            <aside class="cs-note">
-              <p><strong>User insight:</strong> All 15 people I interviewed felt regret almost immediately after paying, long before a package showed up. What they enjoyed was the shopping itself, so waiting for a delivery had nothing to add.</p>
-            </aside>
-            <p>I tried a pretend delivery anyway, with an order you could track to your front door. It was true to online shopping, but it kept going after the part people enjoyed and ended on something they didn’t get. So I dropped it, and now a purchase ends with money in the jar.</p>
+            <p>I tried a pretend delivery, but it kept going after the part people enjoyed and ended on something they didn’t get.</p>
             <div class="cs-clips cs-phones">
               <figure class="cs-clip cs-phone">
                 <figcaption class="cs-phone__tag">Before</figcaption>
@@ -208,7 +260,8 @@
 
           <section class="cs-section" id="reflection">
             <h2 class="cs-heading">The idea turned out to have an audience!</h2>
-            <p>The year after my capstone, fake shopping apps took off in South Korea. People fill a cart and check out, and nothing ever arrives. It’s called <a class="cs-link" href="https://www.bluewin.ch/en/news/fake-shopping-sites-lure-young-south-koreans-on-a-dopamine-hunt-li.3696846" target="_blank" rel="noopener">“dopamine shopping,”</a> and one site was drawing up to 30,000 people a day. It was validating to see that kind of interest in something I’d been exploring on my own.</p>
+            <p>The year after my capstone, fake shopping apps took off in South Korea. It’s called <a class="cs-link" href="https://www.bluewin.ch/en/news/fake-shopping-sites-lure-young-south-koreans-on-a-dopamine-hunt-li.3696846" target="_blank" rel="noopener">“dopamine shopping,”</a> and one site was drawing up to 30,000 people a day.</p>
+            <p>This was an academic capstone project. It isn’t affiliated with <a class="cs-link" href="https://www.stash.com" target="_blank" rel="noopener">Stash</a>, the investing and banking app. The two only share a name.</p>
           </section>
         </div>
       </div>
