@@ -39,7 +39,6 @@ const RETURN_WRITE = 0.6;     // seconds after arriving from another page that w
 const HOLD = 0.75;            // seconds a written word stays up
 const ERASE = 0.8;            // seconds to erase a word (both passes)
 const ERASE_STROKE = 0.2;     // eraser stroke width, as a share of the word's height
-const SWAP = 0.45;            // seconds for "a" ↔ "an" to change
 const BLANK_EXTRA = 0.25;     // em of line beyond the word
 
 export function initHeroAnimation() {
@@ -341,12 +340,10 @@ function announceLineDrawn() {
 
 function initHandwriting() {
   const blank = document.querySelector('.hero__blank');
-  const article = document.querySelector('.hero__article');
   const line = document.querySelector('.hero__blank-line');
-  if (!blank || !article || !line) return;
+  if (!blank || !line) return;
   const words = blank.dataset.words.split('|');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const articleFor = (text) => (/^[aeiou]/i.test(text) ? 'an' : 'a');
 
   // The line runs past the blank to the right edge of the content column,
   // the same edge as the sections below, so it stops at the page padding.
@@ -368,42 +365,21 @@ function initHandwriting() {
     gsap.set(line, { scaleX: 0 });
   }
 
-  // The sentence's font has to be in before "a" is measured below. The intro
-  // waits for it, but arriving from another page skips the intro, and "a" was
-  // measured in the stand-in font and then cut off.
-  const { fontWeight, fontFamily } = getComputedStyle(article);
-  const fontIn = document.fonts.load(`${fontWeight} 1em ${fontFamily}`, 'an').catch(() => {});
-
-  Promise.all([buildWords(blank, words), introStarted, fontIn]).then(([built]) => {
+  Promise.all([buildWords(blank, words), introStarted]).then(([built]) => {
     // The blank fits the longest word and never changes length.
     const widest = Math.max(...built.map((w) => w.widthEm));
     blank.style.width = `${widest + BLANK_EXTRA}em`;
 
-    // The article always holds "an"; its width is set to fit "a" or "an",
-    // and the clip in hero.css hides the "n" when it doesn't fit.
-    const n = article.querySelector('.hero__article-n');
-    const toEm = (px) => `${px / parseFloat(getComputedStyle(article).fontSize)}em`;
-    const articleWidth = {};
-    article.style.width = 'auto'; // not the fixed width it starts at (hero.css)
-    n.style.display = 'none';
-    articleWidth.a = toEm(article.getBoundingClientRect().width);
-    n.style.display = '';
-    articleWidth.an = toEm(article.getBoundingClientRect().width);
-    const setArticle = (t) => { article.style.width = articleWidth[t]; fitLine(); };
-    let shownArticle = null;
+    fitLine();
 
     let index = 0;
-    function show(word) {
-      built.forEach((w) => w.svg.classList.toggle('is-current', w === word));
-      setArticle(articleFor(word.text));
-    }
     const showWord = (word) => built.forEach((w) => w.svg.classList.toggle('is-current', w === word));
 
     // Reduced motion: no writing, the words simply take turns.
     if (reducedMotion) {
       built.forEach((w) => gsap.set(w.paths, { opacity: 1, strokeDashoffset: 0 }));
       const step = () => {
-        show(built[index]);
+        showWord(built[index]);
         index = (index + 1) % built.length;
       };
       step();
@@ -415,26 +391,15 @@ function initHandwriting() {
     function cycle() {
       const word = built[index];
       index = (index + 1) % built.length;
-      const next = articleFor(word.text);
-      const swapArticle = shownArticle !== next;
-      shownArticle = next;
       current = gsap.timeline({ onComplete: cycle });
-      // While the blank is empty, the space after "is" eases open or closed,
-      // sliding the "n" out from (or back behind) the edge.
-      if (swapArticle) {
-        current.to(article, { width: articleWidth[next], duration: SWAP, ease: 'power3.inOut', onUpdate: fitLine }, 0);
-      }
       current
-        .call(() => { resetStrokes(word); showWord(word); }, null, swapArticle ? SWAP : 0)
+        .call(() => { resetStrokes(word); showWord(word); }, null, 0)
         .add(writeWord(word))
         .to({}, { duration: HOLD })
         .add(eraseWord(word))
         .call(() => showWord(null))
         .to({}, { duration: 0.2 });
     }
-
-    shownArticle = articleFor(built[0].text);
-    setArticle(shownArticle);
 
     // Don't keep writing while the hero is off screen.
     ScrollTrigger.create({

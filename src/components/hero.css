@@ -1,5 +1,5 @@
 /* ── Hero ──
-   "Aiden Kwen is a ______ / who sits at the intersection of…"
+   "Aiden Kwen is an AI-native / ______ / who sits at the intersection of…"
    A fill-in-the-blank sentence. The blank is handwritten, held, erased
    stroke by stroke and rewritten with the next word (motion/hero.js). */
 .hero {
@@ -16,14 +16,14 @@
   overflow: hidden;
 }
 
-/* "Aiden Kwen is a ______" always on one line: the type shrinks with the
-   window so the whole sentence (about 16.5em) fits. */
+/* "Aiden Kwen is an AI-native" always on one line (about 12em), with the blank
+   on a line of its own below it. */
 .hero__sentence {
   margin: 0;
   max-width: 100%;
   white-space: nowrap;
   font-family: var(--font-display);
-  font-size: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 18);
+  font-size: var(--hero-type);
   font-weight: var(--weight-title);
   -webkit-text-stroke: var(--title-thicken) currentColor;
   paint-order: stroke fill;
@@ -41,6 +41,14 @@
   width: 100%;
   max-width: var(--content-max);
   text-align: left;
+  /* As large as the width allows: the longest line ("the creative and the
+     technical.", about 13.5em) nearly fills it. On short windows it's what's
+     left after the nav, photo and links (360px), shared by the four lines, so
+     the links stay in view. */
+  --hero-type: min(
+    min(100vw - 2 * var(--page-gutter), var(--content-max)) / 14,
+    max(36px, (100svh - 360px) / 5.32)
+  );
 }
 
 /* Resume and LinkedIn, centered, as far below the sentence as the photo is
@@ -212,7 +220,7 @@
 .hero__rest {
   margin: 0;
   font-family: var(--font-display);
-  font-size: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 18);
+  font-size: var(--hero-type);
   font-weight: var(--weight-title);
   -webkit-text-stroke: var(--title-thicken) currentColor;
   paint-order: stroke fill;
@@ -253,16 +261,16 @@
   object-fit: cover;
 }
 
-/* The space the handwriting goes in. It has no text of its own, so its
-   bottom edge sits on the sentence's baseline, and so does the line.
+/* The space the handwriting goes in: about as tall as the other lines,
+   margins included, plus a little so its tails clear the line below.
    JS sets its width to fit the longest word; this is that width already, so
    nothing shifts when it does. */
 .hero__blank {
   position: relative;
-  display: inline-block;
+  display: block;
   width: 8.74em;
   height: 1em;
-  margin-left: 0.15em;
+  margin-block: 0.05em 0.37em; /* room for the handwriting's descenders */
 }
 
 /* Runs from the start of the blank to the right edge of the content column
@@ -282,7 +290,9 @@
    left-aligned, and placed by JS so its letters sit on the line. */
 .hero__word {
   position: absolute;
-  left: 0.12em;
+  left: 0.1em;
+  font-size: 1.2em; /* its width and height are in em (motion/hero.js) */
+  max-width: none; /* base.css would squeeze it to the blank's width */
   overflow: visible;
   color: var(--color-accent);
   visibility: hidden;
@@ -291,19 +301,6 @@
 .hero__word.is-current {
   visibility: visible;
 }
-
-/* Always holds "an". JS sets its width to fit "a" or "an" and eases
-   between them; the clip hides the "n" while there's no room for it, so it
-   slides out from behind the edge as the space opens. (clip-path rather
-   than overflow, which would knock the word off the baseline.) Starts at the
-   width of "a", for the first word. */
-.hero__article {
-  display: inline-block;
-  width: 0.56em;
-  text-align: left;
-  clip-path: inset(-0.5em 0 -0.5em 0);
-}
-
 
 /* Screen readers get the whole line at once instead of the animation. */
 .hero__sr {
@@ -480,6 +477,24 @@
   height: calc(100% - var(--space-md));
 }
 
+/* A clear button over "Buy", placed by the square the drawing is fitted into. */
+.motion--stash { container-type: size; }
+.card__press {
+  --side: min(100cqw - 2 * var(--inset-x), 100cqh - 2 * var(--inset-y));
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 0.33 * var(--side));
+  width: calc(0.36 * var(--side));
+  height: calc(0.2 * var(--side));
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+.card__press[data-playing] { cursor: default; }
+
 /* The slot machine sits high in its file; this centers it, with the lever
    clear of the tag. */
 .motion--slots .rive-canvas {
@@ -609,20 +624,13 @@
   }
 }
 
-/* Phones: the handwritten blank gets a line of its own, so the sentence
-   no longer has to fit "Aiden Kwen is a ______" on one line and the type
-   can be about twice as large. */
+/* Phones: "an AI-native" drops to the next line, so the type can be larger. */
 @media (max-width: 640px) {
-  .hero__sentence,
-  .hero__rest {
-    font-size: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 9);
-  }
-
-  .hero__blank {
-    display: block;
-    margin-left: 0;
-    margin-block: 0.1em 0.2em; /* room for the handwriting's descenders */
-  }
+  .hero__intro { --hero-type: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 9); }
+  .hero__kind { display: block; }
+  /* "product designer" only just fits at the size of the type around it */
+  .hero__word { font-size: 1em; }
+  .hero__blank { margin-bottom: 0.25em; }
 
   .hero__photo {
     width: 112px;
