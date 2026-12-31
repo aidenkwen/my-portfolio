@@ -1659,28 +1659,36 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   padding-inline: 18px;
   border-radius: var(--radius-full);
   background: var(--color-surface);
-  /* the tooltip's outline and shadow */
-  filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.3)) drop-shadow(0 2px 5px rgb(0 0 0 / 0.06));
+  /* the tooltip's outline and shadow, as a box-shadow: phones redraw a filter
+     on every frame of the fade, and it can jump */
+  box-shadow: 0 0 1px rgb(0 0 0 / 0.3), 0 2px 10px rgb(0 0 0 / 0.06);
   font-size: var(--text-sm);
-  color: var(--color-ink);
+  color: var(--color-accent);
   visibility: hidden;
   opacity: 0;
   transform: translateY(var(--space-sm));
+  will-change: opacity, transform;
+  /* Plain times, so it still fades when the phone asks for less motion */
   transition:
-    opacity var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out),
+    opacity 250ms ease-in-out,
+    transform 250ms ease-in-out,
     background-color var(--duration-fast) var(--ease-out),
-    visibility 0s linear var(--duration-base);
+    visibility 0s linear 250ms;
 }
 
 .cs-skip.is-shown {
   visibility: visible;
   opacity: 1;
   transform: none;
+  transition-duration: 450ms, 450ms, var(--duration-fast), 0s;
   transition-delay: 0s;
 }
 
 .cs-skip:active { background: var(--color-surface-sunken); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-skip { transform: none; }
+}
 
 @media (max-width: 900px) {
   .cs-skip { display: inline-flex; }
