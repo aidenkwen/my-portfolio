@@ -128,6 +128,18 @@
   .hero__link:is(:hover, :focus-visible) .hero__solid { clip-path: inset(0); }
 }
 
+/* Phones and tablets have no hover, so they start with everything it reveals:
+   the arrows, the written resume and the solid logo. The arrow takes up room
+   here, which keeps the links centered. */
+@media (hover: none) {
+  .hero__arrow {
+    position: static;
+    margin-left: calc(var(--arrow-gap) - var(--space-sm));
+  }
+  .hero__arrow svg { transform: none; }
+  .hero__solid { clip-path: none; }
+}
+
 .hero__link:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
