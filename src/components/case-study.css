@@ -1822,6 +1822,7 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   text-align: center;
 }
 .cs-drop p { text-wrap: balance; }
+.cs-drop + .cs-drop { margin-top: calc(var(--space-lg) + var(--space-md)); }
 .cs-drop__time {
   display: block;
   margin-bottom: var(--space-xs);
