@@ -34,6 +34,9 @@ function resizeCanvas(canvas) {
 }
 
 function loadRive(canvas, src) {
+  const card = canvas.closest('.card');
+  // A button over part of the drawing (Stash's "Buy") that plays it when pressed
+  const press = card?.querySelector('.card__press');
   const fit = coverFiles.has(src) ? Fit.Cover : Fit.Contain;
 
   resizeCanvas(canvas);
@@ -47,13 +50,23 @@ function loadRive(canvas, src) {
     // a card wouldn't scroll the page (hard to scroll past on phones, where
     // the cards fill the screen). Taps still reach the animation.
     isTouchScrollEnabled: true,
+    shouldDisableRiveListeners: Boolean(press),
     layout: new Layout({ fit, alignment: src === 'boxes.riv' ? Alignment.BottomCenter : Alignment.Center }),
     onLoad: () => {
       rive.resizeDrawingSurfaceToCanvas();
-      // Files with a "hover" input (Stash) react to the pointer over their card
       const hover = rive.stateMachineInputs('State Machine 1')?.find((i) => i.name === 'hover');
-      const card = canvas.closest('.card');
-      if (hover && card) {
+      if (!hover || !card) return;
+      if (press) {
+        // On fills the jar, off empties it again and brings "Buy" back
+        press.addEventListener('click', () => {
+          if (press.dataset.playing) return;
+          press.dataset.playing = 'true';
+          hover.value = true;
+          setTimeout(() => { hover.value = false; }, 6000);
+          setTimeout(() => { delete press.dataset.playing; }, 7200);
+        });
+      } else {
+        // Other files with a "hover" input react to the pointer over their card
         card.addEventListener('mouseenter', () => { hover.value = true; });
         card.addEventListener('mouseleave', () => { hover.value = false; });
       }
