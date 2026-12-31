@@ -1,5 +1,5 @@
 /* ── Hero ──
-   "Aiden Kwen is an AI-native / ______ / who sits at the intersection of…"
+   "Aiden Kwen is a / ______ / who sits at the intersection of…"
    A fill-in-the-blank sentence. The blank is handwritten, held, erased
    stroke by stroke and rewritten with the next word (motion/hero.js). */
 .hero {
@@ -16,8 +16,8 @@
   overflow: hidden;
 }
 
-/* "Aiden Kwen is an AI-native" always on one line (about 12em), with the blank
-   on a line of its own below it. */
+/* "Aiden Kwen is a" always on one line, with the blank on a line of its own
+   below it. */
 .hero__sentence {
   margin: 0;
   max-width: 100%;
@@ -31,6 +31,16 @@
   letter-spacing: calc(var(--tracking-heading) + var(--title-thicken) / 2);
   color: var(--color-ink);
 }
+
+/* Makes "a" into "an" before a vowel (motion/hero.js). Nothing follows it on the
+   line, so nothing moves. The letter stays still while a mask uncovers it from
+   left to right, and covers it again the same way back. */
+.hero__n {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--duration-slower) var(--ease-out);
+}
+.hero__n.is-shown { clip-path: inset(0 -0.1em 0 0); } /* room for the thickened edge */
 
 /* Stacks the photo, sentence and links; the sentence is left-aligned. As wide as the sentence, so
    the line under the handwriting stops where the text does, and in the middle
@@ -653,7 +663,7 @@
   }
 }
 
-/* Phones: "an AI-native" drops to the next line, so the type can be larger. */
+/* Phones: the type is as large as the handwriting allows. */
 @media (max-width: 640px) {
   .hero__intro {
     --hero-photo: 112px;
@@ -661,7 +671,6 @@
     --hero-type: min(var(--text-display), var(--hero-column) / 9);
   }
   .hero__photo-wrap { align-self: flex-start; }
-  .hero__kind { display: block; }
   /* "product designer" only just fits at the size of the type around it */
   .hero__word { font-size: 1em; }
   .hero__blank { margin-bottom: 0.25em; }
