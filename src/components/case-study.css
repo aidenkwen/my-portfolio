@@ -1846,6 +1846,7 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 .cs-clips + .cs-features,
 .cs-visual + .cs-features,
 .cs-section > .cs-features + p { margin-top: calc(var(--space-lg) + var(--space-md)); }
+.cs-section > .cs-clips + p { margin-top: var(--space-lg); }
 
 /* The time it took, and the time it takes now, either side of an arrow */
 .cs-drop {
