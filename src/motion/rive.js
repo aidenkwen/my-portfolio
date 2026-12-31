@@ -23,7 +23,7 @@ export function initRive() {
   });
 }
 
-const coverFiles = new Set(['typing.riv', 'legos.riv']);
+const coverFiles = new Set(['typing.riv', 'legos.riv', 'wallet.riv', 'iceberg.riv', 'airplane.riv']);
 
 function resizeCanvas(canvas) {
   const dpr = window.devicePixelRatio || 1;

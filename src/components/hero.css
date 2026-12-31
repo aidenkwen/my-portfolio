@@ -360,27 +360,54 @@
 .section__inner--grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: 220px 220px 220px;
+  grid-template-rows: 220px 220px auto auto 220px;
   gap: var(--space-sm);
 }
 
-/* Laptop with a 2×2 block beside it (eureka and Stash over typing and Legos),
-   then batman, ping-pong and Joker along the bottom. Phones use a simpler grid. */
-@media (min-width: 769px) {
+/* Laptop beside two tall pieces, then the wallet, about square so its edges
+   show, with eureka and its iceberg next to each other. Batman, the Joker and
+   ping-pong go together along the bottom. Phones are one column. */
+@media (min-width: 1025px) {
   .section__inner--grid {
     grid-template-areas:
-      "L L L L L L E E E S S S"
       "L L L L L L T T T G G G"
-      "B B B B M M M M J J J J";
+      "L L L L L L T T T G G G"
+      "W W W W W E E E I I I I"
+      "W W W W W A A A S S S S"
+      "B B B B J J J J M M M M";
   }
-  .section__inner--grid > :nth-child(1) { grid-area: L; }
-  .section__inner--grid > :nth-child(2) { grid-area: E; }
-  .section__inner--grid > :nth-child(3) { grid-area: T; }
-  .section__inner--grid > :nth-child(4) { grid-area: G; }
-  .section__inner--grid > :nth-child(5) { grid-area: S; }
-  .section__inner--grid > :nth-child(6) { grid-area: B; }
-  .section__inner--grid > :nth-child(7) { grid-area: M; }
-  .section__inner--grid > :nth-child(8) { grid-area: J; }
+}
+
+/* Tablets: the same neighbors, two to a row, so nothing gets too narrow. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .section__inner--grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      "L L L L L L"
+      "E E E I I I"
+      "T T T G G G"
+      "W W W A A A"
+      "W W W S S S"
+      "B B J J M M";
+  }
+  .motion--laptop { aspect-ratio: 16 / 10; }
+  .motion--typing, .motion--legos { aspect-ratio: 4 / 3; }
+  .motion--wallet, .motion--batman, .motion--joker, .motion--pingpong { aspect-ratio: 1; }
+}
+
+@media (min-width: 601px) {
+  .motion--laptop { grid-area: L; }
+  .motion--typing { grid-area: T; }
+  .motion--legos { grid-area: G; }
+  .motion--wallet { grid-area: W; }
+  .motion--eureka { grid-area: E; }
+  .motion--iceberg { grid-area: I; }
+  .motion--airplane { grid-area: A; }
+  .motion--stash { grid-area: S; }
+  .motion--batman { grid-area: B; }
+  .motion--joker { grid-area: J; }
+  .motion--pingpong { grid-area: M; }
 }
 
 /* ── Cards ── */
@@ -424,10 +451,20 @@
   box-shadow: none;
 }
 
-/* Typing and Legos: edge-to-edge */
-.section__inner--grid > :nth-child(3).card--rive,
-.section__inner--grid > :nth-child(4).card--rive {
-  padding: 0;
+/* The iceberg keeps its own shape, so its corner arrows are never cut off,
+   and sets the height of its row. */
+.motion--iceberg { aspect-ratio: 5 / 3; }
+@media (min-width: 1025px) { .motion--stash { aspect-ratio: 5 / 3; } }
+
+/* The canvas fills its card without having a say in the card's size. */
+.card--rive { --inset-y: var(--space-md); --inset-x: var(--space-lg); min-width: 0; min-height: 0; }
+/* Pieces with their own background: edge-to-edge */
+.card--rive:is(.motion--typing, .motion--legos, .motion--wallet, .motion--iceberg, .motion--airplane) { --inset-y: 0px; --inset-x: 0px; }
+.card--rive .rive-canvas {
+  position: absolute;
+  inset: var(--inset-y) var(--inset-x);
+  width: calc(100% - 2 * var(--inset-x));
+  height: calc(100% - 2 * var(--inset-y));
 }
 
 .rive-canvas {
@@ -528,10 +565,6 @@
 
 /* Tablet */
 @media (max-width: 1024px) {
-  .section__inner--grid {
-    grid-template-rows: 180px 180px 180px;
-  }
-
   .card {
     padding: var(--space-lg) var(--space-md);
   }
@@ -554,23 +587,6 @@
   .section__inner--thirds {
     flex-direction: column;
   }
-
-  .section__inner--grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: none;
-    grid-auto-rows: 180px;
-  }
-
-  .section__inner--grid > * {
-    grid-column: span 1 !important;
-    grid-row: span 1 !important;
-  }
-
-  .section__inner--grid > :nth-child(1) {
-    grid-column: span 2 !important;
-    grid-row: span 2 !important;
-  }
-
 }
 
 /* Phones: the handwritten blank gets a line of its own, so the sentence
@@ -594,29 +610,25 @@
   }
 }
 
-/* Small mobile */
-@media (max-width: 480px) {
+/* One column of animations */
+@media (max-width: 600px) {
+  /* Rows size to their cards: every piece is square except eureka, which is a
+     180px strip, and the wide iceberg and airplane. */
   .section__inner--grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
-
-  .section__inner--grid > :nth-child(1) {
-    grid-column: span 1 !important;
-    grid-row: span 1 !important;
-  }
-
-  /* Rows size to their cards: every piece is square except eureka, which
-     keeps the 180px strip. */
-  .section__inner--grid { grid-auto-rows: auto; }
-  .section__inner--grid > .card {
-    height: auto;
-    aspect-ratio: 1;
-  }
-  .section__inner--grid > :nth-child(2) {
+  .section__inner--grid > .card { aspect-ratio: 1; }
+  .section__inner--grid > .motion--eureka {
     height: 180px;
     aspect-ratio: auto;
   }
+  .section__inner--grid > :is(.motion--iceberg, .motion--airplane) { aspect-ratio: 5 / 3; }
+  .card--rive { --inset-x: var(--space-md); }
+}
 
+/* Small mobile */
+@media (max-width: 480px) {
   .card {
     padding: var(--space-md);
   }
@@ -648,6 +660,9 @@
 }
 
 .card__tag svg { flex: none; }
+
+/* Clear of the iceberg's own arrow, top right. */
+.card__tag--left { right: auto; left: var(--space-md); }
 
 /* Dims, rather than hides, while the card is hovered, so it's out of the way of
    the animation or recording. */
