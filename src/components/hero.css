@@ -5,11 +5,14 @@
 .hero {
   min-height: 100svh;
   display: grid;
-  /* In the middle of the screen, but always with the same room as other
-     sections before the next one. */
-  grid-template-rows: 1fr auto minmax(calc(var(--space-xl) + var(--space-lg)), 1fr);
+  /* The middle of the whole window. The padding only keeps it clear of the nav
+     on very short ones. */
+  align-content: center;
   justify-items: center;
   padding: var(--nav-height) var(--page-gutter);
+  /* The shorter the window, the less room is left under the links, so this
+     makes up the rest before the next section. */
+  margin-bottom: max(0px, 420px - 50svh);
   overflow: hidden;
 }
 
@@ -32,7 +35,6 @@
 /* Stacks the two lines of the sentence, left-aligned to the same edge as
    the sections below. */
 .hero__intro {
-  grid-row: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
