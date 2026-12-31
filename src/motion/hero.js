@@ -37,6 +37,7 @@ const LIFT_JOINED = 2;        // strokes closer than this are treated as joined
 const SPACE_PAUSE = 0.12;     // seconds for a space between words
 const RETURN_WRITE = 0.6;     // seconds after arriving from another page that writing starts
 const HOLD = 0.75;            // seconds a written word stays up
+const ARTICLE = 0.45;         // seconds for "a" to become "an" and back (--duration-slower in hero.css)
 const ERASE = 0.8;            // seconds to erase a word (both passes)
 const ERASE_STROKE = 0.2;     // eraser stroke width, as a share of the word's height
 const BLANK_EXTRA = 0.25;     // em of line beyond the word
@@ -385,15 +386,16 @@ function initHandwriting() {
     let index = 0;
     // "a product designer" but "an illustrator": the n comes and goes with the word.
     const n = document.querySelector('.hero__n');
-    const showWord = (word) => {
-      built.forEach((w) => w.svg.classList.toggle('is-current', w === word));
-      if (word) n?.classList.toggle('is-shown', /^[aeiou]/i.test(word.text));
-    };
+    const takesAn = (word) => /^[aeiou]/i.test(word.text);
+    const setArticle = (word) => n?.classList.toggle('is-shown', takesAn(word));
+    const showWord = (word) => built.forEach((w) => w.svg.classList.toggle('is-current', w === word));
+    setArticle(built[0]);
 
     // Reduced motion: no writing, the words simply take turns.
     if (reducedMotion) {
       built.forEach((w) => gsap.set(w.paths, { opacity: 1, strokeDashoffset: 0 }));
       const step = () => {
+        setArticle(built[index]);
         showWord(built[index]);
         index = (index + 1) % built.length;
       };
@@ -412,8 +414,9 @@ function initHandwriting() {
         .add(writeWord(word))
         .to({}, { duration: HOLD })
         .add(eraseWord(word))
-        .call(() => showWord(null))
-        .to({}, { duration: 0.2 });
+        // While the blank is empty: on desktop the n moves the start of the line.
+        .call(() => { showWord(null); setArticle(built[index]); })
+        .to({}, { duration: takesAn(built[index]) === takesAn(word) ? 0.2 : ARTICLE });
     }
 
     // Don't keep writing while the hero is off screen.
