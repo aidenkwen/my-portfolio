@@ -364,17 +364,18 @@
   gap: var(--space-sm);
 }
 
-/* Laptop beside two tall pieces, then the wallet, about square so its edges
-   show, with eureka and its iceberg next to each other. Batman, the Joker and
-   ping-pong go together along the bottom. Phones are one column. */
+/* Laptop beside typing, Stash and Legos, then the wallet, about square so its
+   edges show, with the four eureka pieces in a block. Batman, the Joker,
+   ping-pong and the slot machine go together along the bottom. Phones are one
+   column. */
 @media (min-width: 1025px) {
   .section__inner--grid {
     grid-template-areas:
-      "L L L L L L T T T G G G"
+      "L L L L L L T T T S S S"
       "L L L L L L T T T G G G"
       "W W W W W E E E I I I I"
-      "W W W W W A A A S S S S"
-      "B B B B J J J J M M M M";
+      "W W W W W X X X A A A A"
+      "B B B J J J M M M C C C";
   }
 }
 
@@ -386,14 +387,16 @@
     grid-template-areas:
       "L L L L L L"
       "E E E I I I"
+      "X X X A A A"
       "T T T G G G"
-      "W W W A A A"
       "W W W S S S"
-      "B B J J M M";
+      "B B B J J J"
+      "M M M C C C";
   }
   .motion--laptop { aspect-ratio: 16 / 10; }
   .motion--typing, .motion--legos { aspect-ratio: 4 / 3; }
-  .motion--wallet, .motion--batman, .motion--joker, .motion--pingpong { aspect-ratio: 1; }
+  .motion--boxes, .motion--batman, .motion--slots { aspect-ratio: 5 / 3; }
+  .motion--wallet { aspect-ratio: 1; }
 }
 
 @media (min-width: 601px) {
@@ -404,10 +407,12 @@
   .motion--eureka { grid-area: E; }
   .motion--iceberg { grid-area: I; }
   .motion--airplane { grid-area: A; }
+  .motion--boxes { grid-area: X; }
   .motion--stash { grid-area: S; }
   .motion--batman { grid-area: B; }
   .motion--joker { grid-area: J; }
   .motion--pingpong { grid-area: M; }
+  .motion--slots { grid-area: C; }
 }
 
 /* ── Cards ── */
@@ -454,7 +459,7 @@
 /* The iceberg keeps its own shape, so its corner arrows are never cut off,
    and sets the height of its row. */
 .motion--iceberg { aspect-ratio: 5 / 3; }
-@media (min-width: 1025px) { .motion--stash { aspect-ratio: 5 / 3; } }
+@media (min-width: 1025px) { .motion--airplane { aspect-ratio: 5 / 3; } }
 
 /* The canvas fills its card without having a say in the card's size. */
 .card--rive { --inset-y: var(--space-md); --inset-x: var(--space-lg); min-width: 0; min-height: 0; }
@@ -465,6 +470,21 @@
   inset: var(--inset-y) var(--inset-x);
   width: calc(100% - 2 * var(--inset-x));
   height: calc(100% - 2 * var(--inset-y));
+}
+
+/* The box stands on the bottom edge of its card, on the light blue of the
+   Stash case study so the white pieces in it show. */
+.card.motion--boxes { background: var(--color-accent-soft); }
+.motion--boxes .rive-canvas {
+  inset: var(--space-md) var(--inset-x) 0;
+  height: calc(100% - var(--space-md));
+}
+
+/* The slot machine sits high in its file; this centers it, with the lever
+   clear of the tag. */
+.motion--slots .rive-canvas {
+  inset: calc(var(--space-lg) + var(--space-sm)) var(--inset-x) 0;
+  height: calc(100% - var(--space-lg) - var(--space-sm));
 }
 
 .rive-canvas {
