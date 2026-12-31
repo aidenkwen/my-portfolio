@@ -978,6 +978,11 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   .cs-clips { grid-template-columns: 1fr; gap: var(--space-lg); }
 }
 
+/* The spreadsheet beside the floor plan. Columns follow each picture's shape, so both are the same height. */
+@media (min-width: 601px) {
+  .cs-clips--sources { grid-template-columns: 1.466fr 0.821fr; }
+}
+
 /* Phone recordings: three across, stacked on small screens. */
 .cs-clips--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
