@@ -1738,9 +1738,10 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 .cs-feeling.is-armed .cs-feeling__step:not(.is-regular) .cs-feeling__dot { fill: var(--color-bg); stroke: var(--line); }
 .cs-feeling.is-armed .is-regular:not(.is-stash) .cs-feeling__dot { fill: var(--gray-500); stroke: var(--gray-500); }
 .cs-feeling.is-armed .cs-feeling__ending { opacity: 0; transition: opacity 0.5s ease; }
-.cs-feeling.is-armed.is-regular-done .cs-feeling__ending:not([data-end='stash']),
-.cs-feeling.is-armed.is-stash-done .cs-feeling__ending { opacity: 1; }
-.cs-feeling.is-armed.is-regular-done [data-end='package'] { transition-delay: 0.3s; }
+.cs-feeling.is-armed.is-regular-done [data-end='regular'],
+.cs-feeling.is-armed.is-stash-done [data-end='stash'],
+.cs-feeling.is-armed [data-end='package'].is-regular, /* as its line gets there */
+.cs-feeling.is-armed [data-end='goal'].is-stash { opacity: 1; }
 
 /* ── Pictures that do the explaining: straight on the page, no box ──
    All of them share these: text one step under the body (14px, like the clip
