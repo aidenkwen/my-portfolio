@@ -1,5 +1,6 @@
 /* ── Hero ──
-   "Aiden Kwen is a / ______ / who sits at the intersection of…"
+   "Aiden is a ______ / who sits at the intersection of…"; on phones the
+   blank has a line of its own.
    A fill-in-the-blank sentence. The blank is handwritten, held, erased
    stroke by stroke and rewritten with the next word (motion/hero.js). */
 .hero {
@@ -16,8 +17,7 @@
   overflow: hidden;
 }
 
-/* "Aiden Kwen is a" always on one line, with the blank on a line of its own
-   below it. */
+/* Always on one line; on phones the blank is on a line of its own below it. */
 .hero__sentence {
   margin: 0;
   max-width: 100%;
@@ -32,15 +32,22 @@
   color: var(--color-ink);
 }
 
-/* Makes "a" into "an" before a vowel (motion/hero.js). Nothing follows it on the
-   line, so nothing moves. The letter stays still while a mask uncovers it from
-   left to right, and covers it again the same way back. */
+/* Makes "a" into "an" before a vowel (motion/hero.js). The letter stays still
+   while a mask uncovers it from left to right, and covers it again the same way
+   back. Its room opens and closes with it, so what follows is never spaced
+   from a letter that isn't there. */
 .hero__n {
-  display: inline-block;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--duration-slower) var(--ease-out);
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  clip-path: inset(0);
+  transition: grid-template-columns var(--duration-slower) var(--ease-out),
+    clip-path var(--duration-slower) var(--ease-out);
 }
-.hero__n.is-shown { clip-path: inset(0 -0.1em 0 0); } /* room for the thickened edge */
+.hero__n > span { min-width: 0; }
+.hero__n.is-shown {
+  grid-template-columns: 1fr;
+  clip-path: inset(0 -0.1em 0 0); /* room for the thickened edge */
+}
 
 /* Stacks the photo, sentence and links; the sentence is left-aligned. As wide as the sentence, so
    the line under the handwriting stops where the text does, and in the middle
@@ -661,6 +668,35 @@
   .section__inner--thirds {
     flex-direction: column;
   }
+}
+
+/* Wider screens: the blank finishes the first line, and its line runs to the
+   right edge. "Aiden is a product designer" and "the creative and the
+   technical." are both about 13.5em, so at this size the underline and the
+   text under it end together. Any larger and the last line would wrap. */
+@media (min-width: 641px) {
+  .hero__intro {
+    /* Three lines, 4.1em tall with room for the handwriting's descenders */
+    --hero-fit: max(491px, (100svh - 184px - var(--hero-photo)) / 4.1 * 13.6);
+    /* 100vw counts the scrollbar, so leave room for one where the window sets the width */
+    --hero-type: calc(min(var(--hero-width), 100vw - 2 * var(--page-gutter) - 16px) / 13.6);
+  }
+  .hero__sentence {
+    display: flex;
+    align-items: baseline;
+    column-gap: 0.25em;
+    width: 100%;
+    padding-bottom: 0.2em; /* inside the intro's mask, so descenders aren't cropped */
+  }
+  .hero__blank {
+    flex: 1 1 0;
+    min-width: 0;
+    top: 0.1em; /* the letters sit this far above its bottom (LINE_GAP): back onto the baseline */
+    height: 0.8em;
+    margin: 0;
+  }
+  .hero__blank-line { right: 0 !important; } /* the blank already reaches the edge; JS has nothing to add */
+  .hero__word { font-size: 1.05em; }
 }
 
 /* Phones: the type is as large as the handwriting allows. */
