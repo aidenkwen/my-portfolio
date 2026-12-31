@@ -5,11 +5,11 @@
 .hero {
   min-height: 100svh;
   display: grid;
-  /* The middle of the whole window. The padding only keeps it clear of the nav
-     on very short ones. */
+  /* The middle of the window, below the nav */
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
-  padding: var(--nav-height) var(--page-gutter);
+  padding: var(--nav-height) var(--page-gutter) var(--space-md);
   /* The shorter the window, the less room is left under the links, so this
      makes up the rest before the next section. */
   margin-bottom: max(0px, 420px - 50svh);
@@ -32,23 +32,39 @@
   color: var(--color-ink);
 }
 
-/* Stacks the two lines of the sentence, left-aligned to the same edge as
-   the sections below. */
+/* Stacks the photo and the sentence, left-aligned. As wide as the sentence, so
+   the line under the handwriting stops where the text does, and in the middle
+   of the page. */
 .hero__intro {
+  /* The whole column the sections below use */
+  --hero-column: min(100vw - 2 * var(--page-gutter), var(--content-max));
+  /* Smaller on short windows, to leave more of the height for the sentence */
+  --hero-photo: clamp(96px, 16svh, 144px);
+  /* The widest the sentence can be and still leave the links in view. Its four
+     lines are 5.32em tall and share what's left after the nav, photo, links and
+     gaps (184px); its longest line ("the creative and the technical.") is just
+     under 13.65em wide. */
+  --hero-fit: max(491px, (100svh - 184px - var(--hero-photo)) / 5.32 * 13.65);
+  --hero-width: min(var(--hero-column), var(--hero-fit));
+  /* 100vw counts the scrollbar, so leave room for one */
+  --hero-type: calc((var(--hero-width) - 16px) / 13.65);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: 100%;
-  max-width: var(--content-max);
+  width: var(--hero-width);
+  max-width: 100%;
   text-align: left;
-  /* As large as the width allows: the longest line ("the creative and the
-     technical.", about 13.5em) nearly fills it. On short windows it's what's
-     left after the nav, photo and links (360px), shared by the four lines, so
-     the links stay in view. */
-  --hero-type: min(
-    min(100vw - 2 * var(--page-gutter), var(--content-max)) / 14,
-    max(36px, (100svh - 360px) / 5.32)
-  );
+}
+
+/* Rounded down to an even number of the twelve columns, so that in the middle
+   both its edges are on the grid. */
+@supports (width: round(down, 10px, 3px)) {
+  .hero__intro {
+    --hero-width: min(
+      var(--hero-column),
+      max(491px, round(down, var(--hero-fit) + var(--space-sm), (var(--hero-column) + var(--space-sm)) / 6) - var(--space-sm))
+    );
+  }
 }
 
 /* Resume and LinkedIn, centered, as far below the sentence as the photo is
@@ -241,8 +257,8 @@
   position: relative;
   z-index: calc(var(--z-nav) + 1);
   display: block;
-  width: 144px;
-  height: 144px;
+  width: var(--hero-photo);
+  height: var(--hero-photo);
   border-radius: var(--radius-full);
   overflow: hidden;
   transform-origin: top left;
@@ -273,8 +289,8 @@
   margin-block: 0.05em 0.37em; /* room for the handwriting's descenders */
 }
 
-/* Runs from the start of the blank to the right edge of the content column
-   (inside the page padding): JS sets `right` to reach it. */
+/* Runs from the start of the blank to the right edge of the sentence:
+   JS sets `right` to reach it. */
 .hero__blank-line {
   position: absolute;
   left: 0;
@@ -626,16 +642,15 @@
 
 /* Phones: "an AI-native" drops to the next line, so the type can be larger. */
 @media (max-width: 640px) {
-  .hero__intro { --hero-type: min(var(--text-display), (100vw - 2 * var(--page-gutter)) / 9); }
+  .hero__intro {
+    --hero-photo: 112px;
+    --hero-width: var(--hero-column);
+    --hero-type: min(var(--text-display), var(--hero-column) / 9);
+  }
   .hero__kind { display: block; }
   /* "product designer" only just fits at the size of the type around it */
   .hero__word { font-size: 1em; }
   .hero__blank { margin-bottom: 0.25em; }
-
-  .hero__photo {
-    width: 112px;
-    height: 112px;
-  }
 }
 
 /* One column of animations */
