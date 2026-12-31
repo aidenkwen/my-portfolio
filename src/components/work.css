@@ -88,6 +88,11 @@
   border-top: var(--stroke-hairline) solid var(--color-border);
 }
 
+/* The three others, side by side; on phones the grid above stacks them */
+@media (min-width: 769px) {
+  .keep-reading .work-grid.work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .keep-reading__heading {
   margin-bottom: var(--space-lg);
   font-family: var(--font-display);
