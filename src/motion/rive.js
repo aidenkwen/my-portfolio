@@ -16,7 +16,8 @@ export function initRive() {
           }
         });
       },
-      { rootMargin: '200px' }
+      // The box fills up once, so it waits until it can be seen
+      src === 'boxes.riv' ? { threshold: 0.6 } : { rootMargin: '200px' }
     );
 
     observer.observe(canvas);
@@ -46,7 +47,7 @@ function loadRive(canvas, src) {
     // a card wouldn't scroll the page (hard to scroll past on phones, where
     // the cards fill the screen). Taps still reach the animation.
     isTouchScrollEnabled: true,
-    layout: new Layout({ fit, alignment: Alignment.Center }),
+    layout: new Layout({ fit, alignment: src === 'boxes.riv' ? Alignment.BottomCenter : Alignment.Center }),
     onLoad: () => {
       rive.resizeDrawingSurfaceToCanvas();
       // Files with a "hover" input (Stash) react to the pointer over their card
