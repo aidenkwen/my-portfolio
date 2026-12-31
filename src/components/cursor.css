@@ -31,7 +31,10 @@ html.has-cursor [contenteditable='true'] {
   height: 20px;
   border-radius: var(--radius-full);
   background: var(--color-accent);
+  transition: background-color 0.25s ease;
 }
+/* Over the teal circle in the nav, where teal on teal would disappear */
+.cursor.is-dark { background: var(--teal-900); }
 
 /* Revealed and hidden with a clip-path wipe (motion/cursor.js). */
 .cursor-label {

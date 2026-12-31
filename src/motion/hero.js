@@ -52,14 +52,17 @@ export function initHeroAnimation() {
 //
 // The photo above the headline rises and shrinks with the scroll until it
 // sits exactly on the nav's photo, by the time it would have scrolled up
-// level with it. Then it's hidden and the nav's photo shown in its place;
+// level with it. On the way the drawing fades, leaving the plain teal circle
+// the nav has. Then it's hidden and the nav's circle shown in its place;
 // scrolling back up reverses it. With reduced motion, both simply stay put.
+const DRAWING_FADE = [0.2, 0.85]; // the share of the way over which it fades
 let dockDistance = 0; // px of scroll until it's in the nav; 0 if it doesn't move
 
 function initPhotoDock() {
   const photo = document.querySelector('.hero__photo');
   const navHome = document.querySelector('.nav-bar__home');
   if (!photo || !navHome) return;
+  const drawing = photo.querySelector('img');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let from = null; // the photo's own place on the page, untransformed
@@ -131,6 +134,12 @@ function initPhotoDock() {
       animations = [
         photo.animate(frames, { timeline, fill: 'both' }),
         navHome.animate(handover, { timeline, fill: 'both' }),
+        drawing.animate([
+          { offset: 0, opacity: 1 },
+          { offset: DRAWING_FADE[0] * end, opacity: 1 },
+          { offset: DRAWING_FADE[1] * end, opacity: 0 },
+          { offset: 1, opacity: 0 },
+        ], { timeline, fill: 'both' }),
       ];
     }
 
@@ -160,6 +169,8 @@ function initPhotoDock() {
   function update() {
     if (!from) measure();
     photo.style.transform = transformAt(window.scrollY);
+    const [start, end] = DRAWING_FADE;
+    drawing.style.opacity = 1 - Math.min(1, Math.max(0, (window.scrollY / distance - start) / (end - start)));
     const docked = window.scrollY >= distance;
     photo.style.visibility = docked ? 'hidden' : '';
     navHome.style.opacity = docked ? '' : '0';
