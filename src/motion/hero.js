@@ -383,7 +383,12 @@ function initHandwriting() {
     fitLine();
 
     let index = 0;
-    const showWord = (word) => built.forEach((w) => w.svg.classList.toggle('is-current', w === word));
+    // "a product designer" but "an illustrator": the n comes and goes with the word.
+    const n = document.querySelector('.hero__n');
+    const showWord = (word) => {
+      built.forEach((w) => w.svg.classList.toggle('is-current', w === word));
+      if (word) n?.classList.toggle('is-shown', /^[aeiou]/i.test(word.text));
+    };
 
     // Reduced motion: no writing, the words simply take turns.
     if (reducedMotion) {
