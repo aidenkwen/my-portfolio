@@ -4,9 +4,11 @@
    stroke by stroke and rewritten with the next word (motion/hero.js). */
 .hero {
   min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  /* In the middle of the screen, but always with the same room as other
+     sections before the next one. */
+  grid-template-rows: 1fr auto minmax(calc(var(--space-xl) + var(--space-lg)), 1fr);
+  justify-items: center;
   padding: var(--nav-height) var(--page-gutter);
   overflow: hidden;
 }
@@ -30,12 +32,106 @@
 /* Stacks the two lines of the sentence, left-aligned to the same edge as
    the sections below. */
 .hero__intro {
+  grid-row: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
   max-width: var(--content-max);
   text-align: left;
+}
+
+/* Resume and LinkedIn, centered, as far below the sentence as the photo is
+   above it. */
+.hero__links {
+  align-self: center;
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: calc(var(--space-lg) - var(--space-sm)); /* less the links' own padding */
+}
+
+.hero__link {
+  --arrow: 16px;
+  --arrow-gap: var(--space-xs);
+  display: block;
+  padding-block: var(--space-sm); /* easier to tap */
+  font-size: 18px;
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color var(--duration-slower) var(--ease-out);
+}
+
+.hero__link svg { flex: none; }
+
+/* What moves on hover is inside the link, so the link itself stays put under
+   the mouse and the other one isn't pushed. */
+.hero__link-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+
+/* An arrow waits below and to the left of its mask, and slides up into it. */
+.hero__arrow {
+  position: absolute;
+  left: calc(100% + var(--arrow-gap));
+  width: var(--arrow);
+  height: var(--arrow);
+  overflow: hidden;
+}
+
+.hero__arrow svg {
+  display: block;
+  transform: translate(-100%, 100%);
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+
+@media (hover: hover) {
+  /* Left by half the room the arrow takes, so the whole stays centered. */
+  .hero__link:is(:hover, :focus-visible) .hero__link-inner {
+    transform: translateX(calc((var(--arrow) + var(--arrow-gap)) / -2));
+  }
+  .hero__link:is(:hover, :focus-visible) .hero__arrow svg { transform: none; }
+}
+
+.hero__link:hover { color: var(--color-accent); }
+
+/* The resume starts as a blank page. On hover its lines write themselves in,
+   one after the other, like the handwriting in the sentence above, and
+   unwrite the same way back. Touch screens always show the lines. */
+@media (hover: hover) {
+  .hero__stroke {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.2; /* past the end, so the round cap doesn't show */
+    transition: stroke-dashoffset var(--duration-slower) var(--ease-out);
+  }
+  .hero__link:is(:hover, :focus-visible) .hero__stroke { stroke-dashoffset: 0; }
+  .hero__link:is(:hover, :focus-visible) .hero__stroke:last-child,
+  .hero__link:not(:hover, :focus-visible) .hero__stroke:not(:last-child) {
+    transition-delay: calc(var(--duration-slower) / 4);
+  }
+}
+
+/* LinkedIn's box fills from the bottom into the solid logo. The fill is a
+   second copy with the letters cut out in the page color, uncovered upwards,
+   so the "in" stays readable all the way. */
+.hero__solid {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--duration-slower) var(--ease-out);
+}
+.hero__solid path { stroke: var(--color-bg); }
+@media (hover: hover) {
+  .hero__link:is(:hover, :focus-visible) .hero__solid { clip-path: inset(0); }
+}
+
+.hero__link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-xs);
 }
 
 /* The rest of the sentence, in the same type and line height as the first
@@ -269,18 +365,18 @@
 }
 
 /* ── About ── */
+/* The bio, then the resume on the left half of the 12-column grid with what
+   I'm currently into across from it. One column on smaller screens. */
 .about {
-  align-items: center;
-  gap: var(--space-xl);
-}
-
-.about__row {
   display: grid;
-  grid-template-columns: 8fr 4fr;
-  gap: var(--space-lg);
-  width: 100%;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-sm);
   align-items: start;
 }
+
+.about__row { grid-column: 1 / 9; }
+.about > .resume { grid-column: 1 / 7; }
+.about > .now { grid-column: 8 / -1; grid-row: 2; }
 
 .about__bio {
   font-size: var(--text-base);
@@ -310,7 +406,7 @@
 
 .resume__row {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr)); /* the left half of the 12 */
   column-gap: var(--space-sm);
   font-size: var(--text-base);
   line-height: 1.5;
@@ -337,6 +433,25 @@
   grid-column: 3 / -1;
 }
 
+/* ── Currently ──
+   Same type and spacing as the resume, so the rows line up across. */
+.now {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.now__row {
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.now__label { color: var(--color-ink); }
+.now__verb { color: var(--color-accent); }
+.now__value { color: var(--color-ink-muted); }
+
 /* ── Responsive ── */
 
 /* Tablet */
@@ -349,10 +464,14 @@
     padding: var(--space-lg) var(--space-md);
   }
 
-  .about__row {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-  }
+  .about__row,
+  .about > .resume,
+  .about > .now { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* Full width from here down, so the resume goes back to all 12 columns. */
+@media (max-width: 1024px) {
+  .resume__row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 }
 
 /* Mobile */
