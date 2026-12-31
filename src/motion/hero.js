@@ -58,10 +58,12 @@ export function initHeroAnimation() {
 // the nav has. Then it's hidden and the nav's circle shown in its place;
 // scrolling back up reverses it. With reduced motion, both simply stay put.
 const DRAWING_FADE = [0.2, 0.85]; // the share of the way over which it fades
-// Landing on a hard scroll, at either end, it carries on past its place, then
-// springs back.
-// Speeds are px of scroll per ms: nothing at the first, all of it by the second.
-const OVERSHOOT_SPEED = [1.5, 5];
+// Landing at either end, it carries on past its place, then springs back: a
+// little on a soft scroll, more the harder the scroll.
+// Speeds are px of scroll per ms: the soft bounce by the first (less if barely
+// moving), all of it by the second.
+const OVERSHOOT_SPEED = [0.4, 5];
+const OVERSHOOT_SOFT = 0.35; // the soft bounce, as a share of the hardest
 // px past its place, at most: in the nav (12px of room above), and back in the
 // hero, where it's bigger (the headline is close below).
 const OVERSHOOT_NAV = { x: 26, y: 8 };
@@ -125,8 +127,10 @@ function initPhotoDock() {
   // moves. It uses translate, which adds to the photo's scroll-driven transform.
   const circle = navHome.querySelector('.nav-bar__photo');
   function overshoot(el, speed, limit, direction) {
-    const [min, max] = OVERSHOOT_SPEED;
-    const force = Math.min(1, (speed - min) / (max - min));
+    const [soft, hard] = OVERSHOOT_SPEED;
+    const force = speed < soft
+      ? OVERSHOOT_SOFT * (speed / soft)
+      : Math.min(1, OVERSHOOT_SOFT + (1 - OVERSHOOT_SOFT) * ((speed - soft) / (hard - soft)));
     if (!el || force <= 0) return;
     const dx = (to.left - from.left) * direction;
     const dy = (to.top - from.top) * direction;
