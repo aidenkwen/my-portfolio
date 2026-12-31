@@ -66,7 +66,7 @@ function buildColorTable(stage, number) {
 function buildDotsTable(stage, number) {
   const table = el('div', { class: 'tp-table', 'aria-hidden': 'true' });
   const svg = el('svg', { viewBox: '0 0 80 80', class: 'tp-ring' }, SVG_NS);
-  svg.append(el('circle', { cx: 40, cy: 40, r: 27, fill: 'var(--tp-empty)', stroke: 'var(--tp-ring)', 'stroke-width': 1.5 }, SVG_NS));
+  svg.append(el('circle', { cx: 40, cy: 40, r: 27, fill: 'var(--tp-empty)', stroke: 'var(--tp-ring)', 'stroke-width': 2 }, SVG_NS));
   const at = (deg, r) => {
     const a = ((deg - 90) * Math.PI) / 180;
     return { cx: 40 + r * Math.cos(a), cy: 40 + r * Math.sin(a) };
@@ -136,7 +136,7 @@ function buildFillTable(stage, number) {
   inner.append(fillClaimed, fillReserved);
 
   const { wrap, cap } = label(number);
-  table.append(svg, inner, wrap);
+  table.append(svg, inner, el('div', { class: 'tp-inner-line' }), wrap);
   stage.append(table);
 
   return (state) => {
