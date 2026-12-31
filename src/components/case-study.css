@@ -1723,6 +1723,7 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 /* The two paths are named in their line's color; the steps stay black */
 .cs-feeling .cs-feeling__path--stash { fill: var(--color-accent); }
 .cs-feeling .cs-feeling__path--regular { fill: var(--gray-600); }
+.cs-feeling__note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--gray-600); }
 /* The drawing shrinks on tablets, so its text is set larger to stay near 14px */
 @media (max-width: 900px) {
   .cs-feeling__art--wide text { font-size: 17px; }
@@ -1730,6 +1731,10 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 @media (max-width: 600px) {
   .cs-feeling__art--wide { display: none; }
   .cs-feeling__art--tall { display: block; max-width: 420px; }
+}
+/* Too cramped on phones smaller than an iPhone Pro Max (428px and up) */
+@media (max-width: 427px) {
+  .cs-feeling { display: none; }
 }
 
 /* Plays once on scroll (feeling.js). The steps are there from the start with
