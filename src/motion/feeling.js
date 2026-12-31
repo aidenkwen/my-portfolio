@@ -1,7 +1,8 @@
 // Stash: the graphic of how shopping feels plays once, when it's well on screen.
-// Regular shopping goes first, in gray: up to checkout, down by the time the
-// package arrives, then lower still. After a moment to read it, Stash draws over
-// the same climb and keeps going up, until the savings goal is reached.
+// Regular shopping goes first, in gray: up to checkout, a crash right after,
+// a small lift when the package arrives, then steadily down. After a moment to
+// read it, Stash draws over the same climb and keeps going up, until the savings
+// goal is reached.
 // The steps are there from the start, and each line fills their dots as it gets
 // to them. With reduced motion the finished drawing is simply there.
 const REGULAR = 2300;
