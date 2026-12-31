@@ -345,8 +345,7 @@ function initHandwriting() {
   const words = blank.dataset.words.split('|');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The line runs past the blank to the right edge of the content column,
-  // the same edge as the sections below, so it stops at the page padding.
+  // The line runs past the blank to the right edge of the sentence.
   const intro = blank.closest('.hero__intro');
   function fitLine() {
     if (!intro) return;
