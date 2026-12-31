@@ -259,6 +259,7 @@
   width: var(--hero-photo);
   height: var(--hero-photo);
   border-radius: var(--radius-full);
+  background: var(--color-accent); /* all that's left once the drawing fades (motion/hero.js) */
   overflow: hidden;
   transform-origin: top left;
   -webkit-tap-highlight-color: transparent; /* tapped on phones (motion/hero.js) */

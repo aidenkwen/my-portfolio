@@ -18,6 +18,9 @@ const BAR = 2;       // px, the bar's width over text (its height is DOT)
 const HOVERABLE = '[data-cursor-text], a, button, [role="button"], label, select, .hero__photo, .card--rive, .marquee__track, .tooltip';
 // Text fields keep the normal I-beam (cursor.css), so the dot hides over them.
 const TEXT_FIELD = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
+// The teal circle in the nav, and the hero photo as it turns into it.
+const TEAL = '.nav-bar__home, .hero__photo';
+const TEAL_SCROLL = 24; // px scrolled before the hero photo counts (WAVE_SCROLL in motion/hero.js)
 const TEXT = '[data-cursor-text]';
 const CARRY = 'cursor-at'; // sessionStorage: the dot's place, for the next page
 // The label is clipped from its right edge: wiping in moves that edge out to
@@ -130,6 +133,8 @@ export function initCursor() {
     } else {
       setShape(overTextAt(x, y) ? 'bar' : 'dot');
     }
+    const teal = target?.closest?.(TEAL);
+    dot.classList.toggle('is-dark', !!teal && (!teal.matches('.hero__photo') || window.scrollY >= TEAL_SCROLL));
     const text = target?.closest?.(TEXT);
     if (text) show(text.dataset.cursorText);
     else hide();
@@ -186,6 +191,7 @@ export function initCursor() {
     shown = null;
     gsap.set(label, { clipPath: HIDDEN });
     gsap.set([dot, label], { visibility: 'hidden' });
+    dot.classList.remove('is-dark');
     overField = false;
   });
 }
