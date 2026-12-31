@@ -38,7 +38,7 @@
     <main class="case-study cs">
       <header class="cs-hero">
         <h1 class="case-study__title">Saving 22.5 hours per event by moving check‑in and seating into one system</h1>
-        <p class="cs-lede">I designed an online event management system for a historic Las Vegas casino whose events had been running on Excel sheets and a dry-erase board.</p>
+        <p class="cs-lede">I turned the spreadsheet and whiteboard behind a historic Las Vegas casino’s big parties into one tool.</p>
         <figure class="cs-tablet" data-tablet-tilt>
           <div class="cs-tablet__device">
             <video src="/clips/montage.mp4" data-poster="/clips/montage.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-label="Screen recordings: the seating chart and the guest list in use"></video>
@@ -55,9 +55,7 @@
 
       <div class="cs-body">
         <nav class="cs-toc" aria-label="On this page">
-          <a href="#overview">Overview</a>
           <a href="#problem">Problem</a>
-          <a href="#opportunity">Opportunity</a>
           <a href="#impact">Impact</a>
           <a href="#final-design">Final designs</a>
           <a href="#explorations">What I changed</a>
@@ -65,170 +63,160 @@
         </nav>
 
         <div class="cs-content">
-          <section class="cs-section" id="overview">
-            <p>My marketing internship at Golden Nugget Las Vegas (GNLV) was open-ended, so I went looking for the biggest problem I could solve. I found it in special events, and it became two tools I owned end to end: this one and a <a class="cs-link" href="/case-study/tournament.html">registration tool for blackjack tournaments</a>.</p>
-          </section>
-
           <section class="cs-section" id="problem">
-            <h2 class="cs-heading">GNLV’s events ran well in spite of their system, not because of it.</h2>
-            <p>GNLV hosts three big parties a year: Super Bowl, March Madness and New Year’s Eve. Each one ran on a manual process:</p>
-            <ol class="cs-steps">
-              <li>
-                <span class="cs-steps__label">Before the event</span>
-                <p>They received a spreadsheet of prospective guests, compiled from mailers and casino hosts.</p>
-              </li>
-              <li>
-                <span class="cs-steps__label">During the event</span>
-                <p>They checked guests in on the spreadsheet and managed seating on a whiteboard.</p>
-                <aside class="cs-note cs-note--step">
-                  <p><strong>User insight:</strong> Every change had to be made in two places, causing most of the friction and risk of error.</p>
-                </aside>
-              </li>
-              <li>
-                <span class="cs-steps__label">After the event</span>
-                <p>They balanced tickets by hand, resolved any mistakes and sent the spreadsheet to Accounting.</p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="cs-section" id="opportunity">
-            <h2 class="cs-heading">Check-in and seating needed a single source of truth.</h2>
-            <div class="cs-goals">
-              <div class="cs-goals__pair">
-                <div>
-                  <span class="cs-note__label">User goal</span>
-                  <p>Spend less time on each event</p>
-                </div>
-                <div>
-                  <span class="cs-note__label">Business goal</span>
-                  <p>Keep the team’s know&#8209;how in the system</p>
-                </div>
-              </div>
-              <svg class="cs-goals__join" aria-hidden="true">
-                <path pathLength="1" />
-                <path pathLength="1" />
-                <path pathLength="1" />
-              </svg>
-              <p class="cs-goals__result">One platform for check-in and seating</p>
+            <h2 class="cs-heading">The Golden Nugget Las Vegas ran its biggest parties by hand.</h2>
+            <p>The casino hosts three a year: Super Bowl, March Madness and New Year’s Eve. Each one ran like this:</p>
+            <div class="cs-visual cs-flow" data-flow>
+              <ol>
+                <li>
+                  <svg class="cs-flow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
+                  <strong>Guest list</strong>
+                  <span>Arrives as a spreadsheet</span>
+                </li>
+                <li class="cs-flow__together">
+                  <svg class="cs-flow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6 1.2 0 2.3.3 3.3.7M15 19l2 2 4-4"/></svg>
+                  <strong>Check&#8209;in</strong>
+                  <span>Tracked on the spreadsheet</span>                </li>
+                <li>
+                  <svg class="cs-flow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21l4-5 4 5M7.5 8.5h5M7.5 11.5h8"/></svg>
+                  <strong>Seating</strong>
+                  <span>Managed on a whiteboard</span>
+                </li>
+                <li>
+                  <svg class="cs-flow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zM14 6v2M14 11v2M14 16v2"/></svg>
+                  <strong>Tickets</strong>
+                  <span>Balanced by hand for Accounting</span>
+                </li>
+              </ol>
             </div>
+            <ul class="cs-features">
+              <li>
+                <h3>Goal</h3>
+                <p>Cut the hours staff spend on every event.</p>
+              </li>
+              <li>
+                <h3>Challenge</h3>
+                <p>The events already ran well, so a new tool had to help without getting in the way.</p>
+              </li>
+              <li>
+                <h3>Why it matters</h3>
+                <p>Each staff member lost about 8 hours after every event, and if people left, the process left with them.</p>
+              </li>
+            </ul>
           </section>
 
           <section class="cs-section" id="impact">
             <h2 class="cs-heading">Post-event work dropped 94% for each staff member.</h2>
-            <p>By staff estimates, balancing tickets by hand used to take each person about 8 hours after every event. Now that tickets and seating are recorded at check-in, it takes about 30 minutes, <strong>saving about 22.5 hours per event</strong> across three staff.</p>
+            <div class="cs-visual cs-drop">
+              <p><span class="cs-drop__time">8 hours</span> Staff balanced tickets by hand after the party</p>
+              <svg class="cs-drop__arrow" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="became"><path d="M1 12h45M41 7l5 5-5 5"/></svg>
+              <p><span class="cs-drop__time cs-drop__time--now">30 minutes</span> Staff check tickets the tool already balanced</p>
+            </div>
+            <p>That saves about 22.5 hours per event across three staff members.</p>
           </section>
 
           <section class="cs-section" id="final-design">
-            <h2 class="cs-heading">The guest list, seating chart and check-in now run as one system.</h2>
-            <h3 class="cs-subheading">The spreadsheet and the whiteboard became two views of one tool.</h3>
-            <figure class="cs-figure cs-clip">
-              <figcaption class="cs-swap" data-swap><del class="cs-swap__old">Spreadsheet</del> <ins class="cs-swap__new">Guest list</ins></figcaption>
+            <h2 class="cs-heading">The guest list and seating chart now share the same data.</h2>
+            <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/guest-list.mp4" data-poster="/clips/guest-list.jpg" width="1600" height="996" muted loop playsinline preload="none" data-clip aria-label="Screen recording: filtering the guest list by unseated, reserved and claimed, then searching for guests by name"></video>
+              <figcaption>The spreadsheet became a guest list staff can filter and search.</figcaption>
             </figure>
             <div class="cs-clips">
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/check-in-reserved.mp4" data-poster="/clips/check-in-reserved.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: claiming a reserved guest’s seats"></video>
               </figure>
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/claim-several.mp4" data-poster="/clips/claim-several.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: selecting three guests and claiming their seats together"></video>
               </figure>
             </div>
-            <figure class="cs-figure cs-clip">
-              <figcaption class="cs-swap" data-swap><del class="cs-swap__old">Whiteboard</del> <ins class="cs-swap__new">Seating chart</ins></figcaption>
+            <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/move-guest.mp4" data-poster="/clips/move-guest.jpg" width="1920" height="1174" muted loop playsinline preload="none" data-clip aria-label="Screen recording: searching for a guest on the seating chart and dragging them to another table"></video>
+              <figcaption>The whiteboard became a seating chart on the event’s real floor plan.</figcaption>
             </figure>
-            <h3 class="cs-subheading">The seating chart recreates the team’s whiteboard with each event’s real floor plan.</h3>
             <div class="cs-clips">
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/overflow.mp4" data-poster="/clips/overflow.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: adding two seats to a full table"></video>
               </figure>
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/close-table.mp4" data-poster="/clips/close-table.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: closing a table and reopening it"></video>
               </figure>
             </div>
             <h3 class="cs-subheading">Staff seat guests as they check them in.</h3>
-            <figure class="cs-figure cs-clip">
+            <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/check-in.mp4" data-poster="/clips/check-in.jpg" width="1600" height="996" muted loop playsinline preload="none" data-clip aria-label="Screen recording: finding an unseated guest, choosing a table and claiming their seats"></video>
+              <figcaption>The tool suggests tables with room for the whole party, tightest fit first.</figcaption>
             </figure>
-            <figure class="cs-figure cs-clip">
+            <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/walk-in.mp4" data-poster="/clips/walk-in.jpg" width="1920" height="1194" muted loop playsinline preload="none" data-clip aria-label="Screen recording: registering a walk-in guest and seating them"></video>
-              <figcaption>New guests are logged with their casino card. When the card reader picks up an account number that isn’t in the system yet, a form opens so staff can register the guest and seat them right there.</figcaption>
+              <figcaption>Swiping a new casino card opens a form to register and seat the guest.</figcaption>
             </figure>
           </section>
 
           <section class="cs-section" id="explorations">
-            <h2 class="cs-heading">Not every table or party fits neatly into 12 seats.</h2>
-            <h3 class="cs-subheading">I designed a unique component to show how full a table is.</h3>
-            <p>Guests already had status colors in the guest list, and I wanted the seating chart to use the same ones:</p>
-            <ul class="cs-badges">
-              <li><span class="be-badge be-badge--success">Claimed</span></li>
-              <li><span class="be-badge be-badge--warning">Reserved</span></li>
-              <li><span class="be-badge be-badge--error">Unseated</span></li>
-            </ul>
-            <p>The challenge was keeping those colors while still showing when a table is nearly full or over capacity. I compared four approaches on one table filling from empty to 15 seats:</p>
-            <div class="cs-note cs-proto" data-table-proto aria-label="Animation: one table filling up and going over capacity, shown four ways">
-              <div class="cs-proto__option">
-                <div class="cs-proto__stage" data-proto="color"></div>
-                <span class="cs-proto__name">Color by capacity</span>
-                <ul class="cs-proto__checks">
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Displays capacity at a glance</li>
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows overflow</li>
-                  <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Shows guest types <span class="sr-only">(no)</span></li>
-                </ul>
+            <h2 class="cs-heading">One table had to show who’s arrived, how full it is and when it’s over capacity.</h2>
+            <div class="cs-visual cs-proto" data-table-proto aria-label="Animation: one table filling up and going over capacity, shown four ways">
+              <div class="cs-proto__tried">
+                <div class="cs-proto__option">
+                  <div class="cs-proto__stage" data-proto="color"></div>
+                  <span class="cs-proto__name">Color by capacity</span>
+                  <ul class="cs-proto__checks">
+                    <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Capacity at a glance</li>
+                    <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Overflow</li>
+                    <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Guest status <span class="sr-only">(no)</span></li>
+                  </ul>
+                </div>
+                <div class="cs-proto__option">
+                  <div class="cs-proto__stage" data-proto="dots"></div>
+                  <span class="cs-proto__name">A dot for every seat</span>
+                  <ul class="cs-proto__checks">
+                    <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Capacity at a glance <span class="sr-only">(no)</span></li>
+                    <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Overflow</li>
+                    <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Guest status</li>
+                  </ul>
+                </div>
+                <div class="cs-proto__option">
+                  <div class="cs-proto__stage" data-proto="pie"></div>
+                  <span class="cs-proto__name">Pie chart</span>
+                  <ul class="cs-proto__checks">
+                    <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Capacity at a glance</li>
+                    <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Overflow <span class="sr-only">(no)</span></li>
+                    <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Guest status</li>
+                  </ul>
+                </div>
               </div>
-              <div class="cs-proto__option">
-                <div class="cs-proto__stage" data-proto="dots"></div>
-                <span class="cs-proto__name">A dot for every seat</span>
-                <ul class="cs-proto__checks">
-                  <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Displays capacity at a glance <span class="sr-only">(no)</span></li>
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows overflow</li>
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows guest types</li>
-                </ul>
-              </div>
-              <div class="cs-proto__option">
-                <div class="cs-proto__stage" data-proto="pie"></div>
-                <span class="cs-proto__name">Pie chart</span>
-                <ul class="cs-proto__checks">
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Displays capacity at a glance</li>
-                  <li class="is-no"><span class="cs-proto__mark" aria-hidden="true">✗</span>Shows overflow <span class="sr-only">(no)</span></li>
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows guest types</li>
-                </ul>
-              </div>
-              <div class="cs-proto__option">
+              <div class="cs-proto__shipped">
+                <span class="cs-proto__name">What shipped: fill and overflow ring</span>
+                <p class="cs-callout cs-callout--fill">Green is checked in and yellow is reserved, like in the guest list</p>
                 <div class="cs-proto__stage" data-proto="fill"></div>
-                <span class="cs-proto__name">Fill and overflow ring (shipped)</span>
-                <ul class="cs-proto__checks">
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Displays capacity at a glance</li>
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows overflow</li>
-                  <li class="is-yes"><span class="cs-proto__mark" aria-hidden="true">✓</span>Shows guest types</li>
-                </ul>
+                <p class="cs-callout cs-callout--ring">Seats past 12 go around the edge, like Zelda’s extra stamina wheel</p>
               </div>
             </div>
-            <p>The table fills from the bottom, claimed seats first. Seats past 12 fill a ring around the edge, partly inspired by the extra stamina wheel in <em>The Legend of Zelda: Breath of the Wild</em>.</p>
-            <p>A familiar pattern would have been safer for a consumer product, but for a small group of power users working in it for hours on event night, a custom component was worth the short learning curve.</p>
-
-            <h3 class="cs-subheading">Most parties fit at one table, but the system had to handle the ones that don’t.</h3>
-            <p>Tapping a table seats a whole party, up to its 12 standard seats, and the picker suggests tables with room for everyone, tightest fit first. When a party won’t fit at one table, staff can spread its seats across several.</p>
-            <figure class="cs-clip">
+            <p>A familiar pattern would be safer in a consumer product. For a small team working in it for hours on event night, a custom one was worth learning.</p>
+            <h3 class="cs-subheading">When a party won’t fit at one table, staff can split it.</h3>
+            <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/split-seats.mp4" data-poster="/clips/split-seats.jpg" width="1312" height="1084" muted loop playsinline preload="none" data-clip aria-label="Screen recording: the onboarding step where two of a guest’s five seats move to another table"></video>
-              <figcaption>This is one step of the tool’s built-in onboarding flow, where staff practice splitting a party by moving two of its seats to another table.</figcaption>
+              <figcaption>Staff practice this during onboarding.</figcaption>
             </figure>
           </section>
 
           <section class="cs-section" id="reflection">
-            <h2 class="cs-heading">The best parts of the system came from the team’s own process.</h2>
+            <h2 class="cs-heading">The best parts came from the team’s own process.</h2>
             <ul class="cs-learnings">
               <li>
-                <h3>Respect the workflow that already works.</h3>
-                <p>The special events team already ran an efficient process, so my job was to translate it into software, not reinvent it. Details like seating claimed guests first came straight from how they worked.</p>
+                <h3>Go looking for the problem.</h3>
+                <p>My internship was open-ended, so I looked for the biggest problem I could solve. This was it.</p>
               </li>
               <li>
-                <h3>Make room for people to disagree.</h3>
-                <p>This project didn’t have much structure around it, so it would have been easy for whatever I said to just go. Giving staff and stakeholders a working system to react to, instead of static mockups, made their feedback much more specific.</p>
+                <h3>Respect the workflow that already works.</h3>
+                <p>My job was to translate their process into software, not reinvent it.</p>
+              </li>
+              <li>
+                <h3>Give people something real to react to.</h3>
+                <p>Feedback got much more specific once staff could use a working system instead of looking at mockups.</p>
               </li>
               <li>
                 <h3>Not every good idea belongs in the product.</h3>
-                <p>Everything I add is one more thing to learn, and a tool people use under pressure has to stay simple. I learned to ask whether an idea makes the job easier or just makes the product bigger.</p>
+                <p>A tool people use under pressure has to stay simple, so I ask whether an idea makes the job easier or just makes the product bigger.</p>
               </li>
             </ul>
           </section>

@@ -38,7 +38,7 @@
     <main class="case-study cs">
       <header class="cs-hero">
         <h1 class="case-study__title">Making one Georgia Tech lab website work for research participants, students and industry partners</h1>
-        <p class="cs-lede">I redesigned EPIC's website for the first time in a decade and moved it to Webflow, so the team can keep it up to date themselves.</p>
+        <p class="cs-lede">I redesigned EPIC’s website for the first time in a decade and moved it to Webflow, so the team can keep it up to date themselves.</p>
         <figure class="cs-tablet" data-tablet-tilt>
           <div class="cs-tablet__device">
             <video src="/clips/epic.mp4" data-poster="/clips/epic.jpg" width="1200" height="882" muted loop playsinline preload="none" data-clip aria-label="Screen recordings: the new EPIC website in use"></video>
@@ -54,9 +54,7 @@
       </header>
 
       <div class="cs-body">
-        <!-- Tentative contents: sections below are placeholders until the case study is written. -->
         <nav class="cs-toc" aria-label="On this page">
-          <a href="#overview">Overview</a>
           <a href="#problem">Problem</a>
           <a href="#audit">UX audit</a>
           <a href="#decision-1">What I changed</a>
@@ -65,34 +63,28 @@
         </nav>
 
         <div class="cs-content">
-          <section class="cs-section" id="overview">
-            <p>EPIC is a Georgia Tech lab working to redefine human mobility through intelligent wearable robotics. When they reached out to me as a freelancer, their website had never brought in a single research participant.</p>
-          </section>
-
           <section class="cs-section" id="problem">
             <h2 class="cs-heading">The old site was failing all three of its audiences.</h2>
-            <p>Before I designed anything, I had to understand who the site needed to reach and where it was letting them down.</p>
+            <p>EPIC is a Georgia Tech lab that builds wearable robotics to help people move. Its website had never brought in a single research participant.</p>
             <ul class="cs-features">
               <li>
-                <h3>Prospective research participants</h3>
-                <p>The interest survey was hard to find, so people who wanted to take part had no clear way to sign up.</p>
+                <h3>Research participants</h3>
+                <p>The survey to take part in a study was hard to find.</p>
               </li>
               <li>
-                <h3>Prospective students</h3>
-                <p>The site’s poor user experience (especially on mobile) drove up bounce rate, and unanswered questions got funneled to lab staff instead of being resolved on the site.</p>
+                <h3>Students</h3>
+                <p>When the site didn’t answer their questions, they had to ask lab staff.</p>
               </li>
               <li>
                 <h3>Industry partners &amp; donors</h3>
-                <p>The old site wasn’t built with this audience in mind; this redesign presented an opportunity to add clear, dedicated calls to action for them.</p>
+                <p>Nothing on the site was made for them.</p>
               </li>
             </ul>
           </section>
 
           <section class="cs-section" id="audit">
             <h2 class="cs-heading">Phone layouts were broken, accessibility was poor and the copy was written for insiders.</h2>
-            <p>I started with a UX audit of the existing WordPress site.</p>
-            <h3 class="cs-subheading">Broken mobile layouts</h3>
-            <p>The site had never been optimized for mobile, so the formatting broke across the board.</p>
+            <p>The accessibility gaps were especially concerning because much of EPIC’s work serves seniors and disabled people.</p>
             <div class="cs-clips cs-clips--phones">
               <figure class="cs-clip">
                 <video src="/clips/epic-old-phone-get-involved.mp4" data-poster="/clips/epic-old-phone-get-involved.jpg" width="540" height="1168" muted loop playsinline preload="none" data-clip aria-label="Screen recording: the old Get Involved page on a phone, scrolling to text that runs past the right edge"></video>
@@ -104,31 +96,31 @@
                 <video src="/clips/epic-old-phone-news.mp4" data-poster="/clips/epic-old-phone-news.jpg" width="540" height="1168" muted loop playsinline preload="none" data-clip aria-label="Screen recording: the old Lab News page on a phone, with headlines cut off at the right edge"></video>
               </figure>
             </div>
-            <h3 class="cs-subheading">Accessibility gaps</h3>
-            <p>Buttons failed WCAG (the interest survey’s contrast was 2.25:1, and the minimum is 4.5:1), and images across the site had no alt text. This was especially concerning considering that much of EPIC’s work served seniors and disabled populations.</p>
             <div class="cs-clips">
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-old-contrast.mp4" data-poster="/clips/epic-old-contrast.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: the old Get Involved page with two low-contrast elements outlined"></video>
+                <figcaption>The survey’s contrast was 2.25:1. The minimum is 4.5:1.</figcaption>
               </figure>
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-old-alt-text.mp4" data-poster="/clips/epic-old-alt-text.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: the old Projects page with every image that has no alt text outlined"></video>
+                <figcaption>Images across the site had no alt text.</figcaption>
               </figure>
             </div>
-            <h3 class="cs-subheading">No audience segmentation</h3>
-            <p>The site was written without a clear audience in mind, and the copy assumed a reader who already knew the field. This problem also made its way into page layouts.</p>
             <div class="cs-clips">
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-old-project-titles.mp4" data-poster="/clips/epic-old-project-titles.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: pointing at project titles on the old Projects page"></video>
+                <figcaption>Project titles assumed readers already knew the field.</figcaption>
               </figure>
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-old-find-survey.mp4" data-poster="/clips/epic-old-find-survey.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: looking through the old site’s menus for the interest survey"></video>
+                <figcaption>Nothing in the menus pointed clearly to the survey.</figcaption>
               </figure>
             </div>
           </section>
 
           <section class="cs-section" id="decision-1">
             <h2 class="cs-heading">Now visitors start by saying who they are.</h2>
-            <p>Instead of three buttons in the nav, the primary CTA asks visitors to finish a sentence. We tested the new site with prospective study participants.</p>
+            <p>The main button is a sentence visitors finish. The lab’s two lead researchers chose to put research participants first, since students and donors tend to be younger and more tech&#8209;literate. We tested the new site with prospective study participants.</p>
             <figure class="cs-cta-demo" data-cta-demo>
               <div class="cs-cta-demo__menu">
                 <button type="button" class="cs-cta-demo__trigger" aria-expanded="false" aria-controls="cta-demo-list" data-cta-trigger>
@@ -142,54 +134,49 @@
                 </ul>
               </div>
             </figure>
-            <aside class="cs-note">
-              <span class="cs-note__label">Client input</span>
-              <p>The lab’s principal investigator and principal research scientist chose early to prioritize research participants over an academic audience, since students and donors tend to be younger and more tech-literate.</p>
-            </aside>
             <div class="cs-clips">
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-participant.mp4" data-poster="/clips/epic-participant.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: choosing Research Participant from the menu and reaching the interest survey"></video>
-                <figcaption>Participants go from the menu to a page with the survey, the eligibility requirements and someone to contact.</figcaption>
+                <figcaption>Participants get the survey, the eligibility requirements and someone to contact.</figcaption>
               </figure>
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-student.mp4" data-poster="/clips/epic-student.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: choosing to join as a Ph.D. student from the homepage"></video>
-                <figcaption>“Join the lab” has a button for each type of student, which takes them to their part of the page.</figcaption>
+                <figcaption>Each type of student has their own button.</figcaption>
               </figure>
             </div>
           </section>
 
           <section class="cs-section" id="final-design">
-            <h2 class="cs-heading">People, projects, papers and affected populations now show up on each other’s pages.</h2>
+            <h2 class="cs-heading">People, projects and papers now link to each other.</h2>
             <figure class="cs-figure cs-clip">
               <video src="/clips/epic-home.mp4" data-poster="/clips/epic-home.jpg" width="1600" height="1000" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling through the new EPIC homepage"></video>
             </figure>
             <h3 class="cs-subheading">I made it easier to look through 30 people and 174 papers.</h3>
             <div class="cs-clips">
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-people-profile.mp4" data-poster="/clips/epic-people-profile.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening Ethan Park’s profile from the People page, then one of his projects"></video>
-                <figcaption>Each person’s profile links to the projects they’ve worked on.</figcaption>
+                <figcaption>Each profile links to that person’s projects.</figcaption>
               </figure>
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-publications.mp4" data-poster="/clips/epic-publications.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: searching the new Publications page and copying a citation"></video>
-                <figcaption>This page was shaped by what the lab told me about how students and academics would want to use it.</figcaption>
+                <figcaption>The lab told me how students and academics would want to use this page.</figcaption>
               </figure>
             </div>
             <h3 class="cs-subheading">Visitors can find research by the population it affects.</h3>
-            <p>The lab and I talked a lot about how to retell the projects in a way that’s more conversational and less academic. “Powered Hip Exoskeleton,” for example, became “Reimagining movement after a stroke.”</p>
             <div class="cs-clips">
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-projects.mp4" data-poster="/clips/epic-projects.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: hovering over projects and opening one on the new site"></video>
-                <figcaption>Each project page leads with a plain-language summary. We chose to put everyday readers first, so the technical abstract moved into a dropdown.</figcaption>
+                <figcaption>Projects now lead with plain language. “Powered Hip Exoskeleton” became “Reimagining movement after a stroke.”</figcaption>
               </figure>
-              <figure class="cs-clip">
+              <figure class="cs-clip cs-captioned">
                 <video src="/clips/epic-about.mp4" data-poster="/clips/epic-about.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling through the new About page"></video>
-                <figcaption>The About page lists who the research is for. Each group links to a page with the projects and papers that affect them.</figcaption>
+                <figcaption>Each group links to the projects and papers that affect them.</figcaption>
               </figure>
             </div>
             <h3 class="cs-subheading">The lab can add to the site without having to build pages.</h3>
-            <p>On WordPress, they had to format each page by hand or clone an existing one, and type the same information in several places. Now they fill in a form, and the CMS makes the page and links it to everything else.</p>
-            <figure class="cs-figure cs-clip">
+            <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/epic-cms.mp4" data-poster="/clips/epic-cms.jpg" width="1194" height="746" muted loop playsinline preload="none" data-clip aria-label="Screen recording: adding a new doctoral student in the Webflow CMS"></video>
+              <figcaption>The lab fills in a form, and the CMS makes the page and links it to everything else.</figcaption>
             </figure>
           </section>
 
@@ -198,16 +185,17 @@
             <ul class="cs-learnings">
               <li>
                 <h3>Work means more to me when I know it’s helping people.</h3>
-                <p>I got to visit Georgia Tech and try some of the exoskeletons and other equipment the lab is working on. After that, the site wasn’t just pages about research to me. It was how someone recovering from a stroke could find the lab.</p>
+                <p>I visited the lab and tried some of the exoskeletons. After that, the site was how someone recovering from a stroke could find the lab.</p>
               </li>
               <li>
                 <h3>Working for a client is different from being on the team.</h3>
-                <p>On an in-house team, I can learn a lot just by being around. With EPIC, I was coming in from the outside. I had to learn how the lab works, explain my decisions to people who don’t build websites and leave them with something they can run without me.</p>
+                <p>I had to learn how the lab works, explain my decisions to people who don’t build websites and leave them with something they can run without me.</p>
+              </li>
+              <li>
+                <h3>What’s next</h3>
+                <p>The site is finished and going through approvals. Once it’s live, I’ll measure how many people fill out the interest survey.</p>
               </li>
             </ul>
-            <aside class="cs-note">
-              <p><strong>What’s next:</strong> The site is finished, but it’s still going through approvals before it can launch. Once it’s live, I’ll be able to measure how it performs for the lab, starting with how many people fill out the interest survey.</p>
-            </aside>
           </section>
         </div>
       </div>
