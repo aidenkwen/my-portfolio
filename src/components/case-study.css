@@ -1526,6 +1526,20 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   text-wrap: pretty;
 }
 
+/* What to measure after launch: an icon and one line each */
+.cs-metrics {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  list-style: none;
+  font-size: var(--cs-text);
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.cs-metrics li { display: grid; grid-template-columns: 22px 1fr; column-gap: var(--space-sm); }
+/* As tall as one line of text, so it stays on the first line if the text wraps */
+.cs-metrics__icon { width: 22px; height: 1.7em; color: var(--color-accent); }
+
 /* "I am a prospective..." (EPIC): a working copy of the site's primary CTA,
    a dropdown that finishes the sentence, so the reader tries it the way a
    visitor would. */
