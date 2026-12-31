@@ -223,11 +223,12 @@ function revealHero() {
   if (!first || !rest) { releaseHeld(); startIntro(); return; }
   const photo = document.querySelector('.hero__photo-wrap');
   const navLinks = document.querySelector('.nav-bar__links');
+  const heroLinks = document.querySelector('.hero__links');
 
   // Hidden right away (same frame the page is shown), revealed once the
   // fonts are in, so the layout is final: the second line is split where it
   // really wraps, and the photo knows where its place is.
-  gsap.set([first, rest, photo, navLinks].filter(Boolean), { autoAlpha: 0 });
+  gsap.set([first, rest, photo, navLinks, heroLinks].filter(Boolean), { autoAlpha: 0 });
 
   // Scrolling during the intro speeds up whatever is left of it (including
   // the wait for fonts and the start delay, if it hasn't begun yet).
@@ -326,6 +327,13 @@ function revealHero() {
         autoAlpha: 1, duration: 0.6, ease: 'power1.out', clearProps: 'opacity,visibility',
       }, at);
     }
+
+    // 4. The resume and LinkedIn links come last, once the headline has landed.
+    if (heroLinks) {
+      intro.fromTo(heroLinks, { autoAlpha: 0 }, {
+        autoAlpha: 1, duration: 0.6, ease: 'power1.out', clearProps: 'opacity,visibility',
+      }, at + LINE_RISE * 0.6);
+    }
   });
 }
 
@@ -345,7 +353,7 @@ function revealOnScroll({ skipOnScreen = false } = {}) {
     '.work',
     '.card',
     '.marquee',
-    '.about__bio, .resume__row',
+    '.about__bio, .resume__row, .now__row',
   ];
   let items = gsap.utils.toArray(groups.join(','));
   if (skipOnScreen) items = items.filter((el) => !onScreenAtArrival(el));
