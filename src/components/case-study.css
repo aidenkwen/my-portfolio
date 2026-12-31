@@ -1835,6 +1835,18 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 .cs-drop__time--now { color: var(--color-accent); }
 .cs-drop__arrow { width: 48px; height: 24px; color: var(--line); }
 
+/* Something a stakeholder said, with their position under it */
+.cs-quote { max-width: 600px; margin: calc(var(--space-lg) * 2) auto 0; text-align: center; }
+.cs-quote blockquote {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.cs-quote figcaption { margin-top: var(--space-md); color: var(--color-ink-muted); font-size: 0.875rem; }
+
 /* Ideas tried in a row, and the one that shipped under them with its parts named */
 .cs-visual.cs-proto { display: block; padding: 0; }
 .cs-visual .cs-proto__checks li { color: inherit; }
