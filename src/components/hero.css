@@ -157,9 +157,8 @@
 }
 
 /* The envelope opens: its flap folds up over the top edge, then
-   a sheet of paper rises out of the pocket, while the envelope sinks a little
-   to make room. On the way back the paper goes in first and the flap folds
-   down after it. */
+   a sheet of paper rises out of the pocket. The envelope itself stays put. On
+   the way back the paper goes in first and the flap folds down after it. */
 @property --flap { /* 1 shut, 0 flat on the crease, below 0 open */
   syntax: '<number>';
   inherits: true;
@@ -175,7 +174,6 @@
   transition: --paper var(--duration-slower) var(--ease-out),
     --flap var(--duration-slower) var(--ease-out) calc(var(--duration-slower) / 3);
 }
-.hero__mail-all { transform: translateY(calc((1 - var(--flap)) * 1.2px)); }
 /* The top edge stays solid until the flap lies on it, then goes in one step
    while the flap covers it: from there the flap itself is the top edge. No
    fade, and the two lines never show side by side above the envelope. */
