@@ -1714,12 +1714,12 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 .cs-feeling__art { display: block; width: 100%; height: auto; overflow: visible; }
 .cs-feeling__art--tall { display: none; }
 .cs-feeling__line { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 5px 6px rgb(0 110 118 / 0.2)); }
-.cs-feeling__line--regret { stroke: var(--line); filter: none; }
+.cs-feeling__line--regular { stroke: var(--line); filter: none; }
 .cs-feeling__guide { stroke: var(--gray-300); }
+.cs-feeling__before { opacity: 0; } /* only while regular shopping plays on its own */
 .cs-feeling__dot { fill: var(--color-accent); stroke: var(--color-accent); stroke-width: 2; }
-.cs-feeling__dot--regret { fill: var(--gray-500); stroke: var(--gray-500); }
+.cs-feeling__dot--regular { fill: var(--gray-500); stroke: var(--gray-500); }
 .cs-feeling text { font-family: inherit; font-size: 14px; font-weight: var(--weight-label); fill: var(--color-ink); }
-.cs-feeling .cs-feeling__note { font-weight: var(--weight-regular); fill: var(--cs-body); }
 /* The drawing shrinks on tablets, so its text is set larger to stay near 14px */
 @media (max-width: 900px) {
   .cs-feeling__art--wide text { font-size: 17px; }
@@ -1730,13 +1730,14 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 }
 
 /* Plays once on scroll (feeling.js). The steps are there from the start with
-   empty dots; the line fills each one as it gets there. The endings follow. */
-.cs-feeling.is-armed .cs-feeling__point:not(.is-in) .cs-feeling__dot { fill: var(--color-bg); stroke: var(--line); }
-.cs-feeling.is-armed .is-in .cs-feeling__dot { transition: fill 0.25s ease, stroke 0.25s ease; }
-.cs-feeling.is-armed .cs-feeling__ending { opacity: 0; }
-.cs-feeling.is-armed.is-done .cs-feeling__ending { opacity: 1; transition: opacity 0.5s ease; }
-.cs-feeling.is-armed.is-done .cs-feeling__ending + .cs-feeling__ending { transition-delay: 0.3s; }
-.cs-feeling.is-armed.is-done .cs-feeling__ending + .cs-feeling__ending + .cs-feeling__ending { transition-delay: 0.6s; }
+   empty dots. Regular shopping fills them gray, then Stash turns them teal. */
+.cs-feeling.is-armed .cs-feeling__step .cs-feeling__dot { transition: fill 0.25s ease, stroke 0.25s ease; }
+.cs-feeling.is-armed .cs-feeling__step:not(.is-regular) .cs-feeling__dot { fill: var(--color-bg); stroke: var(--line); }
+.cs-feeling.is-armed .is-regular:not(.is-stash) .cs-feeling__dot { fill: var(--gray-500); stroke: var(--gray-500); }
+.cs-feeling.is-armed .cs-feeling__ending { opacity: 0; transition: opacity 0.5s ease; }
+.cs-feeling.is-armed.is-regular-done .cs-feeling__ending:not([data-end='stash']),
+.cs-feeling.is-armed.is-stash-done .cs-feeling__ending { opacity: 1; }
+.cs-feeling.is-armed.is-regular-done [data-end='package'] { transition-delay: 0.3s; }
 
 /* ── Pictures that do the explaining: straight on the page, no box ──
    All of them share these: text one step under the body (14px, like the clip
@@ -1807,7 +1808,8 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 .cs-visual + .cs-clips,
 .cs-clips--phones + .cs-clips,
 .cs-clips + .cs-features,
-.cs-visual + .cs-features { margin-top: calc(var(--space-lg) + var(--space-md)); }
+.cs-visual + .cs-features,
+.cs-section > .cs-features + p { margin-top: calc(var(--space-lg) + var(--space-md)); }
 
 /* The time it took, and the time it takes now, either side of an arrow */
 .cs-drop {

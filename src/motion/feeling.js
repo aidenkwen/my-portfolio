@@ -1,11 +1,11 @@
-// Stash: the line that shows how shopping feels draws itself once, when it's
-// well on screen. It climbs to checkout, waits a beat, then splits in two.
-// The steps are there from the start; the line fills each dot exactly as it gets
-// there, and the two endings come in once it's done. With reduced motion the
-// finished drawing is simply there.
-const CLIMB = 1700;
-const BEAT = 450;
-const SPLIT = 1500;
+// Stash: the graphic of how shopping feels plays once, when it's well on screen.
+// Regular shopping goes first, in gray: up to checkout, then down into regret.
+// After a moment to read it, Stash draws over the same climb and stays up.
+// The steps are there from the start, and each line fills their dots as it gets
+// to them. With reduced motion the finished drawing is simply there.
+const REGULAR = 2300;
+const READ = 1300;
+const STASH = 2100;
 
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
 const part = (time, length) => ease(Math.min(1, Math.max(0, time / length)));
@@ -16,33 +16,42 @@ export function initFeeling() {
 
   // One drawing for wide screens and one for phones; both follow the same clock
   const drawings = [...figure.querySelectorAll('svg')].map((svg) => ({
-    head: svg.querySelector('[data-head]'),
-    drawn: svg.querySelector('.cs-feeling__drawn'),
-    edge: svg.querySelector('[data-wash]'), // the fill's soft front edge
-    fill: svg.querySelector('.cs-feeling__wash'),
     width: svg.viewBox.baseVal.width,
-    checkout: Number(svg.dataset.checkout),
-    points: [...svg.querySelectorAll('[data-at]')],
+    steps: [...svg.querySelectorAll('[data-at]')],
+    before: svg.querySelector('.cs-feeling__before'),
+    lines: ['regular', 'stash'].map((name) => {
+      const group = svg.querySelector(`[data-line="${name}"]`);
+      return {
+        group,
+        fill: group.querySelector('.cs-feeling__wash'),
+        head: svg.querySelector(`[data-head="${name}"]`),
+        edge: svg.querySelector(`[data-wash="${name}"]`), // the fill's soft front edge
+      };
+    }),
   }));
 
   const drawTo = (time) => {
-    drawings.forEach(({ head, edge, width, checkout, points }) => {
-      const split = part(time - CLIMB - BEAT, SPLIT);
-      const x = checkout * part(time, CLIMB) + (width - checkout) * split;
-      head.setAttribute('width', x + 10); // the clip starts 10 to the left, for the line's round end
-      edge.setAttribute('transform', `translate(${x + Number(edge.dataset.wash) * split} 0)`); // and catches up by the end
-      points.forEach((point) => {
-        if (x >= Number(point.dataset.at) - 0.5) point.classList.add('is-in');
+    const progress = [part(time, REGULAR), part(time - REGULAR - READ, STASH)];
+    drawings.forEach(({ width, steps, before, lines }) => {
+      lines.forEach(({ head, edge }, i) => {
+        const x = width * progress[i];
+        head.setAttribute('width', x ? x + 10 : 0); // the clip starts 10 to the left, for the line's round end
+        edge.setAttribute('transform', `translate(${x + Number(edge.dataset.soft) * progress[i]} 0)`); // catches up by the end
+        steps.forEach((step) => {
+          if (progress[i] && x >= Number(step.dataset.at) - 0.5) step.classList.add(i ? 'is-stash' : 'is-regular');
+        });
       });
+      before.style.opacity = 1 - progress[1]; // the gray climb gives way to Stash's
     });
+    if (time >= REGULAR) figure.classList.add('is-regular-done');
   };
 
   figure.classList.add('is-armed');
-  drawings.forEach(({ head, drawn, edge, fill }) => {
+  drawings.forEach(({ lines }) => lines.forEach(({ group, fill, head, edge }) => {
     head.setAttribute('width', 0);
-    drawn.setAttribute('clip-path', `url(#${head.parentNode.id})`);
+    group.setAttribute('clip-path', `url(#${head.parentNode.id})`);
     fill.setAttribute('mask', `url(#${edge.parentNode.id})`);
-  });
+  }));
 
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
@@ -51,10 +60,10 @@ export function initFeeling() {
     const step = (now) => {
       start ??= now;
       drawTo(now - start);
-      if (now - start < CLIMB + BEAT + SPLIT) requestAnimationFrame(step);
+      if (now - start < REGULAR + READ + STASH) requestAnimationFrame(step);
       else {
-        drawings.forEach(({ drawn, fill }) => { drawn.removeAttribute('clip-path'); fill.removeAttribute('mask'); });
-        figure.classList.add('is-done');
+        drawings.forEach(({ lines }) => lines.forEach(({ group, fill }) => { group.removeAttribute('clip-path'); fill.removeAttribute('mask'); }));
+        figure.classList.add('is-stash-done');
       }
     };
     requestAnimationFrame(step);

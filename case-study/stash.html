@@ -62,109 +62,122 @@
           <section class="cs-section" id="problem">
             <h2 class="cs-heading">For compulsive online shoppers, regret sets in right after paying.</h2>
             <p>I interviewed 15 people who identify this way. For all of them, the good feeling ended at checkout, not when the package arrived.</p>
+            <ul class="cs-features">
+              <li>
+                <h3>The problem</h3>
+                <p>The good feeling comes from shopping, not from getting the package.</p>
+              </li>
+              <li>
+                <h3>What it caused</h3>
+                <p>People paid for a feeling that was gone almost as soon as they checked out.</p>
+              </li>
+              <li>
+                <h3>The goal</h3>
+                <p>Keep the fun of shopping, but send the money somewhere they won’t regret.</p>
+              </li>
+            </ul>
+            <p>That became Stash. People browse and check out like in a real store, but the money goes in a jar and the package never arrives.</p>
             <figure class="cs-visual cs-feeling" role="img" aria-label="Sketch of how shopping feels. The good feeling builds from browsing to choosing and peaks at checkout. With regular shopping it drops into regret right after paying, before the package arrives. With Stash the money goes in a jar and the good feeling lasts.">
-              <svg data-checkout="400" class="cs-feeling__art cs-feeling__art--wide" viewBox="0 36 836 258" aria-hidden="true">
+              <svg class="cs-feeling__art cs-feeling__art--wide" viewBox="0 36 836 258" aria-hidden="true">
                 <defs>
                   <linearGradient id="feel-wide-good" x1="0" x2="0" y1="50" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="var(--teal-300)" stop-opacity="0.55" /><stop offset="1" stop-color="var(--teal-300)" stop-opacity="0.04" /></linearGradient>
+                  <linearGradient id="feel-wide-before" x1="0" x2="0" y1="50" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="var(--gray-400)" stop-opacity="0.4" /><stop offset="1" stop-color="var(--gray-400)" stop-opacity="0.04" /></linearGradient>
                   <linearGradient id="feel-wide-regret" x1="0" x2="0" y1="190" y2="264" gradientUnits="userSpaceOnUse"><stop stop-color="var(--gray-400)" stop-opacity="0.04" /><stop offset="1" stop-color="var(--gray-400)" stop-opacity="0.45" /></linearGradient>
-                  <clipPath id="feel-wide-below"><rect x="0" y="190" width="836" height="200" /></clipPath>
                   <linearGradient id="feel-wide-fade" x1="-110" x2="0" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-                  <mask id="feel-wide-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="836" height="400"><rect data-wash="110" x="-1000" y="0" width="1000" height="400" fill="url(#feel-wide-fade)" /></mask>
-                  <clipPath id="feel-wide-head"><rect data-head x="-10" y="0" width="856" height="400" /></clipPath>
+                  <clipPath id="feel-wide-above"><rect x="0" y="0" width="836" height="190" /></clipPath>
+                  <clipPath id="feel-wide-below"><rect x="0" y="190" width="836" height="200" /></clipPath>
+                  <clipPath id="feel-wide-regular-head"><rect data-head="regular" x="-10" y="0" width="856" height="400" /></clipPath>
+                  <mask id="feel-wide-regular-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="836" height="400"><rect data-wash="regular" data-soft="110" x="-1000" y="0" width="1000" height="400" fill="url(#feel-wide-fade)" /></mask>
+                  <clipPath id="feel-wide-stash-head"><rect data-head="stash" x="-10" y="0" width="856" height="400" /></clipPath>
+                  <mask id="feel-wide-stash-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="836" height="400"><rect data-wash="stash" data-soft="110" x="-1000" y="0" width="1000" height="400" fill="url(#feel-wide-fade)" /></mask>
                 </defs>
                 <line class="cs-feeling__guide" x1="0" x2="836" y1="190" y2="190" />
-                <g class="cs-feeling__drawn">
+                <g data-line="regular">
                   <g class="cs-feeling__wash">
-                    <path class="cs-feeling__area" fill="url(#feel-wide-good)" d="M0 190 C200 190 200 50 400 50 L836 50 L836 190 Z" />
-                    <path class="cs-feeling__area" fill="url(#feel-wide-regret)" clip-path="url(#feel-wide-below)" d="M400 50 C520 50 510 264 640 264 L836 264 L836 190 L400 190 Z" />
+                    <path class="cs-feeling__before" fill="url(#feel-wide-before)" clip-path="url(#feel-wide-above)" d="M0 190 C200 190 200 50 400 50 C520 50 510 264 640 264 L836 264 L836 190 Z" />
+                    <path fill="url(#feel-wide-regret)" clip-path="url(#feel-wide-below)" d="M0 190 C200 190 200 50 400 50 C520 50 510 264 640 264 L836 264 L836 190 Z" />
                   </g>
-                  <path class="cs-feeling__line cs-feeling__line--regret" d="M400 50 C520 50 510 264 640 264 L836 264" />
-                  <path class="cs-feeling__line cs-feeling__line--stash" d="M400 50 L836 50" />
-                  <path class="cs-feeling__line" d="M0 190 C200 190 200 50 400 50" />
+                  <path class="cs-feeling__line cs-feeling__line--regular" d="M0 190 C200 190 200 50 400 50 C520 50 510 264 640 264 L836 264" />
                 </g>
-                <g class="cs-feeling__point" data-at="0">
+                <g data-line="stash">
+                  <g class="cs-feeling__wash">
+                    <path fill="url(#feel-wide-good)" d="M0 190 C200 190 200 50 400 50 L836 50 L836 190 Z" />
+                  </g>
+                  <path class="cs-feeling__line" d="M0 190 C200 190 200 50 400 50 L836 50" />
+                </g>
+                <g class="cs-feeling__step" data-at="0">
                   <circle class="cs-feeling__dot" cx="0" cy="190" r="4.5" />
-                  <text class="cs-feeling__step" x="0" y="213">Browse</text>
+                  <text x="0" y="213">Browse</text>
                 </g>
-                <g class="cs-feeling__point" data-at="200">
+                <g class="cs-feeling__step" data-at="200">
                   <line class="cs-feeling__guide" x1="200" x2="200" y1="120" y2="190" />
                   <circle class="cs-feeling__dot" cx="200" cy="120" r="4.5" />
-                  <text class="cs-feeling__step" x="200" y="213" text-anchor="middle">Choose</text>
+                  <text x="200" y="213" text-anchor="middle">Choose</text>
                 </g>
-                <g class="cs-feeling__point" data-at="400">
+                <g class="cs-feeling__step" data-at="400">
                   <line class="cs-feeling__guide" x1="400" x2="400" y1="50" y2="190" />
                   <circle class="cs-feeling__dot" cx="400" cy="50" r="4.5" />
-                  <text class="cs-feeling__step" x="400" y="213" text-anchor="middle">Check out</text>
+                  <text x="400" y="213" text-anchor="middle">Check out</text>
                 </g>
-                <g class="cs-feeling__ending">
-                  <text class="cs-feeling__end" x="820" y="82" text-anchor="end">With Stash</text>
-                  <text class="cs-feeling__end cs-feeling__note" x="820" y="103" text-anchor="end">The money goes in a jar</text>
+                <g class="cs-feeling__ending" data-end="regular">
+                  <text x="820" y="232" text-anchor="end">Regular shopping</text>
                 </g>
-                <g class="cs-feeling__ending">
-                  <text class="cs-feeling__end" x="820" y="216" text-anchor="end">Regular shopping</text>
-                  <text class="cs-feeling__end cs-feeling__note" x="820" y="237" text-anchor="end">The good feeling turns to regret</text>
+                <g class="cs-feeling__ending" data-end="package">
+                  <circle class="cs-feeling__dot cs-feeling__dot--regular" cx="768" cy="264" r="4.5" />
+                  <text x="820" y="289" text-anchor="end">Package arrives</text>
                 </g>
-                <g class="cs-feeling__ending">
-                  <circle class="cs-feeling__dot cs-feeling__dot--regret" cx="768" cy="264" r="4.5" />
-                  <text class="cs-feeling__end" x="820" y="289" text-anchor="end">Package arrives</text>
+                <g class="cs-feeling__ending" data-end="stash">
+                  <text x="820" y="82" text-anchor="end">With Stash</text>
                 </g>
               </svg>
-              <svg data-checkout="150" class="cs-feeling__art cs-feeling__art--tall" viewBox="0 36 328 240" aria-hidden="true">
+              <svg class="cs-feeling__art cs-feeling__art--tall" viewBox="0 36 328 240" aria-hidden="true">
                 <defs>
                   <linearGradient id="feel-tall-good" x1="0" x2="0" y1="50" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="var(--teal-300)" stop-opacity="0.55" /><stop offset="1" stop-color="var(--teal-300)" stop-opacity="0.04" /></linearGradient>
+                  <linearGradient id="feel-tall-before" x1="0" x2="0" y1="50" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="var(--gray-400)" stop-opacity="0.4" /><stop offset="1" stop-color="var(--gray-400)" stop-opacity="0.04" /></linearGradient>
                   <linearGradient id="feel-tall-regret" x1="0" x2="0" y1="170" y2="246" gradientUnits="userSpaceOnUse"><stop stop-color="var(--gray-400)" stop-opacity="0.04" /><stop offset="1" stop-color="var(--gray-400)" stop-opacity="0.45" /></linearGradient>
-                  <clipPath id="feel-tall-below"><rect x="0" y="170" width="328" height="200" /></clipPath>
                   <linearGradient id="feel-tall-fade" x1="-50" x2="0" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-                  <mask id="feel-tall-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="328" height="400"><rect data-wash="50" x="-1000" y="0" width="1000" height="400" fill="url(#feel-tall-fade)" /></mask>
-                  <clipPath id="feel-tall-head"><rect data-head x="-10" y="0" width="348" height="400" /></clipPath>
+                  <clipPath id="feel-tall-above"><rect x="0" y="0" width="328" height="170" /></clipPath>
+                  <clipPath id="feel-tall-below"><rect x="0" y="170" width="328" height="200" /></clipPath>
+                  <clipPath id="feel-tall-regular-head"><rect data-head="regular" x="-10" y="0" width="348" height="400" /></clipPath>
+                  <mask id="feel-tall-regular-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="328" height="400"><rect data-wash="regular" data-soft="50" x="-1000" y="0" width="1000" height="400" fill="url(#feel-tall-fade)" /></mask>
+                  <clipPath id="feel-tall-stash-head"><rect data-head="stash" x="-10" y="0" width="348" height="400" /></clipPath>
+                  <mask id="feel-tall-stash-wash" maskUnits="userSpaceOnUse" x="0" y="0" width="328" height="400"><rect data-wash="stash" data-soft="50" x="-1000" y="0" width="1000" height="400" fill="url(#feel-tall-fade)" /></mask>
                 </defs>
                 <line class="cs-feeling__guide" x1="0" x2="328" y1="170" y2="170" />
-                <g class="cs-feeling__drawn">
+                <g data-line="regular">
                   <g class="cs-feeling__wash">
-                    <path class="cs-feeling__area" fill="url(#feel-tall-good)" d="M0 170 C75 170 75 50 150 50 L328 50 L328 170 Z" />
-                    <path class="cs-feeling__area" fill="url(#feel-tall-regret)" clip-path="url(#feel-tall-below)" d="M150 50 C190 50 186 246 228 246 L328 246 L328 170 L150 170 Z" />
+                    <path class="cs-feeling__before" fill="url(#feel-tall-before)" clip-path="url(#feel-tall-above)" d="M0 170 C75 170 75 50 150 50 C190 50 186 246 228 246 L328 246 L328 170 Z" />
+                    <path fill="url(#feel-tall-regret)" clip-path="url(#feel-tall-below)" d="M0 170 C75 170 75 50 150 50 C190 50 186 246 228 246 L328 246 L328 170 Z" />
                   </g>
-                  <path class="cs-feeling__line cs-feeling__line--regret" d="M150 50 C190 50 186 246 228 246 L328 246" />
-                  <path class="cs-feeling__line cs-feeling__line--stash" d="M150 50 L328 50" />
-                  <path class="cs-feeling__line" d="M0 170 C75 170 75 50 150 50" />
+                  <path class="cs-feeling__line cs-feeling__line--regular" d="M0 170 C75 170 75 50 150 50 C190 50 186 246 228 246 L328 246" />
                 </g>
-                <g class="cs-feeling__point" data-at="0">
+                <g data-line="stash">
+                  <g class="cs-feeling__wash">
+                    <path fill="url(#feel-tall-good)" d="M0 170 C75 170 75 50 150 50 L328 50 L328 170 Z" />
+                  </g>
+                  <path class="cs-feeling__line" d="M0 170 C75 170 75 50 150 50 L328 50" />
+                </g>
+                <g class="cs-feeling__step" data-at="0">
                   <circle class="cs-feeling__dot" cx="0" cy="170" r="4.5" />
-                  <text class="cs-feeling__step" x="0" y="193">Browse</text>
+                  <text x="0" y="193">Browse</text>
                 </g>
-                <g class="cs-feeling__point" data-at="150">
+                <g class="cs-feeling__step" data-at="150">
                   <line class="cs-feeling__guide" x1="150" x2="150" y1="50" y2="170" />
                   <circle class="cs-feeling__dot" cx="150" cy="50" r="4.5" />
-                  <text class="cs-feeling__step" x="150" y="193" text-anchor="middle">Check out</text>
+                  <text x="150" y="193" text-anchor="middle">Check out</text>
                 </g>
-                <g class="cs-feeling__ending">
-                  <text class="cs-feeling__end" x="320" y="82" text-anchor="end">With Stash</text>
-                  <text class="cs-feeling__end cs-feeling__note" x="320" y="103" text-anchor="end">Money goes in a jar</text>
+                <g class="cs-feeling__ending" data-end="regular">
+                  <text x="320" y="213" text-anchor="end">Regular shopping</text>
                 </g>
-                <g class="cs-feeling__ending">
-                  <text class="cs-feeling__end" x="320" y="196" text-anchor="end">Regular shopping</text>
-                  <text class="cs-feeling__end cs-feeling__note" x="320" y="217" text-anchor="end">Regret sets in</text>
+                <g class="cs-feeling__ending" data-end="package">
+                  <circle class="cs-feeling__dot cs-feeling__dot--regular" cx="272" cy="246" r="4.5" />
+                  <text x="320" y="271" text-anchor="end">Package arrives</text>
                 </g>
-                <g class="cs-feeling__ending">
-                  <circle class="cs-feeling__dot cs-feeling__dot--regret" cx="272" cy="246" r="4.5" />
-                  <text class="cs-feeling__end" x="320" y="271" text-anchor="end">Package arrives</text>
+                <g class="cs-feeling__ending" data-end="stash">
+                  <text x="320" y="82" text-anchor="end">With Stash</text>
                 </g>
               </svg>
             </figure>
-            <ul class="cs-features">
-              <li>
-                <h3>Goal</h3>
-                <p>Let people enjoy shopping without spending money they’ll regret.</p>
-              </li>
-              <li>
-                <h3>Challenge</h3>
-                <p>People know the purchase is pretend, and it still has to feel like a real one.</p>
-              </li>
-              <li>
-                <h3>Why it matters</h3>
-                <p>Compulsive shoppers keep paying for a feeling that’s gone moments after checkout.</p>
-              </li>
-            </ul>
           </section>
 
           <section class="cs-section" id="impact">
