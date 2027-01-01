@@ -1948,16 +1948,15 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 
 /* Other apps and the question each answers: .cs-flow without the arrows.
    Only the last one, the gap, gets the teal icon. */
-.cs-apps ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cs-apps ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); margin: 0; padding: 0; list-style: none; }
 .cs-flow.cs-apps li::before,
 .cs-flow.cs-apps li::after { display: none; }
 .cs-apps li:not(.cs-apps__gap) .cs-flow__icon { color: var(--gray-500); }
-.cs-apps__names { margin-top: auto; padding-top: var(--space-sm); color: var(--color-ink); }
+.cs-apps__names { font-weight: var(--weight-regular); }
 .cs-apps__gap .cs-apps__names { color: var(--color-accent); font-weight: var(--weight-label); }
 @media (max-width: 700px) {
   .cs-apps ul { grid-template-columns: 1fr; gap: var(--space-lg); }
-  .cs-apps .cs-flow__icon { grid-row: 1 / span 3; align-self: start; }
-  .cs-apps__names { padding-top: var(--space-xs); }
+  .cs-apps .cs-flow__icon { align-self: start; }
 }
 
 /* Ideas shown as mockups, each with its name and checks, like .cs-proto.
