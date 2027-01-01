@@ -705,10 +705,8 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 .cs-toc__group { display: flex; flex-direction: column; }
 
 /* Only one thing is teal at a time: the chapter, until you reach its first section */
-.cs-toc .cs-toc__group.has-current > a.is-active:not(:hover) {
-  color: var(--color-ink-muted);
-  font-weight: var(--weight-regular);
-}
+.cs-toc .cs-toc__group.has-current > a.is-active { font-weight: var(--weight-regular); }
+.cs-toc .cs-toc__group.has-current > a.is-active:not(:hover) { color: var(--color-ink-muted); }
 
 .cs-toc__subs {
   --fall: cubic-bezier(0.45, 0, 0.1, 1);
