@@ -1534,6 +1534,8 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   margin-top: var(--space-lg);
 }
 
+.cs-section > .cs-learnings + p { margin-top: calc(var(--space-lg) + var(--space-md)); }
+
 .cs-learnings h3 {
   font-size: var(--text-lg);
   line-height: 1.3;
