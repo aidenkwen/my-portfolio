@@ -68,7 +68,7 @@
           <section class="cs-section" id="problem">
             <h2 class="cs-heading">The registration tool made blackjack tournaments harder to run.</h2>
             <p>Staff at the Golden Nugget Las Vegas ran each one like this:</p>
-            <div class="cs-visual cs-flow cs-flow--three">
+            <div class="cs-visual cs-flow cs-flow--three" id="old-process" data-toc="Old process">
               <ol>
                 <li>
                   <svg class="cs-flow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6 1.2 0 2.3.3 3.3.7M15 19l2 2 4-4"/></svg>
@@ -91,7 +91,7 @@
               <video src="/clips/old-tool.mp4" data-poster="/clips/old-tool.jpg" width="1920" height="1080" muted loop playsinline preload="none" data-clip aria-label="Screen recording of the old check-in form, recreated: picking a round from a dropdown of 26 entries, then typing an account number, which brings up a red message that pushes the whole form down"></video>
               <figcaption>A misclick in this dropdown could put a player in the wrong round.</figcaption>
             </figure>
-            <ul class="cs-features">
+            <ul class="cs-features" id="problem-statement" data-toc="Problem statement">
               <li>
                 <h3>The problem</h3>
                 <p>Every round of every tournament sat in one dropdown, so it was easy to register a player in the wrong one. The tool didn’t record seats, either.</p>
@@ -128,7 +128,7 @@
 
           <section class="cs-section" id="final-design">
             <h2 class="cs-heading">Check-in, payment and seating now happen in one place.</h2>
-            <figure class="cs-figure cs-clip cs-captioned">
+            <figure class="cs-figure cs-clip cs-captioned" id="check-in" data-toc="Check-in">
               <video src="/clips/tournament-check-in.mp4" data-poster="/clips/tournament-check-in.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: swiping a player’s card, recording their payment and giving them a random seat"></video>
               <figcaption>Random seat replaced drawing a card from a basket.</figcaption>
             </figure>
@@ -143,7 +143,7 @@
               </figure>
             </div>
 
-            <h3 class="cs-subheading">The seating chart handles preferences, conflicts and last&#8209;minute changes.</h3>
+            <h3 class="cs-subheading" id="seating-chart" data-toc="Seating chart">The seating chart handles preferences, conflicts and last&#8209;minute changes.</h3>
             <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/tournament-preferences.mp4" data-poster="/clips/tournament-preferences.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: typing a seating request in the comments, marking the preferred seats, ruling out a table for a conflict of interest, then picking a random seat"></video>
               <figcaption>Many players have trouble seeing and ask for seat 1 or 6, so staff can mark preferred seats.</figcaption>
@@ -160,7 +160,7 @@
               </figure>
             </div>
 
-            <h3 class="cs-subheading">It’s much harder to put a player in the wrong round.</h3>
+            <h3 class="cs-subheading" id="rounds" data-toc="Rounds">It’s much harder to put a player in the wrong round.</h3>
             <p>Staff choose the tournament first, then see only its rounds.</p>
             <div class="cs-clips">
               <figure class="cs-clip">
@@ -171,7 +171,7 @@
               </figure>
             </div>
 
-            <h3 class="cs-subheading">The totals are ready before the day ends.</h3>
+            <h3 class="cs-subheading" id="totals" data-toc="Totals">The totals are ready before the day ends.</h3>
             <figure class="cs-figure cs-clip cs-captioned">
               <video src="/clips/tournament-balance.mp4" data-poster="/clips/tournament-balance.jpg" width="1920" height="1200" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening the payment totals, then the export"></video>
               <figcaption>Every payment is logged at check&#8209;in, and the tool adds them up.</figcaption>
@@ -181,7 +181,7 @@
           <section class="cs-section" id="decision-1">
             <h2 class="cs-heading">Staff shouldn’t have to enter what the tool can work out.</h2>
             <p>Players are imported as either a pay or a comp, meaning they play for free. The old form kept that separate from how they paid, so staff could record a pay as a comp, or the other way around.</p>
-            <div class="cs-clips">
+            <div class="cs-clips" id="payment" data-toc="Payment">
               <figure class="cs-clip cs-captioned">
                 <img src="/clips/tournament-form-old.jpg" loading="lazy" width="1632" height="1065" alt="The old check-in form, recreated, with two fields outlined: Event Type, filled in with PAY $500, and Payment Type, a dropdown set to Cash" />
                 <figcaption>Before: pay or comp was one field, and cash, credit or chips was another.</figcaption>
@@ -194,7 +194,7 @@
             <p>The import and export still look the same. For invited players, staff just don’t have to sort out pay or comp themselves.</p>
           </section>
 
-          <section class="cs-section" id="decision-2">
+          <section class="cs-section" id="decision-2" data-toc="Off-limits tables">
             <h2 class="cs-heading">A conflict of interest shouldn’t look like a locked table.</h2>
             <p>My first version used the same solid block for both. Now a see&#8209;through pane shows the table is still in play, just not for this player.</p>
             <figure class="cs-figure cs-clip cs-before-after" data-before-after="before">

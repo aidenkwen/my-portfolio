@@ -14,6 +14,7 @@ import { initSwaps } from './motion/swap.js';
 import { initBeforeAfter } from './motion/before-after.js';
 import { initCursor } from './motion/cursor.js';
 import { initPhotoTransition } from './motion/photo-transition.js';
+import { movingDot } from './motion/moving-dot.js';
 import { initNavScroll } from './motion/nav-scroll.js';
 import { initPrefetch } from './motion/prefetch.js';
 import { initClips } from './motion/clips.js';
@@ -64,6 +65,7 @@ function initCtaDemo() {
 // Glides to a section instead of jumping. Longer trips take a little longer
 // (capped), on an ease-in-out so it starts and lands softly.
 let glide = 0;
+let glidingTo = null;
 const glideEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function glideTo(section) {
@@ -74,39 +76,125 @@ function glideTo(section) {
     document.documentElement.scrollHeight - window.innerHeight,
   ));
   history.replaceState(null, '', `#${section.id}`);
-  cancelAnimationFrame(glide);
+  stopGlide();
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(to - from) < 2) {
     window.scrollTo(0, to);
     return;
   }
 
+  glidingTo = section;
   const duration = Math.min(1100, 450 + Math.abs(to - from) * 0.12);
   const start = performance.now();
   const step = (now) => {
     const t = Math.min(1, (now - start) / duration);
     window.scrollTo(0, from + (to - from) * glideEase(t));
     if (t < 1) glide = requestAnimationFrame(step);
+    else glidingTo = null;
   };
   glide = requestAnimationFrame(step);
 }
 
 // A wheel or touch during the glide hands control back straight away.
-const stopGlide = () => cancelAnimationFrame(glide);
+const stopGlide = () => { cancelAnimationFrame(glide); glidingTo = null; };
 window.addEventListener('wheel', stopGlide, { passive: true });
 window.addEventListener('touchstart', stopGlide, { passive: true });
+
+// The circles under a chapter: one for each heading in it marked data-toc.
+// Hovering (or tabbing into) the chapter opens them into a list of names.
+// A list stays open until the pointer leaves the contents or reaches another
+// chapter with its own list, so the links below it don't slip away underneath.
+function initTocSubs(links, sections, onMove) {
+  const nav = document.querySelector('.cs-toc');
+  const groups = [];
+  let timer = 0;
+  const open = (group) => {
+    groups.forEach((g) => g.classList.toggle('is-open', g === group));
+    onMove();
+  };
+  const later = (group, ms) => { clearTimeout(timer); timer = setTimeout(open, ms, group); };
+
+  // A mark belongs to the last chapter that starts before it, so a section of
+  // the page that isn't in the contents counts towards the chapter above it.
+  const marks = [...document.querySelectorAll('.cs-content [data-toc]')];
+  const owner = (mark) => sections.findLastIndex((section) => section
+    && (section.contains(mark) || section.compareDocumentPosition(mark) & Node.DOCUMENT_POSITION_FOLLOWING));
+
+  const subs = links.map((link, i) => {
+    const heads = marks.filter((mark) => owner(mark) === i);
+    if (heads.length < 2) return [];
+    const group = document.createElement('div');
+    const list = document.createElement('ul');
+    group.className = 'cs-toc__group';
+    list.className = 'cs-toc__subs';
+    list.style.setProperty('--n', heads.length);
+    link.replaceWith(group);
+    group.append(link, list);
+    groups.push(group);
+    group.addEventListener('pointerenter', () => later(group, 90));
+    group.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible')) later(group, 0); });
+    return heads.map((head, n) => {
+      const item = document.createElement('li');
+      const a = document.createElement('a');
+      const dot = document.createElement('span');
+      const name = document.createElement('span');
+      item.style.setProperty('--i', n);
+      a.href = `#${head.id}`;
+      dot.className = 'cs-toc__dot';
+      name.className = 'cs-toc__name';
+      name.textContent = head.dataset.toc;
+      a.append(dot, name);
+      item.append(a);
+      list.append(item);
+      a.addEventListener('click', (event) => { event.preventDefault(); glideTo(head); });
+      return { head, a, dot, group, link };
+    });
+  });
+  nav.addEventListener('pointerleave', () => later(null, 160));
+  nav.addEventListener('focusout', (event) => { if (!nav.contains(event.relatedTarget) && !nav.matches(':hover')) later(null, 0); });
+
+  // A section starts at the usual line, or halfway between where it sits when
+  // the stop before it (the chapter, or the section above) is clicked and where
+  // it sits when it's clicked itself. So however short a section is, each click
+  // lands on its own stop.
+  const margin = (el) => parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  const reached = (head, before, line) => {
+    const top = head.getBoundingClientRect().top;
+    const below = top - before.getBoundingClientRect().top;
+    return top <= Math.min(line, (margin(before) + below + margin(head)) / 2);
+  };
+
+  // Within the chapter you're in, the current section is the last one reached.
+  // Returns it, or nothing if you're still at the chapter's heading.
+  // `goal` names it outright, for a click that's still on its way there.
+  const show = (chapter, line, goal) => subs.reduce((found, list, i) => {
+    let at = -1;
+    if (goal) at = list.findIndex(({ head }) => head === goal);
+    else if (i === chapter) list.forEach(({ head }, n) => { if (reached(head, list[n - 1]?.head ?? sections[i], line)) at = n; });
+    list[0]?.group.classList.toggle('has-current', at >= 0);
+    list.forEach(({ a }, n) => {
+      a.classList.toggle('is-current', n === at);
+      if (n === at) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    return list[at] ?? found;
+  }, null);
+  return { show, all: subs.flat() };
+}
 
 function initToc() {
   const links = [...document.querySelectorAll('.cs-toc a')];
   if (!links.length) return;
   const sections = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // One teal circle for the whole list: beside the chapter you're in, then on
+  // the circle of the section you reach. It rides along as a list opens or closes.
+  const subs = initTocSubs(links, sections, () => dot.ride(900));
+  const dot = movingDot(document.querySelector('.cs-toc'), 16);
   let current = -1;
   let frame = 0;
 
   // The active chapter is the last one whose top has passed 30% down the
-  // screen. It's worked out from the scroll position on every frame, so when
-  // the page glides past several chapters the highlight sweeps through each.
+  // screen, worked out from the scroll position on every frame.
   function show(at) {
     current = at;
     links.forEach((a, i) => {
@@ -118,30 +206,6 @@ function initToc() {
     });
   }
 
-  // The highlight walks one chapter at a time toward the target, so a long
-  // jump still sweeps through every chapter in between rather than skipping.
-  let target = -1;
-  let stepTimer = 0;
-  const STEP_MS = 70;
-
-  function setActive(at) {
-    target = at;
-    if (current === -1 || reduced.matches) {
-      show(at);
-      return;
-    }
-    if (stepTimer || at === current) return;
-    const step = () => {
-      if (current === target) {
-        stepTimer = 0;
-        return;
-      }
-      show(current + Math.sign(target - current));
-      stepTimer = setTimeout(step, STEP_MS);
-    };
-    step();
-  }
-
   function update() {
     frame = 0;
     const line = window.innerHeight * 0.3;
@@ -149,7 +213,17 @@ function initToc() {
     sections.forEach((section, i) => {
       if (section && section.getBoundingClientRect().top <= line) at = i;
     });
-    setActive(at);
+    // After a click, only the place clicked lights up, straight away. Lighting
+    // every section the page glides past looked like flickering.
+    if (glidingTo) {
+      const sub = subs.all.find(({ head }) => head === glidingTo);
+      const chapter = sub ? links.indexOf(sub.link) : sections.indexOf(glidingTo);
+      if (chapter >= 0) at = chapter;
+    }
+    if (at !== current) show(at);
+    const sub = subs.show(at, line, glidingTo);
+    if (sub) dot.to(sub.dot, sub.link);
+    else dot.to(links[at]);
   }
 
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

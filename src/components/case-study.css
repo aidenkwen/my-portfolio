@@ -673,14 +673,14 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .cs-back:hover svg { transform: none; } }
 
 .cs-toc {
+  position: relative; /* for its circle (moving-dot.css) */
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
 }
 
-/* Depth: the chapter you're reading comes forward, enlarged and teal; the
-   others stay full size and step back only slightly in tone, the further
-   they are from it.
+/* Depth: the chapter you're reading is teal, with the circle beside it; the
+   others step back only slightly in tone, the further they are from it.
    --depth is each link's distance from the active one (case-study.js). */
 .cs-toc a {
   --depth: 0;
@@ -688,11 +688,10 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
   padding-block: var(--space-2xs);
-  transform-origin: left center;
   opacity: calc(1 - min(var(--depth), 3) * 0.1);
   transition:
     color var(--duration-base) var(--ease-out),
-    transform var(--duration-slow) var(--ease-out),
+    font-weight var(--duration-base) var(--ease-out), /* eases with the color, so it doesn't snap */
     opacity var(--duration-slow) var(--ease-out);
 }
 
@@ -704,8 +703,102 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 .cs-toc a.is-active {
   color: var(--color-accent);
   font-weight: var(--weight-medium);
-  transform: scale(1.12);
 }
+
+/* Chapters with several sections carry a row of circles, one per section; the
+   moving circle (moving-dot.css) sits on the one you're in. On hover they fall
+   into a column one after another, nearest first, like beads slipping off a
+   string, and each name fades in beside its circle once it lands. Closing runs the other way, last first.
+   Built in case-study.js from the headings marked data-toc. */
+.cs-toc__group { display: flex; flex-direction: column; }
+
+/* Only one thing is teal at a time: the chapter, until you reach its first section */
+.cs-toc .cs-toc__group.has-current > a.is-active:not(:hover) {
+  color: var(--color-ink-muted);
+  font-weight: var(--weight-regular);
+}
+
+.cs-toc__subs {
+  --fall: cubic-bezier(0.45, 0, 0.1, 1);
+  position: relative;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  transition: height 380ms var(--fall);
+}
+
+.cs-toc__subs li {
+  position: absolute;
+  inset: 0 0 auto;
+  --back: calc((var(--n) - 1 - var(--i)) * 22ms);
+  height: 28px;
+  transform: translateY(-5px);
+  transition: transform 300ms var(--fall) var(--back);
+}
+
+.cs-toc .cs-toc__subs a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  color: var(--color-ink-muted);
+  opacity: 1;
+  font-weight: var(--weight-regular);
+  transform: none;
+}
+
+.cs-toc__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gray-300);
+  transform: translateX(calc(var(--i) * 13px));
+  transition: transform 300ms var(--fall) var(--back), background-color var(--duration-slow) var(--ease-out);
+}
+
+.cs-toc__name {
+  margin-left: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 120ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.cs-toc .cs-toc__subs a.is-current { color: var(--color-accent); font-weight: var(--weight-medium); }
+.cs-toc .cs-toc__subs a:hover { color: var(--color-accent); }
+.cs-toc__subs a:hover .cs-toc__dot { background: var(--color-accent); }
+
+.cs-toc__group.is-open .cs-toc__subs {
+  height: calc(var(--n) * 28px);
+  pointer-events: auto;
+  transition-duration: 560ms;
+}
+.cs-toc__group.is-open li {
+  transform: translateY(calc(var(--i) * 28px));
+  transition: transform 480ms var(--fall) calc(var(--i) * 50ms);
+}
+.cs-toc__group.is-open .cs-toc__dot {
+  transform: none;
+  transition: transform 480ms var(--fall) calc(var(--i) * 50ms), background-color var(--duration-slow) var(--ease-out);
+}
+.cs-toc__group.is-open .cs-toc__name {
+  opacity: 1;
+  transform: none;
+  transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out);
+  transition-delay: calc(300ms + var(--i) * 50ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-toc__subs,
+  .cs-toc__subs li,
+  .cs-toc__dot,
+  .cs-toc__group .cs-toc__name { transition: none !important; }
+}
+
+.cs-content [data-toc] { scroll-margin-top: calc(var(--nav-height) + var(--space-lg)); }
 
 .cs-section {
   padding-block: var(--space-xl) 0;

@@ -1,0 +1,28 @@
+/* One circle that says where you are: it hangs to the left of the current
+   link and glides to the next one. Used by the nav and by the contents list
+   on case studies (motion/moving-dot.js places it). */
+.moving-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  pointer-events: none;
+  scale: 0;
+  transition: scale var(--duration-slow) var(--ease-out);
+}
+.moving-dot.is-on { scale: 1; }
+
+/* The nav's circle keeps travelling when the page changes (transition.css) */
+.nav-bar .moving-dot.is-on { view-transition-name: nav-dot; }
+::view-transition-group(nav-dot) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease-zoom, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+/* No room between the links on the smallest phones */
+@media (max-width: 359px) {
+  .nav-bar .moving-dot { display: none; }
+}
