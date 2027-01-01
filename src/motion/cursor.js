@@ -7,10 +7,16 @@ import { gsap } from 'gsap';
 // cursor, so it doesn't sit on top of the words. Over anything with data-cursor-text (the projects'
 // "View project"), that text is wiped in beside it from the left, in teal
 // with no background (a mask, not a fade); moving off wipes it back the way
-// it came, right to left, into the dot.
+// it came, right to left, into the dot. Over anything with data-cursor-icon
+// (a screenshot you can enlarge), it splits into two right angles that slide to
+// opposite corners, like an expand icon. They turn inward to close, and merge
+// back into the dot on the way out.
 const OFFSET = 18;   // px from the pointer to the label's left edge
 const SHRUNK = 0.7;  // the dot's scale over something hoverable (20px → 14px)
 const DOT = 20;      // px
+const LINE = 3;      // px, how thick the corners are
+const LINGER = 140;  // ms the corners stay after leaving, so a gap between two pictures doesn't merge them
+const ARM = 9;       // px, the length of each side of a corner
 const BAR = 2;       // px, the bar's width over text (its height is DOT)
 // Anything clickable or hoverable: links, buttons, the hero photo, the animation cards,
 // the artwork strip (all of it, so the dot doesn't pulse at the gaps between pieces)
@@ -34,6 +40,9 @@ export function initCursor() {
 
   const dot = document.createElement('div');
   dot.className = 'cursor';
+  dot.innerHTML = '<svg class="cursor-corners" viewBox="-24 -24 48 48">'
+    + '<path class="cursor-corners__edge" /><path /></svg>';
+  const [edge, corners] = dot.querySelectorAll('path');
   const label = document.createElement('div');
   label.className = 'cursor-label';
   [dot, label].forEach((el) => {
@@ -87,13 +96,52 @@ export function initCursor() {
     });
   }
 
-  // The dot's shape: 'dot', 'small' (over something clickable) or 'bar'
-  // (over text).
+  // The dot's shape: 'dot', 'small' (over something clickable), 'bar' (over
+  // text), or 'expand' / 'close' (two corners).
+  // The corners start as two zero-length lines at the center, as thick as the
+  // dot is wide, which looks exactly like the dot. `split` takes them from there
+  // (0) to the finished corners (1); `turn` spins each around to face in.
+  const mark = { split: 0, turn: 0, size: DOT };
+  function drawCorners() {
+    const { split, turn, size } = mark;
+    const mid = (5.5 + 2.5 * turn) * split; // from the center to the middle of each corner
+    const half = (ARM / 2) * split;
+    const angle = Math.PI * turn;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const at = (x, y, side) => `${(side * (mid + x * cos - y * sin)).toFixed(2)} ${(side * (-mid + x * sin + y * cos)).toFixed(2)}`;
+    const d = [1, -1].map((side) => `M${at(-half, -half, side)}L${at(half, -half, side)}L${at(half, half, side)}`).join('');
+    const line = LINE + (size - LINE) * (1 - split) ** 1.6;
+    corners.setAttribute('d', d);
+    corners.setAttribute('stroke-width', line);
+    edge.setAttribute('d', d);
+    edge.setAttribute('stroke-width', line + 2.5 * split);
+  }
+
   let shape = 'dot';
   function setShape(next) {
     if (next === shape) return;
     shape = next;
     const bar = next === 'bar';
+    const icon = next === 'expand' || next === 'close';
+    if (icon) {
+      if (!dot.classList.contains('is-corners')) {
+        mark.size = dot.offsetWidth;
+        mark.turn = next === 'close' ? 1 : 0;
+        dot.classList.add('is-corners');
+        drawCorners();
+      }
+      gsap.to(mark, {
+        split: 1, size: DOT, turn: next === 'close' ? 1 : 0,
+        duration: reduced ? 0 : 0.42, ease: 'power2.inOut', overwrite: true, onUpdate: drawCorners,
+      });
+    } else if (dot.classList.contains('is-corners')) {
+      gsap.to(mark, {
+        split: 0, duration: reduced ? 0 : 0.3, ease: 'power3.out', overwrite: true,
+        onUpdate: drawCorners,
+        onComplete: () => dot.classList.remove('is-corners'),
+      });
+    }
     gsap.to(dot, {
       width: bar ? BAR : DOT,
       scale: next === 'small' ? SHRUNK : 1,
@@ -121,6 +169,20 @@ export function initCursor() {
     return x >= box.left - 2 && x <= box.right + 2 && y >= box.top && y <= box.bottom;
   }
 
+  let leaving = 0;
+  let after = null; // the shape to take once the corners have lingered
+  function shapeFor(next) {
+    const cornered = shape === 'expand' || shape === 'close';
+    if (!cornered || next === 'expand' || next === 'close') {
+      clearTimeout(leaving);
+      leaving = 0;
+      setShape(next);
+      return;
+    }
+    after = next;
+    if (!leaving) leaving = setTimeout(() => { leaving = 0; setShape(after); }, LINGER);
+  }
+
   let overField = false;
   function react(target, x = last.x, y = last.y) {
     const field = !!target?.closest?.(TEXT_FIELD);
@@ -128,10 +190,13 @@ export function initCursor() {
       overField = field;
       gsap.set(dot, { visibility: field ? 'hidden' : 'visible' });
     }
-    if (target?.closest?.(HOVERABLE)) {
-      setShape('small');
+    const icon = target?.closest?.('[data-cursor-icon]');
+    if (icon) {
+      shapeFor(icon.dataset.cursorIcon);
+    } else if (target?.closest?.(HOVERABLE)) {
+      shapeFor('small');
     } else {
-      setShape(overTextAt(x, y) ? 'bar' : 'dot');
+      shapeFor(overTextAt(x, y) ? 'bar' : 'dot');
     }
     const teal = target?.closest?.(TEAL);
     dot.classList.toggle('is-dark', !!teal && (!teal.matches('.hero__photo') || window.scrollY >= TEAL_SCROLL));

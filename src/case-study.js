@@ -199,8 +199,6 @@ function initToc() {
     current = at;
     links.forEach((a, i) => {
       a.classList.toggle('is-active', i === at);
-      // Each link steps back by its distance from the active chapter.
-      a.style.setProperty('--depth', Math.abs(i - at));
       if (i === at) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });

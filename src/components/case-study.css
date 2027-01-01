@@ -679,26 +679,18 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   gap: var(--space-sm);
 }
 
-/* Depth: the chapter you're reading is teal, with the circle beside it; the
-   others step back only slightly in tone, the further they are from it.
-   --depth is each link's distance from the active one (case-study.js). */
+/* Only the name you leave and the name you reach ever change: the color eases
+   and the weight switches once. Easing the weight, or fading the other names,
+   made the whole list tremble. */
 .cs-toc a {
-  --depth: 0;
   align-self: flex-start;
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
   padding-block: var(--space-2xs);
-  opacity: calc(1 - min(var(--depth), 3) * 0.1);
-  transition:
-    color var(--duration-base) var(--ease-out),
-    font-weight var(--duration-base) var(--ease-out), /* eases with the color, so it doesn't snap */
-    opacity var(--duration-slow) var(--ease-out);
+  transition: color var(--duration-base) var(--ease-out);
 }
 
-.cs-toc a:hover {
-  color: var(--color-accent);
-  opacity: 1;
-}
+.cs-toc a:hover { color: var(--color-accent); }
 
 .cs-toc a.is-active {
   color: var(--color-accent);
@@ -744,9 +736,6 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   height: 100%;
   padding: 0;
   color: var(--color-ink-muted);
-  opacity: 1;
-  font-weight: var(--weight-regular);
-  transform: none;
 }
 
 .cs-toc__dot {

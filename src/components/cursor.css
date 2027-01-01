@@ -29,12 +29,37 @@ html.has-cursor [contenteditable='true'] {
 .cursor {
   width: 20px;   /* DOT in motion/cursor.js */
   height: 20px;
+}
+.cursor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   border-radius: var(--radius-full);
   background: var(--color-accent);
   transition: background-color 0.25s ease;
 }
+/* Over something you can enlarge, the dot is drawn as an SVG instead, so it can
+   split into two corners (motion/cursor.js). The pale edge keeps them visible
+   on teal and dark screenshots. */
+.cursor.is-corners::before { visibility: hidden; }
+.cursor-corners {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  max-width: none;
+  height: 48px;
+  translate: -50% -50%;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cursor.is-corners .cursor-corners { display: block; }
+.cursor-corners__edge { stroke: var(--color-bg); }
 /* Over the teal circle in the nav, where teal on teal would disappear */
-.cursor.is-dark { background: var(--teal-900); }
+.cursor.is-dark::before { background: var(--teal-900); }
 
 /* Revealed and hidden with a clip-path wipe (motion/cursor.js). */
 .cursor-label {

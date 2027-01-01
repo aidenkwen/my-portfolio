@@ -11,7 +11,7 @@ export function initZoom() {
 
   const shade = document.createElement('div');
   shade.className = 'zoom-shade';
-  shade.dataset.cursorText = 'Close';
+  shade.dataset.cursorIcon = 'close';
   document.body.append(shade);
 
   let open = null;
@@ -39,7 +39,7 @@ export function initZoom() {
     open = null;
     if (clicked) el.blur();
     el.classList.remove('is-open');
-    el.dataset.cursorText = 'Enlarge';
+    el.dataset.cursorIcon = 'expand';
     shade.classList.remove('is-open');
     // It stays above the page until it's back in its place
     const done = () => { if (open !== el) el.classList.remove('is-zoomed'); };
@@ -56,7 +56,7 @@ export function initZoom() {
     el.style.setProperty('--zoom-x', `${x}px`);
     el.style.setProperty('--zoom-y', `${y}px`);
     el.classList.add('is-zoomed', 'is-open');
-    el.dataset.cursorText = 'Close';
+    el.dataset.cursorIcon = 'close';
     shade.classList.add('is-open');
   };
 
@@ -69,10 +69,10 @@ export function initZoom() {
     el.classList.toggle('can-zoom', can);
     if (can) {
       el.tabIndex = 0;
-      el.dataset.cursorText = 'Enlarge';
+      el.dataset.cursorIcon = 'expand';
     } else {
       el.removeAttribute('tabindex');
-      delete el.dataset.cursorText;
+      delete el.dataset.cursorIcon;
     }
   });
 
