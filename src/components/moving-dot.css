@@ -22,6 +22,22 @@
   animation-timing-function: var(--ease-zoom, cubic-bezier(0.32, 0.72, 0, 1));
 }
 
+/* Phones: the links sit close together, so the ones before the current link
+   slide left to open a space for the circle */
+@media (min-width: 360px) and (max-width: 640px) {
+  .nav-bar__link {
+    transition: color var(--duration-base) var(--ease-out), translate 380ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .nav-bar__link:has(~ .is-active) { translate: -8px; }
+}
+/* With five links, narrow phones need the titles a little closer */
+@media (min-width: 360px) and (max-width: 374px) {
+  .nav-bar .nav-bar__links:has(> :nth-child(5)) { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar__link { transition: none; }
+}
+
 /* No room between the links on the smallest phones */
 @media (max-width: 359px) {
   .nav-bar .moving-dot { display: none; }
