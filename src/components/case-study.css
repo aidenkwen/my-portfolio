@@ -1024,7 +1024,7 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   border-radius: var(--radius-lg);
 }
 .cs-phone { width: 100%; max-width: 300px; margin-inline: auto; }
-.cs-phone.cs-clip video {
+.cs-phone.cs-clip :is(video, img) {
   padding: 2.4%;
   border: 0;
   border-radius: 16% / 7.5%;
@@ -1942,4 +1942,36 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
   .cs-clips:has(.cs-captioned) { gap: calc(var(--space-lg) + var(--space-md)); }
   .cs-callout { padding: 0; max-width: 30ch; text-align: center; }
   .cs-callout::after { display: none; }
+}
+
+/* Other apps and the question each answers: .cs-flow without the arrows.
+   Only the last one, the gap, gets the teal icon. */
+.cs-apps ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cs-flow.cs-apps li::before,
+.cs-flow.cs-apps li::after { display: none; }
+.cs-apps li:not(.cs-apps__gap) .cs-flow__icon { color: var(--gray-500); }
+.cs-apps__names { margin-top: auto; padding-top: var(--space-sm); color: var(--color-ink); }
+.cs-apps__gap .cs-apps__names { color: var(--color-accent); font-weight: var(--weight-label); }
+@media (max-width: 700px) {
+  .cs-apps ul { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .cs-apps .cs-flow__icon { grid-row: 1 / span 3; align-self: start; }
+  .cs-apps__names { padding-top: var(--space-xs); }
+}
+
+/* Ideas shown as mockups, each with its name and checks, like .cs-proto.
+   The ones that weren't picked are cropped; the one that was is the whole screen. */
+.cs-cutout__art { height: 440px; padding-top: var(--space-lg); overflow: hidden; background: var(--teal-100); border-radius: var(--radius-lg); }
+.cs-cutout__art img { display: block; width: 260px; height: auto; margin-inline: auto; padding: 6px; border-radius: 42px; background: #0b0b0c; box-shadow: 0 0 0 1px #4a4a4e, 0 24px 40px -14px rgb(0 54 58 / 0.32); }
+.cs-cutout--browser .cs-cutout__art { padding-right: var(--space-lg); }
+.cs-cutout--browser img { width: 100%; height: 100%; padding: 0; object-fit: cover; object-position: top right; border-radius: 0 var(--radius-lg) 0 0; box-shadow: 0 24px 40px -14px rgb(0 54 58 / 0.32); }
+.cs-clip.cs-option figcaption { margin-top: var(--space-md); text-align: center; color: var(--cs-body); }
+.cs-option .cs-proto__checks { width: max-content; margin-inline: auto; }
+.cs-cutouts + .cs-phones { margin-top: calc(var(--space-lg) + var(--space-md)); }
+.cs-phones--picked { grid-template-columns: minmax(0, 1fr); }
+.cs-phones--picked .cs-option { display: grid; grid-template-columns: 300px max-content; align-items: center; gap: var(--space-xl); width: auto; max-width: none; }
+.cs-phones--picked.cs-clips .cs-option figcaption { margin: 0; text-align: left; color: var(--gray-600); }
+.cs-phones--picked .cs-option .cs-proto__checks { margin-inline: 0; }
+
+@media (max-width: 700px) {
+  .cs-phones--picked .cs-option { grid-template-columns: minmax(0, 260px); justify-items: center; gap: var(--space-lg); }
 }
