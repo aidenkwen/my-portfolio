@@ -1,8 +1,28 @@
+import { movingDot } from './moving-dot.js';
+
+// The circle beside the current link. Each page marks that link its own way
+// (hero.js as you scroll, the HTML on case studies), so this follows the class.
+function initNavDot(row) {
+  const dot = movingDot(row.parentElement, 14);
+  const follow = () => dot.to(row.querySelector('.is-active'));
+  new MutationObserver(follow).observe(row, { subtree: true, attributeFilter: ['class'] });
+  row.addEventListener('scroll', dot.place, { passive: true });
+  follow();
+  // Arriving at a homepage section from a case study: start at its link, so the
+  // circle travels there with the page change, before the scroll has settled.
+  const arriving = window.location.hash && row.querySelector(`[href="${window.location.hash}"]`);
+  if (arriving && !row.querySelector('.is-active')) {
+    dot.to(arriving);
+    setTimeout(follow, 1200);
+  }
+}
+
 // On the narrowest phones the nav links scroll sideways (nav.css). Mark which
 // edges have more to scroll to, so the fade only shows where it means something.
 export function initNavScroll() {
   const row = document.querySelector('.nav-bar__links');
   if (!row) return;
+  initNavDot(row);
   const update = () => {
     const max = row.scrollWidth - row.clientWidth;
     row.toggleAttribute('data-more-left', max > 1 && row.scrollLeft > 1);

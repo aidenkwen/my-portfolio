@@ -65,7 +65,7 @@
           <section class="cs-section" id="problem">
             <h2 class="cs-heading">For compulsive online shoppers, regret sets in right after paying.</h2>
             <p>I interviewed 15 self-identified compulsive shoppers. For all of them, the good feeling ended at checkout, not when the package arrived. A lot of the time, they didn’t care about what they’d bought and would have gotten rid of it if that were easy.</p>
-            <ul class="cs-features">
+            <ul class="cs-features" id="problem-statement" data-toc="Problem statement">
               <li>
                 <h3>The problem</h3>
                 <p>People were paying for the feeling of shopping, not for what was in the package.</p>
@@ -79,7 +79,7 @@
                 <p>Keep the fun of shopping, but send the money somewhere they won’t regret.</p>
               </li>
             </ul>
-            <h3 class="cs-subheading">The money apps I looked at track, save or plan, but none of them start with the urge to shop.</h3>
+            <h3 class="cs-subheading" id="competitive-analysis" data-toc="Competitive analysis">The money apps I looked at track, save or plan, but none of them start with the urge to shop.</h3>
             <div class="cs-visual cs-flow cs-apps">
               <ul>
                 <li>
@@ -105,7 +105,7 @@
               </ul>
             </div>
             <p>Stash starts there. It redirects the energy people put into shopping toward saving. They browse and check out like in a real store, but the money goes in a jar and the package never arrives.</p>
-            <figure class="cs-visual cs-feeling" role="img" aria-label="Sketch of how shopping feels. The good feeling builds from browsing to choosing and peaks at checkout. With regular shopping it crashes into regret right after paying, lifts a little when the package arrives, then steadily sinks again. With Stash it keeps rising until they reach their savings goal. The regular shopping line is based on a participant’s drawing.">
+            <figure class="cs-visual cs-feeling" id="empathy-mapping" data-toc="Empathy mapping" role="img" aria-label="Sketch of how shopping feels. The good feeling builds from browsing to choosing and peaks at checkout. With regular shopping it crashes into regret right after paying, lifts a little when the package arrives, then steadily sinks again. With Stash it keeps rising until they reach their savings goal. The regular shopping line is based on a participant’s drawing.">
               <svg class="cs-feeling__art cs-feeling__art--wide" viewBox="0 -14 836 312" aria-hidden="true">
                 <defs>
                   <linearGradient id="feel-wide-good" x1="0" x2="0" y1="2" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="var(--teal-300)" stop-opacity="0.55" /><stop offset="1" stop-color="var(--teal-300)" stop-opacity="0.04" /></linearGradient>
@@ -229,7 +229,7 @@
 
           <section class="cs-section" id="final-design">
             <h2 class="cs-heading">You check out like you would anywhere else, and the money lands in a jar.</h2>
-            <div class="cs-clips cs-phones">
+            <div class="cs-clips cs-phones" id="shop" data-toc="Shop">
               <figure class="cs-clip cs-phone">
                 <video src="/clips/stash-checkout.mp4" data-poster="/clips/stash-checkout.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: scrolling the shop, opening a pair of shoes and stashing them, then coins dropping into the Japan Trip jar"></video>
               </figure>
@@ -238,7 +238,7 @@
               </figure>
             </div>
 
-            <h3 class="cs-subheading">You drag the jar to choose how much to save.</h3>
+            <h3 class="cs-subheading" id="save" data-toc="Save">You drag the jar to choose how much to save.</h3>
             <p>You can still tap a set amount, but buttons and typing in a number don’t feel like handling your own money. Dragging raises the level in the jar, so you see how much you’re adding before the coins drop in. People said it made saving feel like a game.</p>
             <div class="cs-clips cs-phones cs-phones--three">
               <figure class="cs-clip cs-phone">
@@ -252,7 +252,7 @@
               </figure>
             </div>
 
-            <h3 class="cs-subheading">Looking back shows you how you shop.</h3>
+            <h3 class="cs-subheading" id="insights" data-toc="Insights">Looking back shows you how you shop.</h3>
             <div class="cs-clips cs-phones cs-phones--three">
               <figure class="cs-clip cs-phone">
                 <video src="/clips/stash-months.mp4" data-poster="/clips/stash-months.jpg" width="744" height="1612" muted loop playsinline preload="none" data-clip aria-label="Screen recording: opening Insights and switching between August, September and November"></video>
@@ -268,7 +268,7 @@
 
           <section class="cs-section" id="decision-1">
             <h2 class="cs-heading">Stash had to feel like shopping and look like progress.</h2>
-            <h3 class="cs-subheading">Items could come from a Chrome extension, an AI prompt, or a photo you take.</h3>
+            <h3 class="cs-subheading" id="adding-items" data-toc="Adding items">Items could come from a Chrome extension, an AI prompt, or a photo you take.</h3>
             <ul class="cs-features">
               <li>
                 <h4>What I chose</h4>
@@ -317,12 +317,12 @@
               </figure>
             </div>
 
-            <h3 class="cs-subheading">Once I knew what shape Stash would take, I explored different options between Figma and Claude&nbsp;Code.</h3>
+            <h3 class="cs-subheading" id="figma-file" data-toc="Figma file">Once I knew what shape Stash would take, I explored different options between Figma and Claude&nbsp;Code.</h3>
             <figure class="cs-clip">
               <video src="/clips/stash-figma.mp4" data-poster="/clips/stash-figma.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Moving through the explorations in the Stash Figma file: gray wireframes and color screens trying other ways to do the shop, checkout, jars, insights, listing an item and a pretend delivery"></video>
             </figure>
 
-            <h3 class="cs-subheading">A goal could be a ring, a bar, a ruler, or a jar where the coins shrink to fit.</h3>
+            <h3 class="cs-subheading" id="goals" data-toc="Goals">A goal could be a ring, a bar, a ruler, or a jar where the coins shrink to fit.</h3>
             <ul class="cs-features">
               <li>
                 <h4>What I chose</h4>
@@ -337,7 +337,7 @@
               <video src="/clips/stash-goal-figma.mp4" data-poster="/clips/stash-goal-figma.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Moving across Figma explorations for showing a savings goal: a ring, progress bars, a jar with a ruler, and a jar whose coins get smaller as the goal goes from $800 to $1,200"></video>
             </figure>
 
-            <h3 class="cs-subheading">A purchase could become a ticket, a stack of receipts, or separate receipts to swipe through.</h3>
+            <h3 class="cs-subheading" id="receipts" data-toc="Receipts">A purchase could become a ticket, a stack of receipts, or separate receipts to swipe through.</h3>
             <ul class="cs-features">
               <li>
                 <h4>What I chose</h4>
@@ -352,7 +352,7 @@
               <video src="/clips/stash-receipts-figma.mp4" data-poster="/clips/stash-receipts-figma.jpg" width="1440" height="900" muted loop playsinline preload="none" data-clip aria-label="Moving across Figma explorations for showing purchases: a checkout sheet, a ticket in the jar’s color, a receipt for every item, a receipt for each jar, and stamped receipts to swipe through"></video>
             </figure>
 
-            <h3 class="cs-subheading">An order could be tracked step by step, followed on a map, or left at your door.</h3>
+            <h3 class="cs-subheading" id="delivery" data-toc="Delivery">An order could be tracked step by step, followed on a map, or left at your door.</h3>
             <ul class="cs-features">
               <li>
                 <h4>What I chose</h4>
