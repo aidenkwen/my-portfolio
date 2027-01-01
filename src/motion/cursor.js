@@ -40,9 +40,8 @@ export function initCursor() {
 
   const dot = document.createElement('div');
   dot.className = 'cursor';
-  dot.innerHTML = '<svg class="cursor-corners" viewBox="-24 -24 48 48">'
-    + '<path class="cursor-corners__edge" /><path /></svg>';
-  const [edge, corners] = dot.querySelectorAll('path');
+  dot.innerHTML = '<svg class="cursor-corners" viewBox="-24 -24 48 48"><path /></svg>';
+  const corners = dot.querySelector('path');
   const label = document.createElement('div');
   label.className = 'cursor-label';
   [dot, label].forEach((el) => {
@@ -114,8 +113,6 @@ export function initCursor() {
     const line = LINE + (size - LINE) * (1 - split) ** 1.6;
     corners.setAttribute('d', d);
     corners.setAttribute('stroke-width', line);
-    edge.setAttribute('d', d);
-    edge.setAttribute('stroke-width', line + 2.5 * split);
   }
 
   let shape = 'dot';

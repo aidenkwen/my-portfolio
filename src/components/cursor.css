@@ -39,8 +39,7 @@ html.has-cursor [contenteditable='true'] {
   transition: background-color 0.25s ease;
 }
 /* Over something you can enlarge, the dot is drawn as an SVG instead, so it can
-   split into two corners (motion/cursor.js). The pale edge keeps them visible
-   on teal and dark screenshots. */
+   split into two corners (motion/cursor.js). */
 .cursor.is-corners::before { visibility: hidden; }
 .cursor-corners {
   display: none;
@@ -57,7 +56,6 @@ html.has-cursor [contenteditable='true'] {
   stroke-linejoin: round;
 }
 .cursor.is-corners .cursor-corners { display: block; }
-.cursor-corners__edge { stroke: var(--color-bg); }
 /* Over the teal circle in the nav, where teal on teal would disappear */
 .cursor.is-dark::before { background: var(--teal-900); }
 
