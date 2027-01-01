@@ -4,7 +4,8 @@ import { movingDot } from './moving-dot.js';
 // (hero.js as you scroll, the HTML on case studies), so this follows the class.
 function initNavDot(row) {
   const dot = movingDot(row.parentElement, 14);
-  const follow = () => dot.to(row.querySelector('.is-active'));
+  // On phones the links slide apart to let it in (moving-dot.css): stay with them.
+  const follow = () => { dot.to(row.querySelector('.is-active')); dot.ride(500); };
   new MutationObserver(follow).observe(row, { subtree: true, attributeFilter: ['class'] });
   row.addEventListener('scroll', dot.place, { passive: true });
   follow();
