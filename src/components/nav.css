@@ -36,9 +36,9 @@
 }
 
 /* The divider under the nav. A real element, not a shadow on the
-   background, so that it can fade on its own: in and out as the homepage
-   scrolls off and back to the very top, and across a page change
-   (transition.css), slowly enough not to look sudden. */
+   background, so that it can fade on its own: on the homepage with the
+   scroll, once the photo is clear of it (motion/hero.js), and across a page
+   change (transition.css), slowly enough not to look sudden. */
 .nav-bar__line {
   position: absolute;
   left: 0;

@@ -1,18 +1,17 @@
-import { SHRINK, carried, holdLength, progress, scrollFrames } from './square-path.js';
+import { carried, holdLength, progress, scrollFrames } from './square-path.js';
 
 // The period at the end of the hero sentence is the nav's circle. Like the photo, it
-// first shrinks down to its size in the nav, while the hero waits. Then it goes up
-// with the sentence like any period. As it reaches the nav a copy in the nav takes over,
-// carries on up into the clear strip under the links, slides across, and goes up
-// into its place beside the first link, where the nav's own circle (nav-scroll.js)
-// takes over in turn. Scrolling back to the top reverses it. With reduced motion,
-// and on the smallest phones, where the nav has no circle, it's just a period.
+// first shrinks to its size in the nav, while the hero waits. Then it goes up
+// with the sentence like any period. As it reaches the nav a copy in the nav takes
+// over, lands on the nav's line, rolls along it under the links, and hops up into its
+// place beside the first link, where the nav's own circle (nav-scroll.js) takes over in
+// turn. Scrolling back to the top reverses it. With reduced motion, and on the smallest
+// phones, where the nav has no circle, it's just a period.
 const SIZE = 7;      // the nav circle's (moving-dot.css)
 const GAP = 14;      // from its left edge to the link (nav-scroll.js)
-const STRIP = 8;     // px above the nav's lower edge, clear of the links
 const SETTLE = 6;    // px over which it stops going up
-const ACROSS = 200;  // px of scroll it takes to slide across and into place…
-const LAST = 0.84;   // …and the share of that at which it turns up
+const ACROSS = 220;  // px of scroll it takes to roll across and into place…
+const LAST = 0.84;   // …and the share of that at which it hops up
 const SPARE = 12;    // px before where a click on the first link scrolls to, by which it's in place
 
 let landsAt = 0;
@@ -39,7 +38,7 @@ export function initPeriodDot() {
   let handover = 0;
   let frameAt = null;
   let shrunk = 1; // its size in the nav, as a share of its size in the sentence
-  const shrinkAt = (scroll) => `scale(${1 + (shrunk - 1) * progress(scroll, 0, SHRINK)})`;
+  const shrinkAt = (scroll) => `scale(${1 + (shrunk - 1) * progress(scroll, 0, holdLength())})`;
 
   const update = () => {
     if (!frameAt) return;
@@ -68,7 +67,7 @@ export function initPeriodDot() {
     const l = link.getBoundingClientRect();
     const to = { x: l.left - GAP + SIZE / 2, y: l.top + l.height / 2 };
     const edge = nav.getBoundingClientRect().bottom;
-    const strip = edge - STRIP;
+    const strip = edge - SIZE / 2; // resting on the line
     const rise = carried(from.y, strip, SETTLE);
 
     handover = hold + from.y - edge - SIZE / 2 - 2; // just before the nav would cover it
@@ -96,7 +95,7 @@ export function initPeriodDot() {
         flyer.animate(scrollFrames(lands, max, frameAt), options),
         flyer.animate(swap(0, 1), options),
         dot.animate(swap(1, 0), options),
-        dot.animate(scrollFrames(SHRINK, max, (at) => ({ transform: shrinkAt(at) })), options),
+        dot.animate(scrollFrames(holdLength(), max, (at) => ({ transform: shrinkAt(at) })), options),
       ];
     } else update();
     document.dispatchEvent(new Event('period:ready'));

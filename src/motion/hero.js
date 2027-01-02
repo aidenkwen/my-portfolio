@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Vara from 'vara';
-import { SHRINK, carried, holdLength, progress, scrollFrames } from './square-path.js';
+import { carried, holdLength, progress, scrollFrames, setHold } from './square-path.js';
 import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, introStarted, isReturning, wasHurried } from './reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -52,35 +52,44 @@ export function initHeroAnimation() {
 
 // ── Hero photo: glides into the nav as the page scrolls ──
 //
-// The photo above the headline first shrinks down to the plain teal ball the nav
-// has, its drawing fading as it does, and slides left over the words, while the hero
-// waits (--hero-hold in hero.css). Then it goes straight up with the headline, at the
-// same speed, and settles into its place in the nav. On phones it's already under its
-// place, so the hero doesn't wait and it only goes up. Then it's hidden and the nav's
-// circle shown in its place; scrolling back up reverses it. With reduced motion, both
-// simply stay put.
-const SETTLE = 24;                // px over which it slows to a stop in the nav
-const DRAWING_FADE = [0.15, 0.9]; // the share of the shrinking over which the drawing fades
-let shrinkDistance = 0; // px of scroll until it's a ball; 0 if it stays put
-let dockedAt = 0;       // px of scroll until it's in the nav
+// As the page starts to scroll the hero waits (--hero-hold in hero.css) while the photo
+// above the headline shrinks down onto its bottom edge, its drawing fading, to a plain
+// teal ball the size of the one in the nav, and moves left over the headline until it's
+// under its corner; the period shrinks meanwhile (period-dot.js). Then it lifts off
+// gently and goes up with the headline into its place. The nav's line fades in with the
+// scroll, not over time, so that however fast it goes the ball is clear of it before it
+// shows, and it shows before the headline gets there. Partway through the shrinking,
+// once it's plain, the nav's own circle takes over from the photo. Scrolling back up
+// reverses it. With reduced motion, both simply stay put, and the hero doesn't wait.
+const SHRINK = 130;              // px of scroll it takes to shrink
+const MOVES = 100;               // px of scroll at which it starts to move left, as it settles
+const SPEED = 3.6;               // px it moves left for each px of scroll…
+const MOVE = [60, 165];          // …over at least and at most this many px of scroll
+const LIFT = 8;                  // px it ends up behind the headline from lifting off gently
+const SETTLE = 14;               // px over which it slows to a stop in the nav
+const LINE_FADE = 14;            // px of scroll over which the nav's line fades in
+const TAKEOVER = 2;              // the nav's circle takes over at this many times its size
+const DRAWING_FADE = [0.1, 0.9]; // the share of the way there over which the drawing fades
+let handedOver = 0;              // px of scroll until the nav's circle takes over; 0 if it stays put
 
 function initPhotoDock() {
   const photo = document.querySelector('.hero__photo');
   const navHome = document.querySelector('.nav-bar__home');
   if (!photo || !navHome) return;
   const drawing = photo.querySelector('img');
+  const line = document.querySelector('.nav-bar__line');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let from = null; // the photo's own place on the page, untransformed
   let to = null;   // the nav photo's place in the window
-  let distance = 1;
-  let edgesAt = null; // its left and top in the window, at a scroll position and size
-  let hold = 0;
-  const moved = (scroll) => Math.max(0, scroll - hold);
+  let end = 1;     // px of scroll until it's in place
+  let lineFrom = 0; // px of scroll at which the ball is clear of the nav's line
+  let ballAt = null; // its centre and size, at a scroll position
+  const moved = (scroll) => Math.max(0, scroll - holdLength());
 
   function measure() {
     photo.style.transform = '';
-    hold = holdLength();
+    navHome.style.transform = '';
     const p = photo.getBoundingClientRect();
     // Leave out any move the intro (reveal.js) has on the wrapper right now.
     const shift = new DOMMatrixReadOnly(getComputedStyle(photo.parentElement).transform);
@@ -93,30 +102,50 @@ function initPhotoDock() {
     };
     const n = navHome.getBoundingClientRect();
     to = { top: n.top, left: n.left, size: n.width };
-    const centre = from.left + from.size / 2;
-    const across = to.left + to.size / 2 - centre;
-    const aligned = Math.abs(from.left - to.left) < 1; // on phones: its left edge stays put
+    const x = from.left + from.size / 2;
+    const toX = to.left + to.size / 2;
     const bottom = from.top + from.size;
-    const end = to.top + to.size;
-    const rise = carried(bottom, end, SETTLE);
-    edgesAt = (scroll, size) => ({
-      left: aligned ? from.left : centre + across * progress(scroll, SHRINK * 0.7, hold) - size / 2,
-      top: rise(moved(scroll)) - size,
+    const toBottom = to.top + to.size;
+    const hold = Math.round(MOVES + Math.min(MOVE[1], Math.max(MOVE[0], Math.abs(x - toX) / SPEED)));
+    if (holdLength() !== hold) {
+      setHold(hold);
+      ScrollTrigger.refresh(); // everything below has moved
+    }
+    const rise = carried(bottom, toBottom, SETTLE);
+    const lifted = (gone) => (gone < 2 * LIFT ? gone ** 2 / (4 * LIFT) : gone - LIFT);
+    end = hold + LIFT + bottom - toBottom + SETTLE;
+    // Shrinking by the same share for each px, not the same amount, looks even. Both
+    // moves start and stop softly, so that it has settled before it lifts off.
+    const soft = (p) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, p)))) / 2;
+    const sizeAt = (scroll) => from.size * (to.size / from.size) ** soft(scroll / SHRINK);
+    handedOver = SHRINK;
+    while (handedOver > 1 && sizeAt(handedOver) < to.size * TAKEOVER) handedOver--;
+    ballAt = (scroll) => ({
+      x: x + (toX - x) * soft((scroll - MOVES) / (hold - MOVES)),
+      y: rise(lifted(moved(scroll))) - sizeAt(scroll) / 2,
+      size: sizeAt(scroll),
     });
-    distance = hold + bottom - end + SETTLE;
-    shrinkDistance = SHRINK;
-    dockedAt = distance;
+    const edge = line.getBoundingClientRect().top;
+    lineFrom = hold;
+    while (lineFrom < end && ballAt(lineFrom).y + to.size / 2 > edge) lineFrom++;
   }
 
-  // Where the photo is drawn at a given scroll position: it starts in its own
-  // place and ends exactly on the nav photo.
-  function transformAt(scroll) {
-    const size = from.size + (to.size - from.size) * progress(scroll, 0, SHRINK);
-    const { left, top } = edgesAt(scroll, size);
-    const x = left - from.left;
-    const y = top - from.top + moved(scroll); // + moved: undoes the hero's own move
-    return `translate(${x}px, ${y}px) scale(${size / from.size})`;
+  // The hero's photo at a scroll position, until the nav's circle takes over
+  function heroAt(scroll) {
+    const { x, y, size } = ballAt(scroll);
+    // + moved: undoes the hero's own move
+    return `translate(${x - size / 2 - from.left}px, ${y - size / 2 - from.top + moved(scroll)}px) scale(${size / from.size})`;
   }
+
+  // The nav's circle, from then on
+  function navAt(scroll) {
+    const { x, y, size } = ballAt(Math.max(scroll, handedOver));
+    return `translate(${x - to.left - to.size / 2}px, ${y - to.top - to.size / 2}px) scale(${size / to.size})`;
+  }
+
+  const drawingAt = (scroll) => 1 - Math.min(1, Math.max(0, (scroll / handedOver - DRAWING_FADE[0]) / (DRAWING_FADE[1] - DRAWING_FADE[0])));
+
+  const lineAt = (scroll) => Math.min(1, Math.max(0, (scroll - lineFrom) / LINE_FADE));
 
   // Preferred: a scroll-driven animation. The browser moves the photo in
   // step with the scroll itself, so it can't trail the page by a frame the
@@ -132,28 +161,22 @@ function initPhotoDock() {
       // The timeline runs over the whole page's scroll, so the dock is placed
       // as a share of it, and rebuilt whenever the page's height changes.
       const max = document.scrollingElement.scrollHeight - window.innerHeight;
-      if (max <= distance) return;
-      const end = distance / max;
-      const frames = scrollFrames(distance, max, (at) => ({ transform: transformAt(at), opacity: 1 })).slice(0, -1);
-      const last = frames[frames.length - 1].transform;
-      // Once it lands, the photo hands over to the nav's own photo.
-      frames.push({ offset: Math.min(1, end + 1e-4), transform: last, opacity: 0 });
-      frames.push({ offset: 1, transform: last, opacity: 0 });
-      const handover = [
-        { offset: 0, opacity: 0 },
-        { offset: end, opacity: 0 },
-        { offset: Math.min(1, end + 1e-4), opacity: 1 },
-        { offset: 1, opacity: 1 },
-      ];
+      if (max <= end) return;
+      const options = { timeline, fill: 'both' };
+      const at = handedOver / max;
+      const swap = (a, b) => [{ offset: 0, opacity: a }, { offset: at, opacity: a }, { offset: at, opacity: b }, { offset: 1, opacity: b }];
       animations = [
-        photo.animate(frames, { timeline, fill: 'both' }),
-        navHome.animate(handover, { timeline, fill: 'both' }),
-        drawing.animate([
-          { offset: 0, opacity: 1 },
-          { offset: (DRAWING_FADE[0] * SHRINK) / max, opacity: 1 },
-          { offset: (DRAWING_FADE[1] * SHRINK) / max, opacity: 0 },
-          { offset: 1, opacity: 0 },
-        ], { timeline, fill: 'both' }),
+        photo.animate(scrollFrames(handedOver, max, (scroll) => ({ transform: heroAt(Math.min(scroll, handedOver)) })), options),
+        photo.animate(swap(1, 0), options),
+        navHome.animate(scrollFrames(end, max, (scroll) => ({ transform: navAt(scroll) })), options),
+        navHome.animate(swap(0, 1), options),
+        line.animate([
+          { offset: 0, opacity: 0 },
+          { offset: lineFrom / max, opacity: 0 },
+          { offset: (lineFrom + LINE_FADE) / max, opacity: 1 },
+          { offset: 1, opacity: 1 },
+        ], options),
+        drawing.animate(scrollFrames(handedOver, max, (scroll) => ({ opacity: drawingAt(scroll) })), options),
       ];
     }
 
@@ -182,12 +205,15 @@ function initPhotoDock() {
   // Fallback (browsers without scroll-driven animations): follow the scroll.
   function update() {
     if (!from) measure();
-    photo.style.transform = transformAt(window.scrollY);
-    const [start, end] = DRAWING_FADE;
-    drawing.style.opacity = 1 - Math.min(1, Math.max(0, (window.scrollY / SHRINK - start) / (end - start)));
-    const docked = window.scrollY >= distance;
-    photo.style.visibility = docked ? 'hidden' : '';
-    navHome.style.opacity = docked ? '' : '0';
+    const scroll = window.scrollY;
+    const there = scroll >= handedOver;
+    photo.style.transform = heroAt(Math.min(scroll, handedOver));
+    photo.style.visibility = there ? 'hidden' : '';
+    navHome.style.transform = navAt(scroll);
+    navHome.style.opacity = there ? '1' : '0';
+    drawing.style.opacity = drawingAt(scroll);
+    line.style.transition = 'none';
+    line.style.opacity = lineAt(scroll);
   }
   window.addEventListener('scroll', update, { passive: true });
   let lastWidth = window.innerWidth;
@@ -266,8 +292,8 @@ function initPhotoPixels() {
   // reaches the nav before the wave has run back, and the photo would snap to
   // the nav's drawing; so the scroll itself pushes the wave back too.
   function scrollLimit() {
-    if (!shrinkDistance) return 1;
-    const gone = Math.max(WAVE_SCROLL + 1, shrinkDistance * WAVE_GONE);
+    if (!handedOver) return 1;
+    const gone = Math.max(WAVE_SCROLL + 1, handedOver * WAVE_GONE);
     return 1 - Math.min(1, Math.max(0, (window.scrollY - WAVE_SCROLL) / (gone - WAVE_SCROLL)));
   }
 
@@ -727,7 +753,7 @@ function initNav() {
     const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     if (atBottom) index = sections.length - 1;
     links.forEach((link, i) => link.classList.toggle('is-active', i === index));
-    hero.classList.toggle('is-flying', window.scrollY < dockedAt);
+    hero.classList.toggle('is-flying', window.scrollY < handedOver);
     // On phones the links row can scroll sideways; keep the active one in view.
     const row = links[0]?.parentElement;
     if (index !== lastIndex && index >= 0 && row && row.scrollWidth > row.clientWidth) {
