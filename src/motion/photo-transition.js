@@ -7,7 +7,6 @@
 // page being left (pageswap) and on the page arriving (pagereveal); the
 // browser then animates the one into the other.
 const NAME = 'profile-photo';
-const SHRINK = 0.25; // the share of the move spent shrinking or growing
 
 function photoOnScreen() {
   const hero = document.querySelector('.hero__photo');
@@ -31,14 +30,16 @@ function namePhoto(e) {
 }
 
 // The browser would slide it diagonally. Give it the moves it makes when the homepage
-// scrolls (hero.js) instead: shrink down, go left, go up; and the reverse coming back.
+// scrolls (hero.js) instead: shrink down, go left, and go up into
+// place; and the reverse coming back.
 // They're written as CSS before the new page's first frame: changing the browser's own
 // animation once it has started is too late, and showed as a diagonal start and a jump.
 const KEY = 'photo-place';
+const SHRINK = 0.25; // the share of the time spent shrinking or growing
 
 function placeOf(el) {
   const r = el.getBoundingClientRect();
-  return { left: r.left, x: r.left + r.width / 2, y: r.top + r.height / 2, size: r.width };
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2, size: r.width };
 }
 
 function leave() {
@@ -58,17 +59,16 @@ function squareOff(e) {
   try { a = JSON.parse(sessionStorage.getItem(KEY)); } catch { /* as above */ }
   if (!el || !a) return;
   const b = placeOf(el);
-  // The same place, or straight up and down already (phones)
-  if (Math.abs(a.size - b.size) < 1 || Math.abs(a.left - b.left) < 1) return;
+  if (Math.abs(a.size - b.size) < 1) return; // the same place
   const [nav, hero] = a.size < b.size ? [a, b] : [b, a];
-  const small = { ...hero, y: hero.y + (hero.size - nav.size) / 2, size: nav.size };
+  const small = { x: hero.x, y: hero.y + (hero.size - nav.size) / 2, size: nav.size };
   const corner = { ...small, x: nav.x };
   const across = Math.abs(hero.x - nav.x);
-  const turn = SHRINK + (1 - SHRINK) * (across / (across + Math.abs(small.y - nav.y)));
+  const turn = SHRINK + (1 - SHRINK) * Math.max(0.2, across / (across + small.y - nav.y));
+  const steps = [0, SHRINK, turn, 1]; // the share of the time at which each move ends
+  const stops = [hero, small, corner, nav];
   const frame = (p, at) => `${(at * 100).toFixed(2)}% { transform: translate(${p.x - p.size / 2}px, ${p.y - p.size / 2}px); width: ${p.size}px; height: ${p.size}px; }`;
-  const frames = hero === a
-    ? [frame(hero, 0), frame(small, SHRINK), frame(corner, turn), frame(nav, 1)]
-    : [frame(nav, 0), frame(corner, 1 - turn), frame(small, 1 - SHRINK), frame(hero, 1)];
+  const frames = stops.map((p, i) => frame(p, hero === a ? steps[i] : 1 - steps[i]));
   const path = document.createElement('style');
   path.id = 'photo-path';
   path.textContent = `@keyframes photo-path { ${frames.join(' ')} }

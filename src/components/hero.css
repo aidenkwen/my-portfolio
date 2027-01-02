@@ -17,28 +17,22 @@
   overflow: hidden;
 }
 
-/* As the page starts to scroll the hero waits, for --hero-hold, while its photo
-   shrinks and slides over the headline (motion/hero.js). Until the photo has landed
-   the hero is above the nav, since it flies over it; by the time the headline gets
-   there, it's back underneath. */
+/* As the page starts to scroll the hero waits, for --hero-hold, while its photo and
+   period shrink (motion/hero.js sets how long that takes). Until the nav's circle
+   takes over from the photo the hero is above the nav, since the photo can start
+   partly over it. */
 .hero-hold::after {
   content: '';
   display: block;
   height: var(--hero-hold, 0px);
 }
-@media (min-width: 641px) {
-  .hero-hold { --hero-hold: 160px; }
-  .hero {
-    position: sticky;
-    top: 0;
-    pointer-events: none; /* lets clicks through to the nav */
-  }
-  .hero.is-flying { z-index: calc(var(--z-nav) + 1); }
-  .hero__intro { pointer-events: auto; }
+.hero {
+  position: sticky;
+  top: 0;
+  pointer-events: none; /* lets clicks through to the nav */
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-hold { --hero-hold: 0px; }
-}
+.hero.is-flying { z-index: calc(var(--z-nav) + 1); }
+.hero__intro { pointer-events: auto; }
 
 /* Always on one line; on phones the blank is on a line of its own below it. */
 .hero__sentence {
