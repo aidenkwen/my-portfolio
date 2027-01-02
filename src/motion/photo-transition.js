@@ -32,14 +32,17 @@ function namePhoto(e) {
 // The browser would slide it diagonally. Give it the moves it makes when the homepage
 // scrolls (hero.js) instead: shrink down, go left, and go up into
 // place; and the reverse coming back.
-// The browser still does its own slide, and this only adds the way off that line, which is
-// nothing at both ends. So it always leaves from and lands on the right spot: on phones the
-// browser counts from behind its address bar, not from the top of the page, and a path in
-// the page's own numbers missed by that much and then jumped.
+// It's one circle all the way: a plain teal one the size of the big photo, moved and scaled
+// into place, with the drawing fading in or out on it. Left to itself the browser stretches
+// and blends two pictures of it, a small and a big one, by changing their width and height,
+// and iPhones flickered between circles of different sizes.
+// Its places are worked out from where the browser puts the new one, which is always right,
+// even where it counts from behind a phone's address bar.
 // It's written as CSS before the new page's first frame: changing the browser's own
 // animation once it has started is too late, and showed as a diagonal start and a jump.
 const KEY = 'photo-place';
 const SHRINK = 0.25; // the share of the time spent shrinking or growing
+const TIME = 700; // ms
 const FRAMES = 48;
 const mix = (a, b, t) => a + (b - a) * t;
 const inOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
@@ -84,16 +87,27 @@ function squareOff(e) {
   const frames = Array.from({ length: FRAMES + 1 }, (_, i) => {
     const t = i / FRAMES;
     const p = along(hero === a ? t : 1 - t);
-    // The top left corner of the browser's own slide, at the same moment
-    const left = mix(a.x - a.size / 2, b.x - b.size / 2, t);
-    const top = mix(a.y - a.size / 2, b.y - b.size / 2, t);
-    return `${(t * 100).toFixed(3)}% { transform: translate(${(p.x - p.size / 2 - left).toFixed(2)}px, ${(p.y - p.size / 2 - top).toFixed(2)}px); width: ${p.size.toFixed(2)}px; height: ${p.size.toFixed(2)}px; }`;
+    const left = p.x - p.size / 2 - (b.x - b.size / 2);
+    const top = p.y - p.size / 2 - (b.y - b.size / 2);
+    return `${(t * 100).toFixed(3)}% { transform: translate(${left.toFixed(2)}px, ${top.toFixed(2)}px) scale(${(p.size / hero.size).toFixed(5)}); }`;
   });
+  const arriving = hero === b;
+  const [drawn, plain] = arriving ? ['new', 'old'] : ['old', 'new'];
   const path = document.createElement('style');
   path.id = 'photo-path';
   path.textContent = `@keyframes photo-path { ${frames.join(' ')} }
-    ::view-transition-group(${NAME}) { animation-timing-function: linear; }
-    ::view-transition-image-pair(${NAME}) { inset: 0 auto auto 0; animation: photo-path 700ms linear both; }`;
+    @keyframes photo-drawing { from { opacity: 0; } to { opacity: 1; } }
+    ::view-transition-group(${NAME}) { animation: none; }
+    ::view-transition-image-pair(${NAME}) {
+      inset: 0 auto auto 0; width: ${hero.size}px; height: ${hero.size}px;
+      border-radius: 50%; background: ${getComputedStyle(el).backgroundColor};
+      transform-origin: 0 0; animation: photo-path ${TIME}ms linear both;
+    }
+    ::view-transition-${plain}(${NAME}) { display: none; }
+    ::view-transition-${drawn}(${NAME}) {
+      mix-blend-mode: normal;
+      animation: photo-drawing ${TIME * SHRINK}ms linear ${arriving ? TIME * (1 - SHRINK) : 0}ms both ${arriving ? 'normal' : 'reverse'};
+    }`;
   document.head.append(path);
   e.viewTransition.finished.finally(() => path.remove());
 }
