@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Vara from 'vara';
-import { carried, holdLength, progress, scrollFrames } from './square-path.js';
+import { SHRINK, carried, holdLength, progress, scrollFrames } from './square-path.js';
 import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, introStarted, isReturning, wasHurried } from './reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -59,7 +59,6 @@ export function initHeroAnimation() {
 // place, so the hero doesn't wait and it only goes up. Then it's hidden and the nav's
 // circle shown in its place; scrolling back up reverses it. With reduced motion, both
 // simply stay put.
-const SHRINK = 60;                // px of scroll it takes to shrink
 const SETTLE = 24;                // px over which it slows to a stop in the nav
 const DRAWING_FADE = [0.15, 0.9]; // the share of the shrinking over which the drawing fades
 let shrinkDistance = 0; // px of scroll until it's a ball; 0 if it stays put

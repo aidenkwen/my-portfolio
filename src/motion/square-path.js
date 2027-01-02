@@ -8,6 +8,9 @@
 const ease = (p) => (p + (1 - Math.cos(Math.PI * p)) / 2) / 2;
 export const progress = (scroll, start, end) => ease(Math.min(1, Math.max(0, (scroll - start) / (end - start))));
 
+// px of scroll over which both shrink to their size in the nav, before they move
+export const SHRINK = 60;
+
 // The hero waits for the first px of scroll (--hero-hold in hero.css), while its
 // photo shrinks and slides across
 export const holdLength = () => parseFloat(getComputedStyle(document.querySelector('.hero-hold')).getPropertyValue('--hero-hold')) || 0;
