@@ -1,4 +1,5 @@
 import { movingDot } from './moving-dot.js';
+import { periodFlying } from './period-dot.js';
 
 // The circle beside the current link. Each page marks that link its own way
 // (hero.js as you scroll, the HTML on case studies), so this follows the class.
@@ -6,7 +7,8 @@ function initNavDot(row) {
   const dot = movingDot(row.parentElement, 14);
   // The links slide apart to let it in (moving-dot.css): stay with them.
   // On the homepage the hero's period becomes this circle (period-dot.js): they
-  // swap at the first link, in one frame, so it looks like a single circle.
+  // swap at the first link, in one frame, so it looks like a single circle. Until
+  // the period gets there, the link has no circle.
   const period = document.querySelector('.hero__dot');
   const el = row.parentElement.querySelector('.moving-dot');
   const first = row.firstElementChild;
@@ -15,12 +17,22 @@ function initNavDot(row) {
     if (period && link !== last) {
       const flies = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       el.classList.toggle('is-instant', flies && ((!last && link === first) || (!link && last === first)));
-      period.classList.toggle('is-docked', flies && !!link);
+      row.closest('.nav-bar').classList.toggle('has-circle', flies && !!link);
     }
     last = link;
     dot.to(link);
   };
-  const follow = () => { go(row.querySelector('.is-active')); dot.ride(500); };
+  const current = () => {
+    const link = row.querySelector('.is-active');
+    return period && link === first && periodFlying() ? null : link;
+  };
+  const follow = () => { go(current()); dot.ride(500); };
+  let arrived = true;
+  const check = () => { if (arrived && current() !== last) follow(); };
+  if (period) {
+    window.addEventListener('scroll', check, { passive: true });
+    document.addEventListener('period:ready', check);
+  }
   new MutationObserver(follow).observe(row, { subtree: true, attributeFilter: ['class'] });
   row.addEventListener('scroll', dot.place, { passive: true });
   follow();
@@ -29,7 +41,8 @@ function initNavDot(row) {
   const arriving = window.location.hash && row.querySelector(`[href="${window.location.hash}"]`);
   if (arriving && !row.querySelector('.is-active')) {
     go(arriving);
-    setTimeout(follow, 1200);
+    arrived = false;
+    setTimeout(() => { arrived = true; follow(); }, 1200);
   }
 }
 
