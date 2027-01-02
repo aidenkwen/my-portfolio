@@ -309,6 +309,7 @@
   bottom: 0.252em;
   width: 0.186em;
   height: 0.186em;
+  transform-origin: 50% 100%; /* it shrinks down onto the line */
   border-radius: 50%;
   background: var(--color-accent);
   pointer-events: none;
@@ -318,6 +319,8 @@
   position: absolute;
   top: 0;
   left: 0;
+  width: 7px; /* as the nav's circle (moving-dot.css) */
+  height: 7px;
   border-radius: 50%;
   background: var(--color-accent);
   opacity: 0;

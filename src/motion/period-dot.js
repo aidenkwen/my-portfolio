@@ -1,7 +1,8 @@
-import { carried, holdLength, progress, scrollFrames } from './square-path.js';
+import { SHRINK, carried, holdLength, progress, scrollFrames } from './square-path.js';
 
-// The period at the end of the hero sentence is the nav's circle. It goes up with
-// the sentence like any period. As it reaches the nav a copy in the nav takes over,
+// The period at the end of the hero sentence is the nav's circle. Like the photo, it
+// first shrinks down to its size in the nav, while the hero waits. Then it goes up
+// with the sentence like any period. As it reaches the nav a copy in the nav takes over,
 // carries on up into the clear strip under the links, slides across, and goes up
 // into its place beside the first link, where the nav's own circle (nav-scroll.js)
 // takes over in turn. Scrolling back to the top reverses it. With reduced motion,
@@ -37,6 +38,8 @@ export function initPeriodDot() {
   let animations = [];
   let handover = 0;
   let frameAt = null;
+  let shrunk = 1; // its size in the nav, as a share of its size in the sentence
+  const shrinkAt = (scroll) => `scale(${1 + (shrunk - 1) * progress(scroll, 0, SHRINK)})`;
 
   const update = () => {
     if (!frameAt) return;
@@ -44,6 +47,7 @@ export function initPeriodDot() {
     const there = window.scrollY >= handover;
     flyer.style.opacity = there ? 1 : 0;
     dot.style.opacity = there ? 0 : 1;
+    dot.style.transform = shrinkAt(window.scrollY);
   };
 
   function build() {
@@ -52,21 +56,22 @@ export function initPeriodDot() {
     frameAt = null;
     landsAt = 0;
     dot.style.opacity = '';
+    dot.style.transform = '';
     flyer.style.opacity = '';
     // While the intro has the sentence split into lines, it isn't on the page
     if (!dot.isConnected || getComputedStyle(navDot).display === 'none') return;
     const hold = holdLength();
     const moved = (scroll) => Math.max(0, scroll - hold);
     const r = dot.getBoundingClientRect();
-    const size = r.width;
-    const from = { x: r.left + size / 2, y: r.top + size / 2 + moved(window.scrollY) };
+    shrunk = SIZE / r.width;
+    const from = { x: r.left + r.width / 2, y: r.bottom - SIZE / 2 + moved(window.scrollY) };
     const l = link.getBoundingClientRect();
     const to = { x: l.left - GAP + SIZE / 2, y: l.top + l.height / 2 };
     const edge = nav.getBoundingClientRect().bottom;
     const strip = edge - STRIP;
     const rise = carried(from.y, strip, SETTLE);
 
-    handover = hold + from.y - edge - size / 2 - 2; // just before the nav would cover it
+    handover = hold + from.y - edge - SIZE / 2 - 2; // just before the nav would cover it
     const turns = hold + from.y - strip + SETTLE;
     let top = 0;
     for (let el = section; el; el = el.offsetParent) top += el.offsetTop;
@@ -77,8 +82,7 @@ export function initPeriodDot() {
     frameAt = (scroll) => {
       const x = from.x + (to.x - from.x) * progress(scroll, turns, last);
       const y = scroll < turns ? rise(moved(scroll)) : strip + (to.y - strip) * progress(scroll, last, lands);
-      const scale = 1 + (SIZE / size - 1) * progress(scroll, handover, last);
-      return { width: `${size}px`, height: `${size}px`, transform: `translate(${x - size / 2}px, ${y - size / 2}px) scale(${scale})` };
+      return { transform: `translate(${x - SIZE / 2}px, ${y - SIZE / 2}px)` };
     };
 
     const max = document.scrollingElement.scrollHeight - window.innerHeight;
@@ -92,6 +96,7 @@ export function initPeriodDot() {
         flyer.animate(scrollFrames(lands, max, frameAt), options),
         flyer.animate(swap(0, 1), options),
         dot.animate(swap(1, 0), options),
+        dot.animate(scrollFrames(SHRINK, max, (at) => ({ transform: shrinkAt(at) })), options),
       ];
     } else update();
     document.dispatchEvent(new Event('period:ready'));
