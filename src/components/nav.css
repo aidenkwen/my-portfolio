@@ -99,6 +99,7 @@
    set up. */
 .nav-bar.is-at-top .nav-bar__home {
   opacity: 0;
+  visibility: hidden; /* whatever that animation says: a page change could catch it showing */
 }
 
 .nav-bar__links {

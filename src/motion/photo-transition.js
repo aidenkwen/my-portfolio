@@ -32,10 +32,20 @@ function namePhoto(e) {
 // The browser would slide it diagonally. Give it the moves it makes when the homepage
 // scrolls (hero.js) instead: shrink down, go left, and go up into
 // place; and the reverse coming back.
-// They're written as CSS before the new page's first frame: changing the browser's own
+// It's one circle all the way: a plain teal one the size of the big photo, moved and scaled
+// into place, with the drawing fading in or out on it. Left to itself the browser stretches
+// and blends two pictures of it, a small and a big one, by changing their width and height,
+// and iPhones flickered between circles of different sizes.
+// Its places are worked out from where the browser puts the new one, which is always right,
+// even where it counts from behind a phone's address bar.
+// It's written as CSS before the new page's first frame: changing the browser's own
 // animation once it has started is too late, and showed as a diagonal start and a jump.
 const KEY = 'photo-place';
 const SHRINK = 0.25; // the share of the time spent shrinking or growing
+const TIME = 700; // ms
+const FRAMES = 48;
+const mix = (a, b, t) => a + (b - a) * t;
+const inOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
 function placeOf(el) {
   const r = el.getBoundingClientRect();
@@ -67,12 +77,37 @@ function squareOff(e) {
   const turn = SHRINK + (1 - SHRINK) * Math.max(0.2, across / (across + small.y - nav.y));
   const steps = [0, SHRINK, turn, 1]; // the share of the time at which each move ends
   const stops = [hero, small, corner, nav];
-  const frame = (p, at) => `${(at * 100).toFixed(2)}% { transform: translate(${p.x - p.size / 2}px, ${p.y - p.size / 2}px); width: ${p.size}px; height: ${p.size}px; }`;
-  const frames = stops.map((p, i) => frame(p, hero === a ? steps[i] : 1 - steps[i]));
+  // Where it is on the way from hero to nav, at a share of the time
+  const along = (t) => {
+    const leg = t < SHRINK ? 0 : t < turn ? 1 : 2;
+    const k = inOut((t - steps[leg]) / (steps[leg + 1] - steps[leg]));
+    const [p, q] = [stops[leg], stops[leg + 1]];
+    return { x: mix(p.x, q.x, k), y: mix(p.y, q.y, k), size: mix(p.size, q.size, k) };
+  };
+  const frames = Array.from({ length: FRAMES + 1 }, (_, i) => {
+    const t = i / FRAMES;
+    const p = along(hero === a ? t : 1 - t);
+    const left = p.x - p.size / 2 - (b.x - b.size / 2);
+    const top = p.y - p.size / 2 - (b.y - b.size / 2);
+    return `${(t * 100).toFixed(3)}% { transform: translate(${left.toFixed(2)}px, ${top.toFixed(2)}px) scale(${(p.size / hero.size).toFixed(5)}); }`;
+  });
+  const arriving = hero === b;
+  const [drawn, plain] = arriving ? ['new', 'old'] : ['old', 'new'];
   const path = document.createElement('style');
   path.id = 'photo-path';
   path.textContent = `@keyframes photo-path { ${frames.join(' ')} }
-    ::view-transition-group(${NAME}) { animation-name: photo-path; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }`;
+    @keyframes photo-drawing { from { opacity: 0; } to { opacity: 1; } }
+    ::view-transition-group(${NAME}) { animation: none; }
+    ::view-transition-image-pair(${NAME}) {
+      inset: 0 auto auto 0; width: ${hero.size}px; height: ${hero.size}px;
+      border-radius: 50%; background: ${getComputedStyle(el).backgroundColor};
+      transform-origin: 0 0; animation: photo-path ${TIME}ms linear both;
+    }
+    ::view-transition-${plain}(${NAME}) { display: none; }
+    ::view-transition-${drawn}(${NAME}) {
+      mix-blend-mode: normal;
+      animation: photo-drawing ${TIME * SHRINK}ms linear ${arriving ? TIME * (1 - SHRINK) : 0}ms both ${arriving ? 'normal' : 'reverse'};
+    }`;
   document.head.append(path);
   e.viewTransition.finished.finally(() => path.remove());
 }
