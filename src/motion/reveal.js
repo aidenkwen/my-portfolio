@@ -211,7 +211,7 @@ function splitLines(el) {
     const line = document.createElement('div');
     line.style.whiteSpace = 'nowrap';
     line.textContent = row.words.join(' ');
-    // The period is a circle of its own (period-dot.js): a copy stands in for it
+    // The period has its own color: a copy keeps it
     if (period && row === rows[rows.length - 1]) {
       line.textContent = line.textContent.slice(0, -1);
       line.append(period.cloneNode(true));
@@ -322,7 +322,6 @@ function revealHero() {
         mask.replaceWith(first);
         split.revert();
         gsap.set(first, { clearProps: 'transform,opacity' });
-        document.dispatchEvent(new Event('hero:text-in'));
       }, null, at + LINE_RISE + LINE_STAGGER * 2);
 
     // Below the hero, what's on screen comes in as the headline settles.

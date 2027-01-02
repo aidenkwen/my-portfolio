@@ -1,14 +1,8 @@
-// Shared by the two circles that go into the nav as the homepage scrolls: the hero
-// photo (hero.js) and the sentence's period (period-dot.js). They only ever go straight
-// up, down or sideways.
+// How the hero photo goes into the nav as the homepage scrolls (hero.js). It only ever
+// goes straight up, down or sideways.
 
-// 0 to 1 between two scroll positions. Mostly in step with the scroll, just softened
-// at both ends: the hand on the scroll already eases it.
-const ease = (p) => (p + (1 - Math.cos(Math.PI * p)) / 2) / 2;
-export const progress = (scroll, start, end) => ease(Math.min(1, Math.max(0, (scroll - start) / (end - start))));
-
-// The hero waits for the first px of scroll (--hero-hold in hero.css), while both
-// shrink and the photo moves left. 0 if they stay put.
+// The hero waits for the first px of scroll (--hero-hold in hero.css), while the
+// photo shrinks and moves left. 0 if it stays put.
 let hold = 0;
 export const holdLength = () => hold;
 export function setHold(px) {

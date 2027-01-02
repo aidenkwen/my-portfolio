@@ -17,8 +17,8 @@
   overflow: hidden;
 }
 
-/* As the page starts to scroll the hero waits, for --hero-hold, while its photo and
-   period shrink (motion/hero.js sets how long that takes). Until the nav's circle
+/* As the page starts to scroll the hero waits, for --hero-hold, while its photo
+   shrinks and moves left (motion/hero.js sets how long that takes). Until the nav's circle
    takes over from the photo the hero is above the nav, since the photo can start
    partly over it. */
 .hero-hold::after {
@@ -291,36 +291,7 @@
   text-wrap: balance;
 }
 
-/* The period is the nav's teal circle (motion/period-dot.js). The real one holds its
-   place, unseen; the circle sits exactly where it was, at the size it was drawn. */
-.hero__period {
-  position: relative;
-  color: transparent;
-}
-.hero__dot {
-  position: absolute;
-  left: 0.041em;
-  bottom: 0.252em;
-  width: 0.186em;
-  height: 0.186em;
-  transform-origin: 50% 100%; /* it shrinks down onto the line */
-  border-radius: 50%;
-  background: var(--color-accent);
-  pointer-events: none;
-}
-/* Its copy in the nav, which takes over from it there */
-.period-flyer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 7px; /* as the nav's circle (moving-dot.css) */
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  opacity: 0;
-  pointer-events: none;
-}
-.nav-bar.has-circle .period-flyer { visibility: hidden; } /* the nav's own circle has taken over */
+.hero__period { color: var(--color-accent); }
 
 /* A larger copy of the nav photo above the headline. As the page scrolls
    it glides up and shrinks into the nav's photo, then hands over to it
