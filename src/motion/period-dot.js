@@ -1,75 +1,100 @@
-import { STEP, isPhone, landing, moved, pointAt, samples, setHold } from './square-path.js';
+import { carried, holdLength, progress, scrollFrames } from './square-path.js';
 
-// The period at the end of the hero sentence is the nav's circle. As the page
-// scrolls it steps right into the margin, clear of the line under the
-// handwriting, goes straight up, across the clear strip under the nav links, and
-// up into its place beside the first link, just as that link lights up.
-// The nav's own circle (nav-scroll.js) then takes over from it in the same
-// place; scrolling back to the top reverses it. With reduced motion, and on the
-// smallest phones, where the nav has no circle, it's just a period.
-const SIZE = 7;    // the nav circle's (moving-dot.css)
-const UP = 0.45;       // the share of the trip by which it's up in the strip…
-const UP_PHONE = 0.65; // …on phones, where the trip is shorter and there's less to cross…
-const ACROSS = 0.97;   // …and by which it's under its place
-const GAP = 14;    // from its left edge to the link (nav-scroll.js)
-const STRIP = 8;   // px above the nav's lower edge, clear of the links
-const CLEAR = 8;   // px between it and the end of the line it passes
+// The period at the end of the hero sentence is the nav's circle. It goes up with
+// the sentence like any period. As it reaches the nav a copy in the nav takes over,
+// carries on up into the clear strip under the links, slides across, and goes up
+// into its place beside the first link, where the nav's own circle (nav-scroll.js)
+// takes over in turn. Scrolling back to the top reverses it. With reduced motion,
+// and on the smallest phones, where the nav has no circle, it's just a period.
+const SIZE = 7;      // the nav circle's (moving-dot.css)
+const GAP = 14;      // from its left edge to the link (nav-scroll.js)
+const STRIP = 8;     // px above the nav's lower edge, clear of the links
+const SETTLE = 6;    // px over which it stops going up
+const ACROSS = 200;  // px of scroll it takes to slide across and into place…
+const LAST = 0.84;   // …and the share of that at which it turns up
+const SPARE = 12;    // px before where a click on the first link scrolls to, by which it's in place
+
+let landsAt = 0;
+// Whether it's still on its way to the first link
+export const periodFlying = () => landsAt > 0 && window.scrollY < landsAt - 0.5;
 
 export function initPeriodDot() {
   const dot = document.querySelector('.hero__dot');
   const link = document.querySelector('.nav-bar__link');
-  const navDot = document.querySelector('.nav-bar .moving-dot');
-  if (!dot || !link || !navDot) return;
+  const nav = document.querySelector('.nav-bar');
+  const navDot = nav?.querySelector('.moving-dot');
+  const section = link && document.querySelector(link.getAttribute('href'));
+  if (!dot || !navDot || !section) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const flyer = document.createElement('span');
+  flyer.className = 'period-flyer';
+  flyer.setAttribute('aria-hidden', 'true');
+  nav.append(flyer);
 
   const timeline = 'ScrollTimeline' in window
     ? new ScrollTimeline({ source: document.scrollingElement, axis: 'block' }) : null;
-  let animation = null;
-  let from = null;
-  let stops = null;
+  let animations = [];
+  let handover = 0;
+  let frameAt = null;
 
-  const transformAt = (scroll) => {
-    const p = pointAt(stops, scroll);
-    // Stays level with the sentence while it steps right, or it would seem to dip
-    const y = scroll < STEP ? from.y - moved(scroll) : p.y;
-    return `translate(${p.x - from.x}px, ${y - from.y + moved(scroll)}px) scale(${p.size / from.size})`;
+  const update = () => {
+    if (!frameAt) return;
+    Object.assign(flyer.style, frameAt(window.scrollY));
+    const there = window.scrollY >= handover;
+    flyer.style.opacity = there ? 1 : 0;
+    dot.style.opacity = there ? 0 : 1;
   };
-  const update = () => { if (stops) dot.style.transform = transformAt(window.scrollY); };
 
   function build() {
-    animation?.cancel();
-    animation = null;
-    stops = null;
-    dot.style.transform = '';
-    setHold();
+    animations.forEach((a) => a.cancel());
+    animations = [];
+    frameAt = null;
+    landsAt = 0;
+    dot.style.opacity = '';
+    flyer.style.opacity = '';
     // While the intro has the sentence split into lines, it isn't on the page
     if (!dot.isConnected || getComputedStyle(navDot).display === 'none') return;
+    const hold = holdLength();
+    const moved = (scroll) => Math.max(0, scroll - hold);
     const r = dot.getBoundingClientRect();
-    from = { x: r.left + r.width / 2, y: r.top + r.height / 2 + moved(window.scrollY), size: r.width };
+    const size = r.width;
+    const from = { x: r.left + size / 2, y: r.top + size / 2 + moved(window.scrollY) };
     const l = link.getBoundingClientRect();
-    const end = { x: l.left - GAP + SIZE / 2, y: l.top + l.height / 2, size: SIZE };
-    const strip = link.closest('.nav-bar').getBoundingClientRect().bottom - STRIP;
-    const distance = landing();
-    const column = document.querySelector('.hero__intro').getBoundingClientRect().right;
-    const margin = Math.max(from.x, Math.min(
-      column + CLEAR + from.size / 2,
-      document.documentElement.clientWidth - from.size / 2 - 2,
-    ));
-    stops = [
-      { ...from, at: 0 },
-      { ...from, x: margin, y: from.y - moved(STEP), at: STEP }, // quick, so the links below don't catch up
-      { x: margin, y: strip, size: SIZE, at: distance * (isPhone() ? UP_PHONE : UP) },
-      { x: end.x, y: strip, size: SIZE, at: distance * ACROSS },
-      { ...end, at: distance },
-    ];
+    const to = { x: l.left - GAP + SIZE / 2, y: l.top + l.height / 2 };
+    const edge = nav.getBoundingClientRect().bottom;
+    const strip = edge - STRIP;
+    const rise = carried(from.y, strip, SETTLE);
 
-    if (!timeline) { update(); return; }
+    handover = hold + from.y - edge - size / 2 - 2; // just before the nav would cover it
+    const turns = hold + from.y - strip + SETTLE;
+    let top = 0;
+    for (let el = section; el; el = el.offsetParent) top += el.offsetTop;
+    const clicked = top - (parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
+    const lands = Math.max(turns + 40, Math.min(turns + ACROSS, clicked - SPARE));
+    const last = turns + (lands - turns) * LAST;
+
+    frameAt = (scroll) => {
+      const x = from.x + (to.x - from.x) * progress(scroll, turns, last);
+      const y = scroll < turns ? rise(moved(scroll)) : strip + (to.y - strip) * progress(scroll, last, lands);
+      const scale = 1 + (SIZE / size - 1) * progress(scroll, handover, last);
+      return { width: `${size}px`, height: `${size}px`, transform: `translate(${x - size / 2}px, ${y - size / 2}px) scale(${scale})` };
+    };
+
     const max = document.scrollingElement.scrollHeight - window.innerHeight;
-    if (max <= distance) { stops = null; return; }
-    const frames = samples(stops).map((s) => ({ offset: s / max, transform: transformAt(s) }));
-    // Waits there, still in the window, until the nav's circle takes over
-    frames.push({ offset: 1, transform: transformAt(max) });
-    animation = dot.animate(frames, { timeline, fill: 'both' });
+    if (max <= lands) { frameAt = null; return; }
+    landsAt = lands;
+    if (timeline) {
+      const options = { timeline, fill: 'both' };
+      const at = handover / max;
+      const swap = (a, b) => [{ offset: 0, opacity: a }, { offset: at, opacity: a }, { offset: at, opacity: b }, { offset: 1, opacity: b }];
+      animations = [
+        flyer.animate(scrollFrames(lands, max, frameAt), options),
+        flyer.animate(swap(0, 1), options),
+        dot.animate(swap(1, 0), options),
+      ];
+    } else update();
+    document.dispatchEvent(new Event('period:ready'));
   }
 
   let queued = false;
