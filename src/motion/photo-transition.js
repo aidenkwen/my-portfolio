@@ -32,10 +32,17 @@ function namePhoto(e) {
 // The browser would slide it diagonally. Give it the moves it makes when the homepage
 // scrolls (hero.js) instead: shrink down, go left, and go up into
 // place; and the reverse coming back.
-// They're written as CSS before the new page's first frame: changing the browser's own
+// The browser still does its own slide, and this only adds the way off that line, which is
+// nothing at both ends. So it always leaves from and lands on the right spot: on phones the
+// browser counts from behind its address bar, not from the top of the page, and a path in
+// the page's own numbers missed by that much and then jumped.
+// It's written as CSS before the new page's first frame: changing the browser's own
 // animation once it has started is too late, and showed as a diagonal start and a jump.
 const KEY = 'photo-place';
 const SHRINK = 0.25; // the share of the time spent shrinking or growing
+const FRAMES = 48;
+const mix = (a, b, t) => a + (b - a) * t;
+const inOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
 function placeOf(el) {
   const r = el.getBoundingClientRect();
@@ -67,12 +74,26 @@ function squareOff(e) {
   const turn = SHRINK + (1 - SHRINK) * Math.max(0.2, across / (across + small.y - nav.y));
   const steps = [0, SHRINK, turn, 1]; // the share of the time at which each move ends
   const stops = [hero, small, corner, nav];
-  const frame = (p, at) => `${(at * 100).toFixed(2)}% { transform: translate(${p.x - p.size / 2}px, ${p.y - p.size / 2}px); width: ${p.size}px; height: ${p.size}px; }`;
-  const frames = stops.map((p, i) => frame(p, hero === a ? steps[i] : 1 - steps[i]));
+  // Where it is on the way from hero to nav, at a share of the time
+  const along = (t) => {
+    const leg = t < SHRINK ? 0 : t < turn ? 1 : 2;
+    const k = inOut((t - steps[leg]) / (steps[leg + 1] - steps[leg]));
+    const [p, q] = [stops[leg], stops[leg + 1]];
+    return { x: mix(p.x, q.x, k), y: mix(p.y, q.y, k), size: mix(p.size, q.size, k) };
+  };
+  const frames = Array.from({ length: FRAMES + 1 }, (_, i) => {
+    const t = i / FRAMES;
+    const p = along(hero === a ? t : 1 - t);
+    // The top left corner of the browser's own slide, at the same moment
+    const left = mix(a.x - a.size / 2, b.x - b.size / 2, t);
+    const top = mix(a.y - a.size / 2, b.y - b.size / 2, t);
+    return `${(t * 100).toFixed(3)}% { transform: translate(${(p.x - p.size / 2 - left).toFixed(2)}px, ${(p.y - p.size / 2 - top).toFixed(2)}px); width: ${p.size.toFixed(2)}px; height: ${p.size.toFixed(2)}px; }`;
+  });
   const path = document.createElement('style');
   path.id = 'photo-path';
   path.textContent = `@keyframes photo-path { ${frames.join(' ')} }
-    ::view-transition-group(${NAME}) { animation-name: photo-path; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }`;
+    ::view-transition-group(${NAME}) { animation-timing-function: linear; }
+    ::view-transition-image-pair(${NAME}) { inset: 0 auto auto 0; animation: photo-path 700ms linear both; }`;
   document.head.append(path);
   e.viewTransition.finished.finally(() => path.remove());
 }
