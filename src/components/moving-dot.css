@@ -15,6 +15,9 @@
 }
 .moving-dot.is-on { scale: 1; }
 
+/* Taking over from the hero's period, or handing back to it: no growing in */
+.moving-dot.is-instant { transition: none; }
+
 /* The nav's circle keeps travelling when the page changes (transition.css) */
 .nav-bar .moving-dot.is-on { view-transition-name: nav-dot; }
 ::view-transition-group(nav-dot) {

@@ -756,7 +756,6 @@ html:has(.case-study), body:has(.case-study) { overflow-x: clip; }
 
 .cs-toc .cs-toc__subs a.is-current { color: var(--color-accent); font-weight: var(--weight-medium); }
 .cs-toc .cs-toc__subs a:hover { color: var(--color-accent); }
-.cs-toc__subs a:hover .cs-toc__dot { background: var(--color-accent); }
 
 .cs-toc__group.is-open .cs-toc__subs {
   height: calc(var(--n) * 28px);

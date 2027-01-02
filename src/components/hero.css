@@ -17,6 +17,25 @@
   overflow: hidden;
 }
 
+/* As the page starts to scroll the hero waits, for --hero-hold (motion/square-path.js
+   works it out; 0 on phones), while its photo shrinks and slides over the headline.
+   Until the photo and period have landed it's above the nav, since they fly over
+   it; by the time the headline gets there, it's back underneath. */
+.hero-hold::after {
+  content: '';
+  display: block;
+  height: var(--hero-hold, 0px);
+}
+@media (min-width: 641px) {
+  .hero {
+    position: sticky;
+    top: 0;
+    pointer-events: none; /* lets clicks through to the nav */
+  }
+  .hero.is-flying { z-index: calc(var(--z-nav) + 1); }
+  .hero__intro { pointer-events: auto; }
+}
+
 /* Always on one line; on phones the blank is on a line of its own below it. */
 .hero__sentence {
   margin: 0;
@@ -273,6 +292,26 @@
   color: var(--color-ink);
   text-wrap: balance;
 }
+
+/* The period is the nav's teal circle (motion/period-dot.js sends it there). The
+   real one holds its place, unseen; the circle sits exactly where it was, at the
+   size it was drawn. Above the nav, like the photo. */
+.hero__period {
+  position: relative;
+  color: transparent;
+}
+.hero__dot {
+  position: absolute;
+  left: 0.041em;
+  bottom: 0.252em;
+  z-index: calc(var(--z-nav) + 1);
+  width: 0.186em;
+  height: 0.186em;
+  border-radius: 50%;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+.hero__dot.is-docked { visibility: hidden; } /* the nav's own circle has taken over */
 
 /* A larger copy of the nav photo above the headline. As the page scrolls
    it glides up and shrinks into the nav's photo, then hands over to it
