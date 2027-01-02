@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Vara from 'vara';
-import { carried, holdLength, progress, scrollFrames, setHold } from './square-path.js';
+import { carried, holdLength, scrollFrames, setHold } from './square-path.js';
 import { HERO_TEXT_IN, HURRY, WAVE_IN, WAVE_OUT, introStarted, isReturning, wasHurried } from './reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -55,7 +55,7 @@ export function initHeroAnimation() {
 // As the page starts to scroll the hero waits (--hero-hold in hero.css) while the photo
 // above the headline shrinks down onto its bottom edge, its drawing fading, to a plain
 // teal ball the size of the one in the nav, and moves left over the headline until it's
-// under its corner; the period shrinks meanwhile (period-dot.js). Then it lifts off
+// under its corner. Then it lifts off
 // gently and goes up with the headline into its place. The nav's line fades in with the
 // scroll, not over time, so that however fast it goes the ball is clear of it before it
 // shows, and it shows before the headline gets there. Partway through the shrinking,

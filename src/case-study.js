@@ -188,6 +188,8 @@ function initToc() {
   const sections = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
   // One teal circle for the whole list: beside the chapter you're in, then on
   // the circle of the section you reach. It rides along as a list opens or closes.
+  // Nothing is lit until you reach the first chapter: then its circle grows in,
+  // like the nav's on the homepage.
   const subs = initTocSubs(links, sections, () => dot.ride(900));
   const dot = movingDot(document.querySelector('.cs-toc'), 16);
   let current = -1;
@@ -207,7 +209,7 @@ function initToc() {
   function update() {
     frame = 0;
     const line = window.innerHeight * 0.3;
-    let at = 0;
+    let at = -1; // none until you reach the first
     sections.forEach((section, i) => {
       if (section && section.getBoundingClientRect().top <= line) at = i;
     });
@@ -221,7 +223,7 @@ function initToc() {
     if (at !== current) show(at);
     const sub = subs.show(at, line, glidingTo);
     if (sub) dot.to(sub.dot, sub.link);
-    else dot.to(links[at]);
+    else dot.to(links[at] ?? null);
   }
 
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
