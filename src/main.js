@@ -13,6 +13,7 @@ import { initReveal, introStarted } from './motion/reveal.js';
 import { initCursor } from './motion/cursor.js';
 import { initPhotoTransition } from './motion/photo-transition.js';
 import { initNavScroll } from './motion/nav-scroll.js';
+import { initPeriodDot } from './motion/period-dot.js';
 import { initClips } from './motion/clips.js';
 import { initPrefetch } from './motion/prefetch.js';
 
@@ -27,6 +28,7 @@ import { initPrefetch } from './motion/prefetch.js';
   initRive();
   initCursor();
   initNavScroll();
+  initPeriodDot();
   initPrefetch(introStarted);
   initClips();
 })();

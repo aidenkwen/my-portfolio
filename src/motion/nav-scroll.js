@@ -5,7 +5,22 @@ import { movingDot } from './moving-dot.js';
 function initNavDot(row) {
   const dot = movingDot(row.parentElement, 14);
   // The links slide apart to let it in (moving-dot.css): stay with them.
-  const follow = () => { dot.to(row.querySelector('.is-active')); dot.ride(500); };
+  // On the homepage the hero's period becomes this circle (period-dot.js): they
+  // swap at the first link, in one frame, so it looks like a single circle.
+  const period = document.querySelector('.hero__dot');
+  const el = row.parentElement.querySelector('.moving-dot');
+  const first = row.firstElementChild;
+  let last = null;
+  const go = (link) => {
+    if (period && link !== last) {
+      const flies = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.classList.toggle('is-instant', flies && ((!last && link === first) || (!link && last === first)));
+      period.classList.toggle('is-docked', flies && !!link);
+    }
+    last = link;
+    dot.to(link);
+  };
+  const follow = () => { go(row.querySelector('.is-active')); dot.ride(500); };
   new MutationObserver(follow).observe(row, { subtree: true, attributeFilter: ['class'] });
   row.addEventListener('scroll', dot.place, { passive: true });
   follow();
@@ -13,7 +28,7 @@ function initNavDot(row) {
   // circle travels there with the page change, before the scroll has settled.
   const arriving = window.location.hash && row.querySelector(`[href="${window.location.hash}"]`);
   if (arriving && !row.querySelector('.is-active')) {
-    dot.to(arriving);
+    go(arriving);
     setTimeout(follow, 1200);
   }
 }

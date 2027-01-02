@@ -187,7 +187,8 @@ export function initReveal() {
 // ones: it keeps text-wrap: balance and non-breaking spaces, which GSAP's
 // SplitText measures its own way. Returns the lines and a revert().
 function splitLines(el) {
-  const original = el.innerHTML;
+  const original = [...el.childNodes];
+  const period = el.querySelector('.hero__period');
   const words = el.textContent.trim().split(/ +/); // \u00a0 isn't split on
   el.innerHTML = '';
   const spans = words.map((word, i) => {
@@ -210,11 +211,16 @@ function splitLines(el) {
     const line = document.createElement('div');
     line.style.whiteSpace = 'nowrap';
     line.textContent = row.words.join(' ');
+    // The period is a circle of its own (period-dot.js): a copy stands in for it
+    if (period && row === rows[rows.length - 1]) {
+      line.textContent = line.textContent.slice(0, -1);
+      line.append(period.cloneNode(true));
+    }
     mask.appendChild(line);
     el.appendChild(mask);
     return line;
   });
-  return { lines, revert: () => { el.innerHTML = original; } };
+  return { lines, revert: () => { el.replaceChildren(...original); } };
 }
 
 function revealHero() {
@@ -316,6 +322,7 @@ function revealHero() {
         mask.replaceWith(first);
         split.revert();
         gsap.set(first, { clearProps: 'transform,opacity' });
+        document.dispatchEvent(new Event('hero:text-in'));
       }, null, at + LINE_RISE + LINE_STAGGER * 2);
 
     // Below the hero, what's on screen comes in as the headline settles.
